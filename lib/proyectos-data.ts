@@ -12,6 +12,8 @@ export type Proyecto = {
   servicios: string[];
   resultado: string;
   imagen: string;
+  // FIX D34: texto alternativo opcional, sin cambiar el formato de los proyectos existentes.
+  alt?: string;
   categoria: "residencial" | "comercial" | "industrial";
 };
 
@@ -112,26 +114,30 @@ export const proyectosData: Proyecto[] = [
     resultado:
       "Ejecución de trabajos complementarios de alta precisión en el Proyecto Elant Fase 3, un desarrollo residencial de Grupo LAR en La Victoria. LUDIER demostró agilidad técnica para resolver requerimientos de cerrajería, habilitación de accesos, fabricación de estructuras de señalización y montaje de pedestales con pernos de expansión sobre concreto. La intervención puntual refuerza nuestra confiabilidad como proveedor operativo de Grupo LAR, garantizando nuestra disponibilidad para los futuros trabajos y adecuaciones que requiera el proyecto. Los 34 pedestales fabricados con pintura epóxica y gloss negro cumplieron con los estándares de señalización y seguridad exigidos por la constructora.",
     imagen: "/img/ProyectoElant.jpg",
+    // FIX D34: distinguir los pedestales de Elant de los de Distrito 34.
+    alt: "Pedestales metálicos para señalización de estacionamientos en Proyecto Elant Fase 3 de Grupo LAR",
   },
-    // 10. PROYECTO DISTRITO 34
+    // FIX D34: actualizar la obra existente conservando su ID, URL y galería.
   {
     id: 10,
     slug: "distrito-34",
-    titulo: "Proyecto Distrito 34",
-    cliente: "Grupo LAR",
-    ubicacion: "Surquillo, Lima",
+    titulo: "Proyecto D34 · DESARROLLO TANGUIS",
+    cliente: "DESARROLLO TANGUIS",
+    ubicacion: "Cercado de Lima",
     categoria: "residencial",
     servicios: [
       "Habilitación de portón abatible mediante corte de hoja de cerco metálico existente.",
       "Fabricación e instalación de puerta peatonal de seguridad con cerradura de alta resistencia.",
       "Suministro y anclaje de postes estructurales para soporte de nuevos accesos.",
-      "Fabricación de estructuras metálicas para pedestales de señalización (bases, postes y marcos).",
+      "Fabricación e instalación de 143 estructuras metálicas base para pedestal con pernos de fijación para señalización de estacionamientos.",
+      "Armado de estructura: plancha base inferior de 15x15x3/8\", poste central en tubo de 1 1/4\" de 1.30 m de altura, y marco superior de 60x40 cm.",
       "Aplicación de pintura base epóxica y acabado final en gloss negro.",
-      "Perforación e instalación de pedestales con pernos de expansión mecánicos sobre concreto."
+      "Perforación e instalación con cuatro (4) pernos de expansión mecánicos sobre piso de concreto."
     ],
     resultado:
-      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. LUDIER demostró su capacidad para resolver requerimientos de cerrajería estructural y fabricación de elementos de señalización con precisión. Esta intervención en Distrito 34 refuerza nuestra alianza comercial con Grupo LAR, posicionándonos como el proveedor de confianza para el equipamiento y la seguridad de sus proyectos.",
-    imagen: "/img/Distrito34.jpg",
+      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para señalización de estacionamientos en el Proyecto D34 de DESARROLLO TANGUIS. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. Cotización N° COT-2026-57. Monto: S/ 21,936.20 (con IGV).",
+    imagen: "/img/pedestalesMetalicos.jpg",
+    alt: "Pedestales metálicos para señalización de estacionamientos en Proyecto D34 de DESARROLLO TANGUIS",
   },
 
     // 11. CATALINA TOWER
