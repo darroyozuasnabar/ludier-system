@@ -598,9 +598,25 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
     videos: [],
   },
 
-  // 👇 PROYECTO ELANT FASE 3 (SIN PROCESO CONSTRUCTIVO, SOLO FOTOS)
+  // Proyecto Elant Fase 3: servicios terminados y fotografías de obra.
   "elant-fase-3": {
-    servicios: [], // 👈 Vacío para que no salga la sección "Proceso Constructivo"
+    servicios: [
+      // FIX ELANT PEDESTALES: usar el formato existente sin cambiar servicios: string[] del resumen.
+      {
+        id: "pedestales-senalizacion-estacionamiento",
+        titulo: "Pedestales metálicos para señalización de estacionamientos",
+        descripcion:
+          "Fabricación e instalación de 34 pedestales metálicos para señalización de estacionamientos en Proyecto Elant Fase 3 - Grupo LAR. Las estructuras fueron elaboradas con perfiles de acero, pintura epóxica y acabado gloss negro, incluyendo anclaje mediante pernos de expansión sobre losa de concreto para garantizar estabilidad, durabilidad y resistencia en ambientes de alto tránsito.",
+        tipo: "final",
+        fotos: [
+          {
+            src: "/img/pedestalesMetalicos.jpg",
+            etapa: "final",
+            alt: "Pedestales metálicos para señalización de estacionamientos instalados en proyecto inmobiliario",
+          },
+        ],
+      },
+    ],
     fotos: [
       {
         src: "/img/proyectos/Elant/puerta-metalica-azul-pasillo-interior.jpg",
@@ -633,6 +649,15 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
           "Habilitación de acceso seguro hacia sótano mediante la fabricación e instalación de una tapa metálica abatible de alta resistencia. Diseñada para soportar cargas y facilitar el ingreso del personal de obra.",
         categoria: "estructuras",
         alt: "Tapa metálica abatible instalada en acceso a sótano del Proyecto Elant",
+      },
+      // FIX ELANT PEDESTALES: fotografía del lote fabricado, disponible en Estructuras metálicas.
+      {
+        src: "/img/pedestalesMetalicos.jpg",
+        titulo: "Pedestales metálicos para señalización de estacionamientos",
+        descripcion:
+          "Fabricación de estructuras metálicas para soporte de señalética comercial y estacionamientos. Los pedestales fueron construidos en acero estructural, pintados con sistema anticorrosivo y fijados mediante pernos de expansión para garantizar estabilidad y larga vida útil en entornos inmobiliarios y comerciales.",
+        categoria: "estructuras",
+        alt: "Pedestales metálicos de acero para señalización de estacionamientos",
       },
     ],
     videos: [],
