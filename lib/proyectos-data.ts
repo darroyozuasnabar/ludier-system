@@ -119,8 +119,8 @@ export const proyectosData: Proyecto[] = [
   {
     id: 10,
     slug: "distrito-34",
-    titulo: "Proyecto D34 · DESARROLLO TANGUIS",
-    cliente: "DESARROLLO TANGUIS",
+    titulo: "Distrito 34",
+    cliente: "Grupo LAR",
     ubicacion: "Cercado de Lima",
     categoria: "residencial",
     servicios: [
@@ -133,9 +133,9 @@ export const proyectosData: Proyecto[] = [
       "Perforación e instalación con cuatro (4) pernos de expansión mecánicos sobre piso de concreto."
     ],
     resultado:
-      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para señalización de estacionamientos en el Proyecto D34 de DESARROLLO TANGUIS. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. Cotización N° COT-2026-57. Monto: S/ 21,936.20 (con IGV).",
+      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para señalización de estacionamientos en Distrito 34 de Grupo LAR. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. Cotización N° COT-2026-57. Monto: S/ 21,936.20 (con IGV).",
     imagen: "/img/Distrito34.jpg",
-    alt: "Proyecto Distrito 34 de Desarrollo Tanguis",
+    alt: "Distrito 34 de Grupo LAR",
   },
 
     // 11. CATALINA TOWER
