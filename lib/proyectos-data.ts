@@ -127,13 +127,13 @@ export const proyectosData: Proyecto[] = [
       "Habilitación de portón abatible mediante corte de hoja de cerco metálico existente.",
       "Fabricación e instalación de puerta peatonal de seguridad con cerradura de alta resistencia.",
       "Suministro y anclaje de postes estructurales para soporte de nuevos accesos.",
-      "Fabricación e instalación de 143 estructuras metálicas base para pedestal con pernos de fijación para señalización de estacionamientos.",
+      "Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos.",
       "Armado de estructura: plancha base inferior de 15x15x3/8\", poste central en tubo de 1 1/4\" de 1.30 m de altura, y marco superior de 60x40 cm.",
       "Aplicación de pintura base epóxica y acabado final en gloss negro.",
       "Perforación e instalación con cuatro (4) pernos de expansión mecánicos sobre piso de concreto."
     ],
     resultado:
-      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para señalización de estacionamientos en Distrito 34 de Grupo LAR. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. Cotización N° COT-2026-57. Monto: S/ 21,936.20 (con IGV).",
+      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos en Distrito 34 de Grupo LAR. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. Cotización N° COT-2026-57. Monto: S/ 21,936.20 (con IGV).",
     imagen: "/img/Distrito34.jpg",
     alt: "Distrito 34 de Grupo LAR",
   },

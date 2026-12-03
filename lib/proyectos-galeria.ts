@@ -696,15 +696,20 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
     servicios: [
       {
         id: "pedestales-senalizacion-estacionamiento",
-        titulo: "Pedestales metálicos para señalización de estacionamientos",
+        titulo: "Pedestales metálicos para letreros de venta de estacionamientos",
         descripcion:
-          "Fabricación e instalación de 143 pedestales metálicos para señalización de estacionamientos en Distrito 34, con pintura epóxica, acabado negro brillante y anclaje mediante pernos de expansión sobre concreto.",
+          "Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos en Distrito 34, con pintura epóxica, acabado negro brillante y anclaje mediante pernos de expansión sobre concreto.",
         tipo: "final",
         fotos: [
           {
             src: "/img/proyectos/Distrito34/pedestalesMetalicos.jpg",
             etapa: "final",
-            alt: "Pedestales metálicos para señalización de estacionamientos de Distrito 34",
+            alt: "Vista frontal de los pedestales metálicos con letreros de venta de estacionamientos en Distrito 34",
+          },
+          {
+            src: "/img/pedestalesMetalicos-lateral.png",
+            etapa: "final",
+            alt: "Vista lateral de los pedestales metálicos con letreros de venta de estacionamientos en Distrito 34",
           },
         ],
       },
