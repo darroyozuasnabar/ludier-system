@@ -114,8 +114,6 @@ export const proyectosData: Proyecto[] = [
     resultado:
       "Ejecución de trabajos complementarios de alta precisión en el Proyecto Elant Fase 3, un desarrollo residencial de Grupo LAR en La Victoria. LUDIER demostró agilidad técnica para resolver requerimientos de cerrajería, habilitación de accesos, fabricación de estructuras de señalización y montaje de pedestales con pernos de expansión sobre concreto. La intervención puntual refuerza nuestra confiabilidad como proveedor operativo de Grupo LAR, garantizando nuestra disponibilidad para los futuros trabajos y adecuaciones que requiera el proyecto. Los 34 pedestales fabricados con pintura epóxica y gloss negro cumplieron con los estándares de señalización y seguridad exigidos por la constructora.",
     imagen: "/img/ProyectoElant.jpg",
-    // FIX D34: distinguir los pedestales de Elant de los de Distrito 34.
-    alt: "Pedestales metálicos para señalización de estacionamientos en Proyecto Elant Fase 3 de Grupo LAR",
   },
     // FIX D34: actualizar la obra existente conservando su ID, URL y galería.
   {
@@ -136,8 +134,8 @@ export const proyectosData: Proyecto[] = [
     ],
     resultado:
       "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para señalización de estacionamientos en el Proyecto D34 de DESARROLLO TANGUIS. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. Cotización N° COT-2026-57. Monto: S/ 21,936.20 (con IGV).",
-    imagen: "/img/pedestalesMetalicos.jpg",
-    alt: "Pedestales metálicos para señalización de estacionamientos en Proyecto D34 de DESARROLLO TANGUIS",
+    imagen: "/img/Distrito34.jpg",
+    alt: "Proyecto Distrito 34 de Desarrollo Tanguis",
   },
 
     // 11. CATALINA TOWER
