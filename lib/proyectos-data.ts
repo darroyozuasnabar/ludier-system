@@ -162,6 +162,7 @@ export const proyectosData: Proyecto[] = [
     id: 12,
     slug: "eucaliptos-248",
     titulo: "Eucaliptos 248",
+    cliente: "XYZ Inmobiliaria",
     ubicacion: "Jr. Los Eucaliptos 248, Santiago de Surco, Lima",
     categoria: "residencial",
     servicios: [

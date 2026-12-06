@@ -16,6 +16,7 @@ const clientes = [
   { nombre: "CHL", logo: "/img/CHL_Logo.png" },
   { nombre: "Zonum Inmobiliaria", logo: "/img/zonumInmobiliariaLogo.png" },
   { nombre: "Constructora M&J", logo: "/img/constructoraM&J.png" },
+  { nombre: "XYZ Inmobiliaria", logo: "/img/xyz_Inmobiliaria.jpg" },
 ];
 
 const stats = [
