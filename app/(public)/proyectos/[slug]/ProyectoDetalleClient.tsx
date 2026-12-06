@@ -22,7 +22,7 @@ const clienteURLs: Record<string, string> = {
 };
 
 export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto }) {
-  const clienteURL = clienteURLs[proyecto.cliente] || null;
+  const clienteURL = proyecto.cliente ? clienteURLs[proyecto.cliente] : undefined;
 
   return (
     <div className="min-h-screen bg-[#F7F7F4]" style={{ fontFamily: FONT_BODY }}>
@@ -39,23 +39,25 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
         </h1>
 
         <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="flex items-start gap-3">
-            <Users className="w-5 h-5 text-[#FF5A1F] mt-0.5" />
-            <div>
-              <p className="text-xs text-[#8B8F86] uppercase tracking-wider">Cliente</p>
-              <p className="font-medium text-[#1E2126]">{proyecto.cliente}</p>
-              {clienteURL && (
-                <a
-                  href={clienteURL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 mt-1 text-sm text-[#FF5A1F] hover:underline transition-colors"
-                >
-                  Visitar sitio web <ExternalLink className="w-3 h-3" />
-                </a>
-              )}
+          {proyecto.cliente && (
+            <div className="flex items-start gap-3">
+              <Users className="w-5 h-5 text-[#FF5A1F] mt-0.5" />
+              <div>
+                <p className="text-xs text-[#8B8F86] uppercase tracking-wider">Cliente</p>
+                <p className="font-medium text-[#1E2126]">{proyecto.cliente}</p>
+                {clienteURL && (
+                  <a
+                    href={clienteURL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 mt-1 text-sm text-[#FF5A1F] hover:underline transition-colors"
+                  >
+                    Visitar sitio web <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
+          )}
           <div className="flex items-start gap-3">
             <MapPin className="w-5 h-5 text-[#FF5A1F] mt-0.5" />
             <div>

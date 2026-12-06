@@ -78,6 +78,63 @@ export const ETAPAS_INFO: Record<
   final: { label: "Final", color: "orange" },
 };
 
+const fotosPedestalesDistrito34: FotoGaleria[] = [
+  {
+    src: "/img/proyectos/Distrito34/pedestalesMetalicos.jpg",
+    titulo: "Pedestales para letreros de venta de estacionamientos",
+    descripcion:
+      "Vista frontal de los pedestales metálicos fabricados para los letreros de venta de estacionamientos de Distrito 34, proyecto de Grupo LAR.",
+    categoria: "estructuras",
+    alt: "Vista frontal de los pedestales metálicos con letreros de venta de estacionamientos en Distrito 34",
+  },
+  {
+    src: "/img/pedestalesMetalicos-lateral.png",
+    titulo: "Vista lateral de los pedestales metálicos",
+    descripcion:
+      "Vista lateral de los postes y las placas base que sostienen los letreros de venta de estacionamientos de Distrito 34.",
+    categoria: "estructuras",
+    alt: "Vista lateral de los pedestales metálicos con letreros de venta de estacionamientos en Distrito 34",
+  },
+];
+
+const fotosChuteEucaliptos248: FotoGaleria[] = [
+  {
+    src: "/img/proyectos/Eucaliptos248/chute-metalico-caida-libre-construccion-ludier.webp",
+    titulo: "Chute metálico de caída libre",
+    descripcion: "Recorrido vertical del chute utilizado para evacuar escombros en Eucaliptos 248.",
+    categoria: "estructuras",
+    alt: "Chute metálico con tramos rojos y negros instalado junto a la fachada en obra",
+  },
+  {
+    src: "/img/proyectos/Eucaliptos248/instalacion-chute-metalico-escombros-lima.webp",
+    titulo: "Instalación del chute de escombros",
+    descripcion: "Vista desde el nivel inferior del ducto y de sus fijaciones junto a las losas del edificio.",
+    categoria: "instalacion",
+    alt: "Ducto metálico de escombros visto desde su extremo inferior en Eucaliptos 248",
+  },
+  {
+    src: "/img/proyectos/Eucaliptos248/tolva-recepcion-escombros-chute-metalico.webp",
+    titulo: "Tolva de recepción de escombros",
+    descripcion: "Detalle del acceso por el que se cargan los escombros al ducto desde un piso de la obra.",
+    categoria: "estructuras",
+    alt: "Tolva metálica junto al tramo rojo del chute en Eucaliptos 248",
+  },
+  {
+    src: "/img/proyectos/Eucaliptos248/ampliacion-chute-metalico-edificio-ludier.webp",
+    titulo: "Detalle de los tramos del chute metálico",
+    descripcion: "Vista de los tramos superiores del ducto y su unión con la línea vertical de descarga.",
+    categoria: "instalacion",
+    alt: "Detalle de los tramos superiores del chute de escombros junto a la fachada",
+  },
+  {
+    src: "/img/proyectos/Eucaliptos248/chute-metalico.png",
+    titulo: "Boca de descarga del chute metálico",
+    descripcion: "Vista desde abajo del extremo de descarga y de la malla de protección que rodea el ducto.",
+    categoria: "estructuras",
+    alt: "Boca de descarga del chute metálico junto a la malla azul de protección",
+  },
+];
+
 // ═══════════════════════════════════════════════════════════════════════════
 // GALERÍA POR PROYECTO
 // ═══════════════════════════════════════════════════════════════════════════
@@ -130,6 +187,7 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
         categoria: "barandas",
         alt: "Acabado final de barandas metálicas en Zendai",
       },
+      ...fotosPedestalesDistrito34,
     ],
     videos: [],
   },
@@ -634,6 +692,7 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
         categoria: "estructuras",
         alt: "Tapa metálica abatible instalada en acceso a sótano del Proyecto Elant",
       },
+      ...fotosPedestalesDistrito34,
     ],
     videos: [],
   },
@@ -692,6 +751,21 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
     ],
   },
 
+  "eucaliptos-248": {
+    servicios: [
+      {
+        id: "chute-metalico-escombros",
+        titulo: "Chute metálico para evacuación de escombros",
+        descripcion:
+          "Fabricación e instalación de un chute metálico en dos zonas de cuatro pisos cada una en Eucaliptos 248. El trabajo incluyó soportes, anclajes y una curva de plancha rolada de 2,5 mm en una de las zonas.",
+        tipo: "final",
+        fotos: fotosChuteEucaliptos248.map(({ src, alt }) => ({ src, alt, etapa: "final" })),
+      },
+    ],
+    fotos: fotosChuteEucaliptos248,
+    videos: [],
+  },
+
   "distrito-34": {
     servicios: [
       {
@@ -739,6 +813,7 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
         categoria: "estructuras",
         alt: "Retiro y corte de cerco metálico en el Proyecto Distrito 34",
       },
+      ...fotosPedestalesDistrito34,
     ],
     videos: [],
   },

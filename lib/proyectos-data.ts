@@ -7,7 +7,7 @@ export type Proyecto = {
   id: number;
   slug: string;
   titulo: string;
-  cliente: string;
+  cliente?: string;
   ubicacion: string;
   servicios: string[];
   resultado: string;
@@ -158,6 +158,23 @@ export const proyectosData: Proyecto[] = [
     imagen: "/img/CatalinaTower.png",
   },  
   
+  {
+    id: 12,
+    slug: "eucaliptos-248",
+    titulo: "Eucaliptos 248",
+    ubicacion: "Jr. Los Eucaliptos 248, Santiago de Surco, Lima",
+    categoria: "residencial",
+    servicios: [
+      "Suministro, fabricación e instalación de un chute metálico para evacuar escombros y desperdicios de obra en dos zonas de cuatro pisos cada una.",
+      "Fabricación e instalación de una curva de plancha rolada de 2,5 mm de espesor en una de las zonas.",
+      "Montaje de soportes, anclajes y accesorios del sistema de descarga.",
+      "Desmontaje del chute al finalizar la obra, incluido en el alcance del servicio.",
+    ],
+    resultado:
+      "Se instaló un chute metálico para la evacuación de escombros en Eucaliptos 248. El montaje abarcó cuatro pisos por zona y se incorporó una curva de plancha rolada para adaptar el recorrido a una de las dos zonas.",
+    imagen: "/img/eucaliptos248.png",
+  },
+
   // 6. CERCO LINCE
   {
     id: 2,

@@ -38,7 +38,9 @@ export async function generateMetadata({
     alternates: { canonical: url },
     openGraph: {
       title: `${proyecto.titulo} en ${distrito} | LUDIER`,
-      description: `Proyecto de carpintería metálica ejecutado para ${proyecto.cliente} en ${proyecto.ubicacion}.`,
+      description: proyecto.cliente
+        ? `Proyecto de carpintería metálica ejecutado para ${proyecto.cliente} en ${proyecto.ubicacion}.`
+        : proyecto.resultado,
       url,
       type: "article",
       images: [{ url: proyecto.imagen, width: 1200, height: 630, alt: proyecto.titulo }],
