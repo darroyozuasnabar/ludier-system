@@ -7,7 +7,7 @@ const FONT_BODY = 'var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif)
 const FONT_MONO =
   'var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, monospace)';
 
-const clientes = [
+const clientes: { nombre: string; logo: string; anchoLogo?: string }[] = [
   { nombre: "Grupo LAR", logo: "/img/grupoLarLogo.png" },
   { nombre: "MDP Construcciones", logo: "/img/MDP_LOGO.png" },
   { nombre: "Flat Canevaro", logo: "/img/flatLogo.png" },
@@ -16,7 +16,11 @@ const clientes = [
   { nombre: "CHL", logo: "/img/CHL_Logo.png" },
   { nombre: "Zonum Inmobiliaria", logo: "/img/zonumInmobiliariaLogo.png" },
   { nombre: "Constructora M&J", logo: "/img/constructoraM&J.png" },
-  { nombre: "XYZ Inmobiliaria", logo: "/img/xyz-inmobiliaria-logo.webp" },
+  {
+    nombre: "XYZ Inmobiliaria",
+    logo: "/img/xyz-inmobiliaria-logo.webp",
+    anchoLogo: "max-w-[56px] md:max-w-[82px] lg:max-w-[104px]",
+  },
 ];
 
 const stats = [
@@ -226,6 +230,9 @@ function LogoItem({
   index: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
+  const anchoLogo =
+    cliente.anchoLogo ??
+    (isMobile ? "max-w-[140px] xs:max-w-[160px]" : "max-w-[130px] md:max-w-[200px] lg:max-w-[240px]");
 
   return (
     <li
@@ -276,11 +283,7 @@ function LogoItem({
           alt={cliente.nombre}
           loading="lazy"
           decoding="async"
-          className={`${
-            isMobile
-              ? "h-10 w-auto max-w-[140px] xs:h-12 xs:max-w-[160px]"
-              : "h-12 w-auto max-w-[130px] md:h-16 md:max-w-[200px] lg:h-20 lg:max-w-[240px]"
-          } object-contain transition-transform duration-500 ease-out`}
+          className={`${isMobile ? "h-10 xs:h-12" : "h-12 md:h-16 lg:h-20"} ${anchoLogo} w-auto object-contain transition-transform duration-500 ease-out`}
           style={{
             filter: isHovered ? filterActive : filterIdle,
             transform: isHovered && !isMobile ? "translateY(-6px)" : "translateY(0)",
