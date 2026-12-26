@@ -21,6 +21,47 @@ const FONT_DISPLAY = 'var(--font-display, Oswald, ui-sans-serif, sans-serif)';
 const FONT_BODY = 'var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif)';
 const FONT_MONO = 'var(--font-mono, "JetBrains Mono", ui-monospace, monospace)';
 
+type ObraDeGuia = {
+  servicio: string;
+  ficha: string;
+  proyecto: string;
+  obra: string;
+  foto: string;
+  detalle: string;
+  datos: string;
+};
+
+const obrasPorGuia: Record<string, ObraDeGuia> = {
+  "barandas-metalicas-balcones-guia": {
+    servicio: "Barandas para balcones", ficha: "barandas-pasamanos",
+    proyecto: "qantua", obra: "Barandas de balcón en Qantua",
+    foto: "/img/proyectos/qantua/11-barandas-balcones-fachada-terminada-qantua-fase-1.png",
+    detalle: "Barandas instaladas en los balcones de la fachada de Qantua, en el Cercado de Lima.",
+    datos: "Para cotizar tus barandas, indica los metros lineales, el acabado y el distrito de la obra.",
+  },
+  "escaleras-metalicas-edificios-guia": {
+    servicio: "Escaleras metálicas", ficha: "escaleras-metalicas",
+    proyecto: "qantua", obra: "Escaleras de emergencia en Qantua",
+    foto: "/img/proyectos/qantua/27-escaleras-de-emergencia_acabado.jpg",
+    detalle: "Acabado de las escaleras de emergencia del proyecto Qantua.",
+    datos: "Indica el uso de la escalera, el desnivel entre pisos y el espacio disponible para la instalación.",
+  },
+  "cercos-perimetrales-industrial-guia": {
+    servicio: "Cercos para obras", ficha: "cercos-perimetrales-para-obras",
+    proyecto: "qantua", obra: "Cerco de obra en el Cercado de Lima",
+    foto: "/img/proyectos/qantua/12-cerco-perimetrico-aluzinc-qantua.png",
+    detalle: "Cerramiento perimetral de Aluzinc del proyecto Qantua.",
+    datos: "Para cotizar el cerramiento, indica la longitud del perímetro, la altura y los accesos que deben quedar libres.",
+  },
+  "chutes-metalicos-construccion-guia": {
+    servicio: "Chutes metálicos", ficha: "chutes-metalicos-para-construccion",
+    proyecto: "catalina-tower", obra: "Evacuación de escombros en Catalina Tower",
+    foto: "/img/proyectos/catalina-tower/chute-metalico-evacuacion-escombros-catalina-tower-lima.jpg",
+    detalle: "Chute metálico de evacuación de escombros instalado en Catalina Tower, en La Victoria.",
+    datos: "Indica el número de pisos, el distrito y la fecha en que necesitas empezar a evacuar escombros.",
+  },
+};
+
 export default function BlogPostClient({
   post,
   relacionados,
@@ -33,9 +74,15 @@ export default function BlogPostClient({
     inlineAnchor?: string;
   };
 }) {
-  // URL de WhatsApp con mensaje contextual según el artículo
+  const obra = obrasPorGuia[post.slug];
+  const servicio = obra?.servicio ?? (portonesGuide ? "Portones metálicos" : undefined);
+  const formulario = servicio
+    ? `/contacto?servicio=${encodeURIComponent(servicio)}&from=blog-${post.slug}-final`
+    : "/contacto";
   const whatsappUrl = `https://wa.me/51965391256?text=${encodeURIComponent(
-    `Hola LUDIER, leí el artículo "${post.titulo}" y quiero cotizar un proyecto similar.`
+    portonesGuide
+      ? "Hola LUDIER, quiero cotizar un portón. El ancho es ___, el alto es ___ y el distrito es ___."
+      : `Hola LUDIER, leí el artículo "${post.titulo}" y quiero cotizar un proyecto similar.`
   )}`;
   // FIX SEO PORTONES: dividir solo en un h2 de nivel superior para insertar un CTA React medible.
   const splitAt = portonesGuide?.inlineAnchor
@@ -178,10 +225,22 @@ export default function BlogPostClient({
               </section>
             </div>
           )}
-          <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-[#E3E1D8] bg-[#14161A] shadow-xl mb-12">
+          {obra ? (
+            <section aria-label="Obra realizada por Ludier" className="mb-12 grid overflow-hidden rounded-sm border border-[#D4D2C9] bg-white sm:grid-cols-2">
+              <div className="relative aspect-[4/3] sm:aspect-auto">
+                <Image src={obra.foto} alt={obra.detalle} fill sizes="(min-width: 900px) 400px, (min-width: 640px) 45vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-6 sm:p-8">
+                <h2 className="text-2xl font-semibold text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>{obra.obra}</h2>
+                <Link href={`/proyectos/${obra.proyecto}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">Ver la obra <ArrowRight size={15} aria-hidden /></Link>
+                <p className="mt-2 text-sm leading-relaxed text-[#494D52]">{obra.datos}</p>
+                <Link href={`/servicios/${obra.ficha}`} className="mt-4 inline-flex min-h-11 items-center rounded-sm bg-[#202328] px-4 py-2 text-sm font-semibold text-white">Ver servicio de {obra.servicio.toLowerCase()}</Link>
+              </div>
+            </section>
+          ) : <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-[#E3E1D8] bg-[#14161A] shadow-xl mb-12">
             {/* FIX MOBILE F3A-AJUSTE: priorizar la destacada situada inmediatamente después del hero. */}
             <Image src={post.imagen} alt={post.titulo} fill priority={true} sizes="(min-width: 1024px) 800px, 100vw" className="w-full h-full object-cover" />
-          </div>
+          </div>}
 
           {/* Contenido HTML */}
           <div
@@ -209,7 +268,7 @@ export default function BlogPostClient({
                   <WhatsAppLink href={whatsappUrl} location="blog-portones-inline" page={`blog-${post.slug}`} className="inline-flex min-h-11 items-center gap-2 bg-[#14161A] px-5 py-3 text-sm font-semibold text-white">
                     <MessageCircle className="h-4 w-4" aria-hidden /> Enviar medidas por WhatsApp
                   </WhatsAppLink>
-                  <Link href="/contacto?servicio=puertas-portones" className="inline-flex min-h-11 items-center py-2 text-sm font-semibold underline underline-offset-4">Prefiero el formulario</Link>
+                  <Link href="/contacto?servicio=Portones%20met%C3%A1licos&from=blog-portones-inline" className="inline-flex min-h-11 items-center py-2 text-sm font-semibold underline underline-offset-4">Prefiero el formulario</Link>
                 </div>
               </aside>
               <div className="article-content max-w-none" dangerouslySetInnerHTML={{ __html: post.contenido.slice(splitAt) }} style={{ fontFamily: FONT_BODY }} />
@@ -344,7 +403,7 @@ export default function BlogPostClient({
               </p>
               <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
-                  href={portonesGuide ? "/contacto?servicio=puertas-portones" : "/contacto"}
+                  href={formulario}
                   className="inline-flex items-center gap-2 bg-[#FF5A1F] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white shadow-lg shadow-[#FF5A1F]/20 transition-all hover:bg-[#FF7A44] hover:shadow-[#FF5A1F]/40 hover:-translate-y-1 rounded-lg w-full sm:w-auto justify-center"
                 >
                   <PhoneCall className="h-4 w-4" />

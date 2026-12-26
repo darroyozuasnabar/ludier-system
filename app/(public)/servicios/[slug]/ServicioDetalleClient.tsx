@@ -909,7 +909,7 @@ export default function ServicioDetalleClient({ slug }: { slug: string }) {
             <div>
               <h3 className="text-xl font-semibold text-[#1E2126]">¿Qué necesitamos para cotizar tu nave?</h3>
               <p className="mt-3 leading-relaxed text-[#454950]">Indica el distrito, el uso de la nave, el ancho, el largo y la altura libre que necesitas. Si tienes planos o metrados, menciónalos junto con la fecha prevista de montaje y las condiciones de acceso a la obra.</p>
-              <Link href="/contacto?servicio=Naves%20industriales&from=estructuras-naves" className="mt-5 inline-flex rounded-sm bg-[#1E2126] px-5 py-3 font-semibold text-white hover:bg-[#383C42]">Cotizar mi nave industrial</Link>
+              <Link href="/servicios/naves-industriales" className="mt-5 inline-flex rounded-sm bg-[#1E2126] px-5 py-3 font-semibold text-white hover:bg-[#383C42]">Explorar la ficha de naves industriales →</Link>
             </div>
           </div>
         </section>

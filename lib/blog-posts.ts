@@ -509,7 +509,7 @@ export const POSTS: BlogPost[] = [
       "barandas de balcón Perú",
     ],
     metaDescription:
-      "Guía completa sobre barandas metálicas para balcones: tipos, materiales, normativas y precios en Lima 2026. Fabricación certificada por LUDIER.",
+      "Compara modelos de barandas metálicas para balcones en Lima, acabados y precios de referencia. Mira una instalación de Ludier y qué medidas enviar para cotizar.",
   },
 
   // ============================================================

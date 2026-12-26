@@ -13,6 +13,14 @@ export type ServicioSEO = {
 };
 
 export const SERVICIOS_SEO: Record<string, ServicioSEO> = {
+  "naves-industriales": {
+    slug: "naves-industriales",
+    metaTitle: "Naves industriales de estructura metálica en Lima | LUDIER",
+    metaDescription: "Cotiza fabricación y montaje de estructuras metálicas para almacenes, talleres y plantas en Lima. Define el alcance de tu nave nueva o ampliación según planos.",
+    keywords: [],
+    ogImage: "/img/navesIndustriales.jpg",
+    schemaDescription: "Fabricación y montaje de estructuras metálicas para naves industriales nuevas y ampliaciones en Lima según planos y condiciones de obra.",
+  },
   "estructuras-metalicas": {
     slug: "estructuras-metalicas",
     metaTitle:
