@@ -70,19 +70,17 @@ function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number)
   const avance = (etapa: number, orden: number) => limitar(limitar(t - (etapa - 1)) * 1.6 - orden * 0.6);
 
   const piezas: { fondo: number; nodo: ReactNode }[] = [];
-  const chispas: ReactNode[] = [];
 
-  const barra = (clave: string, desde: P3, hasta: P3, k: number, grosor: number, color = "#e8ebef") => {
+  const barra = (clave: string, desde: P3, hasta: P3, k: number, grosor: number, color = "#2b3036") => {
     if (k <= 0) return;
     const fin = mezclar(desde, hasta, k);
     const p = ver(desde);
     const q = ver(fin);
-    const soldando = k < 1;
+    const colocando = k < 1;
     piezas.push({
       fondo: (p.fondo + q.fondo) / 2,
-      nodo: <line key={clave} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={soldando ? "#ff6128" : color} strokeWidth={grosor} strokeLinecap="round" />,
+      nodo: <line key={clave} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={colocando ? "#d9541e" : color} strokeWidth={grosor} strokeLinecap="round" />,
     });
-    if (soldando) chispas.push(<circle key={clave} cx={q.x} cy={q.y} r={7} fill="url(#chispa)" />);
   };
 
   const cara = (clave: string, puntos: P3[], color: string, opacidad: number) => {
@@ -109,8 +107,8 @@ function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number)
     // Arriostres en los tramos extremos.
     if (i === 0 || i === tramos - 1) {
       for (const x of [-a, a]) {
-        barra(`x1${i}${x}`, [x, 0, z(i)], [x, altura, z(i + 1)], avance(2, o), 1, "#ff9a70");
-        barra(`x2${i}${x}`, [x, altura, z(i)], [x, 0, z(i + 1)], avance(2, o), 1, "#ff9a70");
+        barra(`x1${i}${x}`, [x, 0, z(i)], [x, altura, z(i + 1)], avance(2, o), 1, "#c2673f");
+        barra(`x2${i}${x}`, [x, altura, z(i)], [x, 0, z(i + 1)], avance(2, o), 1, "#c2673f");
       }
     }
 
@@ -118,12 +116,12 @@ function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number)
       for (const k of [0.33, 0.66]) {
         const desde = mezclar([lado * a, altura, z(i)], [0, cumbrera, z(i)], k);
         const hasta: P3 = [desde[0], desde[1], z(i + 1)];
-        barra(`cor${i}${lado}${k}`, desde, hasta, avance(3, o), 0.9, "#aab2bc");
+        barra(`cor${i}${lado}${k}`, desde, hasta, avance(3, o), 0.9, "#7a828c");
       }
-      cara(`tec${i}${lado}`, [[lado * a, altura, z(i)], [0, cumbrera, z(i)], [0, cumbrera, z(i + 1)], [lado * a, altura, z(i + 1)]], "#ff6128", avance(3, o) * 0.42);
+      cara(`tec${i}${lado}`, [[lado * a, altura, z(i)], [0, cumbrera, z(i)], [0, cumbrera, z(i + 1)], [lado * a, altura, z(i + 1)]], "#8b949e", avance(3, o) * 0.4);
 
       const h = altura * avance(4, o);
-      if (h > 0) cara(`mur${i}${lado}`, [[lado * a, 0, z(i)], [lado * a, h, z(i)], [lado * a, h, z(i + 1)], [lado * a, 0, z(i + 1)]], "#8fa3b8", 0.24);
+      if (h > 0) cara(`mur${i}${lado}`, [[lado * a, 0, z(i)], [lado * a, h, z(i)], [lado * a, h, z(i + 1)], [lado * a, 0, z(i + 1)]], "#aab3bd", 0.24);
     }
   }
 
@@ -132,8 +130,8 @@ function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number)
   if (k > 0) {
     const vano = Math.min(5, ancho * 0.35) / 2;
     const alto = Math.min(4.5, altura * 0.75);
-    cara("atras", [[-a, 0, l], [a, 0, l], [a, altura * k, l], [0, cumbrera * k, l], [-a, altura * k, l]], "#8fa3b8", 0.3);
-    cara("frente", [[-a, 0, -l], [-vano, 0, -l], [-vano, alto * k, -l], [vano, alto * k, -l], [vano, 0, -l], [a, 0, -l], [a, altura * k, -l], [0, cumbrera * k, -l], [-a, altura * k, -l]], "#8fa3b8", 0.3);
+    cara("atras", [[-a, 0, l], [a, 0, l], [a, altura * k, l], [0, cumbrera * k, l], [-a, altura * k, l]], "#aab3bd", 0.3);
+    cara("frente", [[-a, 0, -l], [-vano, 0, -l], [-vano, alto * k, -l], [vano, alto * k, -l], [vano, 0, -l], [a, 0, -l], [a, altura * k, -l], [0, cumbrera * k, -l], [-a, altura * k, -l]], "#aab3bd", 0.3);
   }
 
   // Camión y persona como referencia de escala.
@@ -147,12 +145,12 @@ function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number)
     ];
     caras.forEach((c, i) => cara(`${clave}${i}`, c, color, 0.55));
   };
-  caja("carga", -1.25, 1.25, 1, 3.4, -l - 7.5, -l - 3, "#c7cbd1");
-  caja("cabina", -1.2, 1.2, 0.6, 2.6, -l - 9.6, -l - 7.8, "#ff6128");
+  caja("carga", -1.25, 1.25, 1, 3.4, -l - 7.5, -l - 3, "#8b949e");
+  caja("cabina", -1.2, 1.2, 0.6, 2.6, -l - 9.6, -l - 7.8, "#4b525a");
   const xp = Math.min(a - 1, 3.5);
-  barra("persona", [xp, 0, -l - 3], [xp, 1.45, -l - 3], 1, 3, "#ffd2bf");
+  barra("persona", [xp, 0, -l - 3], [xp, 1.45, -l - 3], 1, 3, "#2b3036");
   const cabeza = ver([xp, 1.75, -l - 3]);
-  piezas.push({ fondo: cabeza.fondo, nodo: <circle key="cabeza" cx={cabeza.x} cy={cabeza.y} r={r1(Math.max(2, 0.22 * escala))} fill="#ffd2bf" /> });
+  piezas.push({ fondo: cabeza.fondo, nodo: <circle key="cabeza" cx={cabeza.x} cy={cabeza.y} r={r1(Math.max(2, 0.22 * escala))} fill="#2b3036" /> });
 
   piezas.sort((p, q) => q.fondo - p.fondo);
 
@@ -165,17 +163,17 @@ function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number)
   const suelo: ReactNode[] = [];
   const gx = Math.ceil((a + 5) / 5) * 5;
   const gz = Math.ceil((l + 10) / 5) * 5;
-  for (let x = -gx; x <= gx; x += 5) suelo.push(linea(`gx${x}`, [x, 0, -gz], [x, 0, gz], "#ffffff", { strokeOpacity: 0.07 }));
-  for (let v = -gz; v <= gz; v += 5) suelo.push(linea(`gz${v}`, [-gx, 0, v], [gx, 0, v], "#ffffff", { strokeOpacity: 0.07 }));
+  for (let x = -gx; x <= gx; x += 5) suelo.push(linea(`gx${x}`, [x, 0, -gz], [x, 0, gz], "#000000", { strokeOpacity: 0.08 }));
+  for (let v = -gz; v <= gz; v += 5) suelo.push(linea(`gz${v}`, [-gx, 0, v], [gx, 0, v], "#000000", { strokeOpacity: 0.08 }));
   const esquinas: P3[] = [[-a, 0, -l], [a, 0, -l], [a, 0, l], [-a, 0, l]];
-  esquinas.forEach((p, i) => suelo.push(linea(`h${i}`, p, esquinas[(i + 1) % 4], "#ff6128", { strokeDasharray: "7 5", strokeWidth: 1.5 })));
+  esquinas.forEach((p, i) => suelo.push(linea(`h${i}`, p, esquinas[(i + 1) % 4], "#c2410c", { strokeDasharray: "7 5", strokeWidth: 1.5 })));
 
   const cota = (clave: string, punto: P3, texto: string) => {
     const p = ver(punto);
     return (
       <g key={clave} transform={`translate(${p.x} ${p.y}) scale(${zoomCotas})`}>
-        <rect x={-31} y={-12} width={62} height={24} rx={3} fill="#0f1215" stroke="#ff6128" strokeOpacity={0.7} />
-        <text textAnchor="middle" y={4.5} fill="#fff" fontSize={13} fontFamily="ui-monospace, monospace" fontWeight={700}>{texto}</text>
+        <rect x={-31} y={-12} width={62} height={24} fill="#fff" stroke="#2b3036" strokeOpacity={0.5} />
+        <text textAnchor="middle" y={4.5} fill="#202328" fontSize={13} fontFamily="ui-monospace, monospace" fontWeight={700}>{texto}</text>
       </g>
     );
   };
@@ -192,14 +190,13 @@ function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number)
     <>
       {suelo}
       {piezas.map((p) => p.nodo)}
-      {chispas}
       {cotas}
     </>
   );
 }
 
 const foco = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400";
-const boton = `grid size-11 place-items-center rounded-sm border border-white/20 bg-black/50 text-white transition-colors hover:border-[#ff6128] ${foco}`;
+const boton = `grid size-11 place-items-center rounded-sm border border-gray-300 bg-white text-[#202328] transition-colors hover:border-[#202328] ${foco}`;
 
 export default function ConstructorNave() {
   const [medidas, setMedidas] = useState<Medidas>({ ancho: 20, largo: 40, altura: 7 });
@@ -281,10 +278,10 @@ export default function ConstructorNave() {
   ];
 
   return (
-    <section id="cotizar-nave" aria-labelledby="titulo-armador" className="scroll-mt-24 overflow-hidden rounded-lg border border-white/15 bg-[#0f1215] shadow-2xl shadow-black/50">
+    <section id="cotizar-nave" aria-labelledby="titulo-armador" className="scroll-mt-24 overflow-hidden rounded-sm bg-white text-[#202328]">
       <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
         <div ref={escena} className="relative flex min-w-0 flex-col">
-          <div className="relative flex-1 bg-[radial-gradient(ellipse_at_50%_60%,#2a323b_0%,#0f1215_70%)]">
+          <div className="relative flex-1 bg-[#f6f5f0]">
             <svg
               viewBox={`0 0 ${VW} ${VH}`}
               role="img"
@@ -300,13 +297,6 @@ export default function ConstructorNave() {
               onPointerUp={() => { arrastre.current = null; }}
               onPointerCancel={() => { arrastre.current = null; }}
             >
-              <defs>
-                <radialGradient id="chispa">
-                  <stop offset="0%" stopColor="#fff" />
-                  <stop offset="35%" stopColor="#ffb08f" />
-                  <stop offset="100%" stopColor="#ff6128" stopOpacity="0" />
-                </radialGradient>
-              </defs>
               {dibujo}
             </svg>
 
@@ -318,16 +308,15 @@ export default function ConstructorNave() {
               </button>
               <button type="button" className={boton} onClick={() => { setMeta(4); setVista((v) => ({ ...v, t: sinMovimiento.current ? 4 : 0 })); if (!sinMovimiento.current) setAnimando(true); }} aria-label="Armar de nuevo"><RefreshCw aria-hidden size={18} /></button>
             </div>
-            <p className="pointer-events-none absolute bottom-2 left-3 right-3 text-xs text-gray-400">Arrastra para girar · Esquema referencial, no es un diseño estructural</p>
+            <p className="pointer-events-none absolute bottom-2 left-3 right-3 text-xs text-gray-500">Arrastra para girar · Esquema referencial, no es un diseño estructural</p>
           </div>
 
-          <ol className="grid grid-cols-5 border-t border-white/10">
+          <ol className="grid grid-cols-5 border-t border-gray-200">
             {ETAPAS.map((nombre, i) => (
               <li key={nombre}>
                 <button type="button" onClick={() => irAEtapa(i)} aria-current={etapaActual === i ? "step" : undefined}
-                  className={`relative min-h-14 w-full px-0 text-[10px] font-semibold tracking-tight text-gray-400 hover:text-white aria-[current=step]:text-white sm:text-sm sm:tracking-normal ${foco}`}>
+                  className={`relative min-h-14 w-full px-0 text-[10px] font-semibold tracking-tight text-gray-500 hover:text-black aria-[current=step]:text-black sm:text-sm sm:tracking-normal ${foco}`}>
                   <span aria-hidden className="absolute left-0 top-0 h-[3px] bg-[#ff6128]" style={{ width: `${i === 0 ? 100 : limitar(vista.t - (i - 1)) * 100}%` }} />
-                  <span aria-hidden className="block font-mono text-[10px] text-orange-400">0{i + 1}</span>
                   {nombre}
                 </button>
               </li>
@@ -335,16 +324,16 @@ export default function ConstructorNave() {
           </ol>
         </div>
 
-        <form action="/contacto" className="flex flex-col gap-5 border-t border-white/10 bg-[#171b1f] p-6 lg:border-l lg:border-t-0">
-          <h2 id="titulo-armador" className="text-2xl font-semibold uppercase tracking-tight" style={{ fontFamily: "var(--font-display, Oswald, sans-serif)" }}>Arma tu nave industrial</h2>
+        <form action="/contacto" className="flex flex-col gap-5 border-t border-gray-200 p-6 lg:border-l lg:border-t-0">
+          <h2 id="titulo-armador" className="text-xl font-semibold" style={{ fontFamily: "var(--font-display, Oswald, sans-serif)" }}>Arma tu nave industrial</h2>
           <input type="hidden" name="servicio" value="Naves industriales" />
           <input type="hidden" name="from" value="ficha-naves-industriales" />
 
           {controles.map((c) => (
             <label key={c.clave} className="block">
-              <span className="flex justify-between text-sm text-gray-300">
+              <span className="flex justify-between text-sm text-gray-600">
                 {c.nombre}
-                <strong className="font-mono text-white">{medidas[c.clave]} m</strong>
+                <strong className="text-[#202328]">{medidas[c.clave]} m</strong>
               </span>
               <input type="range" name={c.clave} min={c.min} max={c.max} step={c.step} value={medidas[c.clave]}
                 onChange={(e) => cambiar(c.clave, Number(e.target.value))}
@@ -353,28 +342,28 @@ export default function ConstructorNave() {
           ))}
 
           <div className="grid grid-cols-2 gap-3 text-sm">
-            <label className="block text-gray-300">Alcance
-              <select name="proyecto" value={alcance} onChange={(e) => setAlcance(e.target.value)} className={`mt-1 min-h-11 w-full rounded-sm border border-white/20 bg-[#0f1215] px-2 text-white ${foco}`}>
+            <label className="block text-gray-600">Alcance
+              <select name="proyecto" value={alcance} onChange={(e) => setAlcance(e.target.value)} className={`mt-1 min-h-11 w-full rounded-sm border border-gray-300 bg-white px-2 ${foco}`}>
                 <option value="Nave nueva">Nave nueva</option>
                 <option value="Ampliación de nave existente">Ampliación</option>
               </select>
             </label>
-            <label className="block text-gray-300">Distrito
-              <input name="distrito" value={distrito} onChange={(e) => setDistrito(e.target.value)} placeholder="Ej. Lurín" maxLength={40} className={`mt-1 min-h-11 w-full rounded-sm border border-white/20 bg-[#0f1215] px-2 text-white placeholder:text-gray-500 ${foco}`} />
+            <label className="block text-gray-600">Distrito
+              <input name="distrito" value={distrito} onChange={(e) => setDistrito(e.target.value)} placeholder="Ej. Lurín" maxLength={40} className={`mt-1 min-h-11 w-full rounded-sm border border-gray-300 bg-white px-2 placeholder:text-gray-500 ${foco}`} />
             </label>
           </div>
 
-          <p className="border-y border-white/10 py-3 text-sm text-gray-300">
+          <p className="border-y border-gray-200 py-3 text-sm text-gray-600">
             {alcance === "Nave nueva" ? "Área en planta" : "Área a ampliar"}
-            <span className="block font-mono text-4xl font-bold text-[#ff6128]">{area} m²</span>
+            <span className="block text-2xl font-semibold">{area} m²</span>
           </p>
 
           <div className="grid gap-3">
             <a href={`https://wa.me/51965391256?text=${encodeURIComponent(mensaje)}`} target="_blank" rel="noopener noreferrer"
-              className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#ff6128] px-4 font-bold text-black transition-colors hover:bg-[#ff7d4d] ${foco}`}>
+              className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#ff6128] px-4 font-semibold text-black transition-colors hover:bg-[#ff7d4d] ${foco}`}>
               <MessageCircle aria-hidden size={18} /> Enviar por WhatsApp
             </a>
-            <button type="submit" className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-white/25 px-4 font-semibold text-white hover:bg-white/10 ${foco}`}>
+            <button type="submit" className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-gray-300 px-4 font-semibold hover:bg-gray-100 ${foco}`}>
               Ir al formulario <ArrowRight aria-hidden size={18} />
             </button>
           </div>

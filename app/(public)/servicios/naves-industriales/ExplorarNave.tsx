@@ -15,7 +15,7 @@ export default function ExplorarNave() {
   const [activo, seleccionar] = useState(0);
 
   return (
-    <figure className="overflow-hidden rounded-lg border border-white/15 bg-[#22262b] shadow-2xl shadow-black/40">
+    <figure className="overflow-hidden rounded-sm border border-white/15 bg-[#22262b]">
       <div className="relative">
         <Image
           src="/img/navesIndustriales.jpg"
@@ -25,7 +25,6 @@ export default function ExplorarNave() {
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="h-auto w-full"
         />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
         {elementos.map((item, i) => (
           <button
@@ -37,10 +36,7 @@ export default function ExplorarNave() {
             style={item.punto}
             className={`group absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center ${foco}`}
           >
-            {activo === i && (
-              <span aria-hidden className="absolute inset-1 rounded-full bg-[#ff6128]/60 motion-safe:animate-ping" />
-            )}
-            <span className="relative grid size-9 place-items-center rounded-full border-2 border-white bg-black/75 font-mono text-xs font-bold text-white shadow-lg transition-transform group-hover:scale-110 group-aria-pressed:bg-[#ff6128] group-aria-pressed:text-black motion-reduce:transition-none">
+            <span className="relative grid size-9 place-items-center rounded-full border-2 border-white bg-black/75 font-mono text-xs font-bold text-white transition-transform group-hover:scale-110 group-aria-pressed:bg-[#ff6128] group-aria-pressed:text-black motion-reduce:transition-none">
               0{i + 1}
             </span>
           </button>
