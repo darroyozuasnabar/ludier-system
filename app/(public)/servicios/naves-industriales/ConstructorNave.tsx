@@ -1,266 +1,51 @@
 "use client";
 
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, MessageCircle, Pause, Play, RefreshCw, RotateCcw, RotateCw } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, MessageCircle, Pause, Play, RefreshCw } from "lucide-react";
+import Escena3D, { type Medidas, type Vista } from "./Escena3D";
 
-type P3 = [number, number, number];
-type Medidas = { ancho: number; largo: number; altura: number };
-
-const VW = 900;
-const VH = 560;
-const INCLINACION = 0.42; // ángulo de la cámara (rad)
-const PENDIENTE = 0.15; // pendiente del techo del esquema
 const ETAPAS = ["Trazo", "Columnas", "Pórticos", "Cubierta", "Cerramientos"];
-
+const VISTAS: { id: Vista; nombre: string }[] = [
+  { id: "exterior", nombre: "Exterior" },
+  { id: "interior", nombre: "Por dentro" },
+  { id: "planta", nombre: "Desde arriba" },
+];
 const limitar = (v: number) => Math.min(1, Math.max(0, v));
-const mezclar = (a: P3, b: P3, k: number): P3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-const r1 = (n: number) => Math.round(n * 10) / 10;
-
-function girar([x, y, z]: P3, angulo: number) {
-  const gx = x * Math.cos(angulo) - z * Math.sin(angulo);
-  const gz = x * Math.sin(angulo) + z * Math.cos(angulo);
-  return {
-    x: gx,
-    y: y * Math.cos(INCLINACION) + gz * Math.sin(INCLINACION),
-    fondo: gz * Math.cos(INCLINACION) - y * Math.sin(INCLINACION),
-  };
-}
-
-// Encuadre válido para cualquier ángulo: la nave no "salta" de tamaño al girar.
-function encuadrar({ ancho, largo, altura }: Medidas) {
-  const a = ancho / 2;
-  const l = largo / 2;
-  const cumbrera = altura + a * PENDIENTE;
-  const puntos: P3[] = [
-    [-a, 0, -l - 10], [a, 0, -l - 10], [-a, 0, l], [a, 0, l],
-    [-a, altura, -l], [a, altura, -l], [-a, altura, l], [a, altura, l],
-    [0, cumbrera, -l], [0, cumbrera, l],
-  ];
-  const distancia = Math.hypot(a, l) * 4.5;
-  let maxX = 1, minY = 0, maxY = 1;
-  for (let g = 0; g < 24; g++) {
-    for (const p of puntos) {
-      const q = girar(p, (g * Math.PI) / 12);
-      const f = distancia / (distancia + q.fondo);
-      maxX = Math.max(maxX, Math.abs(q.x * f));
-      minY = Math.min(minY, q.y * f);
-      maxY = Math.max(maxY, q.y * f);
-    }
-  }
-  const escala = Math.min((VW * 0.47) / maxX, (VH * 0.86) / (maxY - minY));
-  return { distancia, escala, centroY: VH / 2 + ((maxY + minY) / 2) * escala };
-}
-
-function dibujar(medidas: Medidas, angulo: number, t: number, zoomCotas: number) {
-  const { ancho, largo, altura } = medidas;
-  const { distancia, escala, centroY } = encuadrar(medidas);
-  const a = ancho / 2;
-  const l = largo / 2;
-  const cumbrera = altura + a * PENDIENTE;
-  const tramos = Math.max(2, Math.round(largo / 6));
-  const z = (i: number) => -l + (largo * i) / tramos;
-
-  const ver = (p: P3) => {
-    const q = girar(p, angulo);
-    const f = distancia / (distancia + q.fondo);
-    return { x: r1(VW / 2 + q.x * f * escala), y: r1(centroY - q.y * f * escala), fondo: q.fondo };
-  };
-
-  // Avance de cada pieza dentro de su etapa, escalonado de adelante hacia atrás.
-  const avance = (etapa: number, orden: number) => limitar(limitar(t - (etapa - 1)) * 1.6 - orden * 0.6);
-
-  const piezas: { fondo: number; nodo: ReactNode }[] = [];
-
-  const barra = (clave: string, desde: P3, hasta: P3, k: number, grosor: number, color = "#2b3036") => {
-    if (k <= 0) return;
-    const fin = mezclar(desde, hasta, k);
-    const p = ver(desde);
-    const q = ver(fin);
-    const colocando = k < 1;
-    piezas.push({
-      fondo: (p.fondo + q.fondo) / 2,
-      nodo: <line key={clave} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={colocando ? "#d9541e" : color} strokeWidth={grosor} strokeLinecap="round" />,
-    });
-  };
-
-  const cara = (clave: string, puntos: P3[], color: string, opacidad: number) => {
-    if (opacidad <= 0) return;
-    const v = puntos.map(ver);
-    piezas.push({
-      fondo: v.reduce((s, p) => s + p.fondo, 0) / v.length,
-      nodo: <polygon key={clave} points={v.map((p) => `${p.x},${p.y}`).join(" ")} fill={color} fillOpacity={r1(opacidad * 10) / 10} stroke={color} strokeOpacity={opacidad * 0.8} strokeWidth={0.8} strokeLinejoin="round" />,
-    });
-  };
-
-  for (let i = 0; i <= tramos; i++) {
-    const o = i / tramos;
-    for (const x of [-a, a]) barra(`col${i}${x}`, [x, 0, z(i)], [x, altura, z(i)], avance(1, o), 3.4);
-    for (const x of [-a, a]) barra(`vig${i}${x}`, [x, altura, z(i)], [0, cumbrera, z(i)], avance(2, o), 3.4);
-    barra(`ten${i}`, [-a, altura, z(i)], [a, altura, z(i)], avance(2, o), 1, "#8d96a0");
-  }
-
-  for (let i = 0; i < tramos; i++) {
-    const o = i / tramos;
-    for (const x of [-a, a]) barra(`ale${i}${x}`, [x, altura, z(i)], [x, altura, z(i + 1)], avance(2, o), 2);
-    barra(`cum${i}`, [0, cumbrera, z(i)], [0, cumbrera, z(i + 1)], avance(2, o), 2);
-
-    // Arriostres en los tramos extremos.
-    if (i === 0 || i === tramos - 1) {
-      for (const x of [-a, a]) {
-        barra(`x1${i}${x}`, [x, 0, z(i)], [x, altura, z(i + 1)], avance(2, o), 1, "#c2673f");
-        barra(`x2${i}${x}`, [x, altura, z(i)], [x, 0, z(i + 1)], avance(2, o), 1, "#c2673f");
-      }
-    }
-
-    for (const lado of [-1, 1]) {
-      for (const k of [0.33, 0.66]) {
-        const desde = mezclar([lado * a, altura, z(i)], [0, cumbrera, z(i)], k);
-        const hasta: P3 = [desde[0], desde[1], z(i + 1)];
-        barra(`cor${i}${lado}${k}`, desde, hasta, avance(3, o), 0.9, "#7a828c");
-      }
-      cara(`tec${i}${lado}`, [[lado * a, altura, z(i)], [0, cumbrera, z(i)], [0, cumbrera, z(i + 1)], [lado * a, altura, z(i + 1)]], "#8b949e", avance(3, o) * 0.4);
-
-      const h = altura * avance(4, o);
-      if (h > 0) cara(`mur${i}${lado}`, [[lado * a, 0, z(i)], [lado * a, h, z(i)], [lado * a, h, z(i + 1)], [lado * a, 0, z(i + 1)]], "#aab3bd", 0.24);
-    }
-  }
-
-  // Tímpanos: el frontal deja libre el vano del portón.
-  const k = avance(4, 0.5);
-  if (k > 0) {
-    const vano = Math.min(5, ancho * 0.35) / 2;
-    const alto = Math.min(4.5, altura * 0.75);
-    cara("atras", [[-a, 0, l], [a, 0, l], [a, altura * k, l], [0, cumbrera * k, l], [-a, altura * k, l]], "#aab3bd", 0.3);
-    cara("frente", [[-a, 0, -l], [-vano, 0, -l], [-vano, alto * k, -l], [vano, alto * k, -l], [vano, 0, -l], [a, 0, -l], [a, altura * k, -l], [0, cumbrera * k, -l], [-a, altura * k, -l]], "#aab3bd", 0.3);
-  }
-
-  // Camión y persona como referencia de escala.
-  const caja = (clave: string, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, color: string) => {
-    const caras: P3[][] = [
-      [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]],
-      [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]],
-      [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]],
-      [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]],
-      [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]],
-    ];
-    caras.forEach((c, i) => cara(`${clave}${i}`, c, color, 0.55));
-  };
-  caja("carga", -1.25, 1.25, 1, 3.4, -l - 7.5, -l - 3, "#8b949e");
-  caja("cabina", -1.2, 1.2, 0.6, 2.6, -l - 9.6, -l - 7.8, "#4b525a");
-  const xp = Math.min(a - 1, 3.5);
-  barra("persona", [xp, 0, -l - 3], [xp, 1.45, -l - 3], 1, 3, "#2b3036");
-  const cabeza = ver([xp, 1.75, -l - 3]);
-  piezas.push({ fondo: cabeza.fondo, nodo: <circle key="cabeza" cx={cabeza.x} cy={cabeza.y} r={r1(Math.max(2, 0.22 * escala))} fill="#2b3036" /> });
-
-  piezas.sort((p, q) => q.fondo - p.fondo);
-
-  // Suelo, huella y cotas.
-  const linea = (clave: string, desde: P3, hasta: P3, color: string, extra?: object) => {
-    const p = ver(desde);
-    const q = ver(hasta);
-    return <line key={clave} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={color} {...extra} />;
-  };
-  const suelo: ReactNode[] = [];
-  const gx = Math.ceil((a + 5) / 5) * 5;
-  const gz = Math.ceil((l + 10) / 5) * 5;
-  for (let x = -gx; x <= gx; x += 5) suelo.push(linea(`gx${x}`, [x, 0, -gz], [x, 0, gz], "#000000", { strokeOpacity: 0.08 }));
-  for (let v = -gz; v <= gz; v += 5) suelo.push(linea(`gz${v}`, [-gx, 0, v], [gx, 0, v], "#000000", { strokeOpacity: 0.08 }));
-  const esquinas: P3[] = [[-a, 0, -l], [a, 0, -l], [a, 0, l], [-a, 0, l]];
-  esquinas.forEach((p, i) => suelo.push(linea(`h${i}`, p, esquinas[(i + 1) % 4], "#c2410c", { strokeDasharray: "7 5", strokeWidth: 1.5 })));
-
-  const cota = (clave: string, punto: P3, texto: string) => {
-    const p = ver(punto);
-    return (
-      <g key={clave} transform={`translate(${p.x} ${p.y}) scale(${zoomCotas})`}>
-        <rect x={-31} y={-12} width={62} height={24} fill="#fff" stroke="#2b3036" strokeOpacity={0.5} />
-        <text textAnchor="middle" y={4.5} fill="#202328" fontSize={13} fontFamily="ui-monospace, monospace" fontWeight={700}>{texto}</text>
-      </g>
-    );
-  };
-  // Las cotas se colocan en los lados más cercanos a la cámara.
-  const xc = ver([a, 0, 0]).fondo < ver([-a, 0, 0]).fondo ? a : -a;
-  const zc = ver([0, 0, l]).fondo < ver([0, 0, -l]).fondo ? l : -l;
-  const cotas = [
-    cota("ca", [0, 0, zc * 1.04 + Math.sign(zc)], `${ancho} m`),
-    cota("cl", [xc * 1.04 + Math.sign(xc) * 1.5, 0, 0], `${largo} m`),
-    cota("ch", [xc, altura / 2, -zc], `${altura} m`),
-  ];
-
-  return (
-    <>
-      {suelo}
-      {piezas.map((p) => p.nodo)}
-      {cotas}
-    </>
-  );
-}
 
 const foco = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400";
-const boton = `grid size-11 place-items-center rounded-sm border border-gray-300 bg-white text-[#202328] transition-colors hover:border-[#202328] ${foco}`;
+const boton = `min-h-10 rounded-sm px-3 text-sm font-semibold text-white aria-pressed:bg-white aria-pressed:text-black ${foco}`;
+const barra = "pointer-events-auto flex gap-1 rounded-sm bg-black/60 p-1 backdrop-blur";
 
 export default function ConstructorNave() {
   const [medidas, setMedidas] = useState<Medidas>({ ancho: 20, largo: 40, altura: 7 });
   const [alcance, setAlcance] = useState("Nave nueva");
   const [distrito, setDistrito] = useState("");
-  const [vista, setVista] = useState({ t: 0, angulo: 0.65 });
+  const [vista, setVista] = useState<Vista>("exterior");
+  const [atardecer, setAtardecer] = useState(false);
+  const [estructura, setEstructura] = useState(false);
   const [meta, setMeta] = useState(4);
+  const [t, setT] = useState(0);
+  const [reinicio, setReinicio] = useState({ desde: 0, id: 0 });
   const [animando, setAnimando] = useState(true);
-  const [visible, setVisible] = useState(false);
-  const [zoomCotas, setZoomCotas] = useState(1);
-  const escena = useRef<HTMLDivElement>(null);
-  const arrastre = useRef<number | null>(null);
-  const sinMovimiento = useRef(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      sinMovimiento.current = true;
-      setAnimando(false);
-      setVista((v) => ({ ...v, t: 4 }));
-    }
-    const el = escena.current;
-    if (!el) return;
-    // En pantallas angostas las cotas se agrandan para que se puedan leer.
-    const tamano = new ResizeObserver(([e]) => setZoomCotas(e.contentRect.width < 520 ? 1.8 : 1));
-    tamano.observe(el);
-    const observador = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
-    observador.observe(el);
-    return () => {
-      observador.disconnect();
-      tamano.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!visible || !animando) return;
-    let cuadro = 0;
-    let antes = performance.now();
-    const paso = (ahora: number) => {
-      const dt = Math.min(0.05, (ahora - antes) / 1000);
-      antes = ahora;
-      setVista((v) => ({
-        t: Math.min(meta, v.t + dt * 0.7),
-        angulo: arrastre.current === null ? v.angulo + dt * 0.09 : v.angulo,
-      }));
-      cuadro = requestAnimationFrame(paso);
-    };
-    cuadro = requestAnimationFrame(paso);
-    return () => cancelAnimationFrame(cuadro);
-  }, [visible, animando, meta]);
 
   const irAEtapa = (i: number) => {
     setMeta(i);
-    const quieto = sinMovimiento.current;
-    setVista((v) => ({ ...v, t: quieto ? i : Math.max(0, i - 1) }));
-    if (!quieto) setAnimando(true);
+    setReinicio((r) => ({ desde: Math.max(0, i - 1), id: r.id + 1 }));
+    setAnimando(true);
+    // Para ver la estructura mientras se arma, se vuelve a la vista exterior.
+    if (i < 4) setVista("exterior");
   };
-  const rotar = (d: number) => setVista((v) => ({ ...v, angulo: v.angulo + d }));
+  const armarDeNuevo = () => {
+    setMeta(4);
+    setVista("exterior");
+    setReinicio((r) => ({ desde: 0, id: r.id + 1 }));
+    setAnimando(true);
+  };
   const cambiar = (clave: keyof Medidas, valor: number) => {
     setMedidas((m) => ({ ...m, [clave]: valor }));
     setMeta(4);
-    setVista((v) => ({ ...v, t: 4 }));
   };
 
-  const dibujo = useMemo(() => dibujar(medidas, vista.angulo, vista.t, zoomCotas), [medidas, vista, zoomCotas]);
   const area = medidas.ancho * medidas.largo;
   const mensaje = [
     "Hola LUDIER, quiero cotizar una nave industrial.",
@@ -269,7 +54,7 @@ export default function ConstructorNave() {
     `Área aproximada: ${area} m²`,
     distrito.trim() && `Distrito: ${distrito.trim()}`,
   ].filter(Boolean).join("\n");
-  const etapaActual = Math.ceil(vista.t - 0.001);
+  const etapaActual = Math.ceil(t - 0.001);
 
   const controles: { clave: keyof Medidas; nombre: string; min: number; max: number; step: number }[] = [
     { clave: "ancho", nombre: "Ancho", min: 10, max: 40, step: 1 },
@@ -280,35 +65,25 @@ export default function ConstructorNave() {
   return (
     <section id="cotizar-nave" aria-labelledby="titulo-armador" className="scroll-mt-24 overflow-hidden rounded-sm bg-white text-[#202328]">
       <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div ref={escena} className="relative flex min-w-0 flex-col">
-          <div className="relative flex-1 bg-[#f6f5f0]">
-            <svg
-              viewBox={`0 0 ${VW} ${VH}`}
-              role="img"
-              aria-label={`Esquema 3D de una nave industrial de estructura metálica de ${medidas.ancho} por ${medidas.largo} metros y ${medidas.altura} metros de altura libre`}
-              className="h-full min-h-[280px] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
-              onPointerDown={(e) => { arrastre.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
-              onPointerMove={(e) => {
-                if (arrastre.current === null) return;
-                const d = e.clientX - arrastre.current;
-                arrastre.current = e.clientX;
-                rotar(d * 0.008);
-              }}
-              onPointerUp={() => { arrastre.current = null; }}
-              onPointerCancel={() => { arrastre.current = null; }}
-            >
-              {dibujo}
-            </svg>
-
-            <div className="absolute right-3 top-3 flex gap-2">
-              <button type="button" className={boton} onClick={() => rotar(-0.4)} aria-label="Girar a la izquierda"><RotateCcw aria-hidden size={18} /></button>
-              <button type="button" className={boton} onClick={() => rotar(0.4)} aria-label="Girar a la derecha"><RotateCw aria-hidden size={18} /></button>
-              <button type="button" className={boton} onClick={() => setAnimando(!animando)} aria-label={animando ? "Pausar animación" : "Reproducir animación"}>
-                {animando ? <Pause aria-hidden size={18} /> : <Play aria-hidden size={18} />}
-              </button>
-              <button type="button" className={boton} onClick={() => { setMeta(4); setVista((v) => ({ ...v, t: sinMovimiento.current ? 4 : 0 })); if (!sinMovimiento.current) setAnimando(true); }} aria-label="Armar de nuevo"><RefreshCw aria-hidden size={18} /></button>
+        <div className="relative flex min-w-0 flex-col">
+          <div className="relative min-h-[420px] flex-1 sm:min-h-[560px]">
+            <Escena3D medidas={medidas} meta={meta} reinicio={reinicio} vista={vista} atardecer={atardecer} estructura={estructura} animando={animando} onAvance={setT} />
+            <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap justify-between gap-2">
+              <div className={barra} role="group" aria-label="Punto de vista">
+                {VISTAS.map((v) => <button key={v.id} type="button" className={boton} aria-pressed={vista === v.id} onClick={() => setVista(v.id)}>{v.nombre}</button>)}
+              </div>
+              <div className={barra}>
+                <button type="button" className={boton} aria-pressed={estructura} onClick={() => setEstructura(!estructura)}>Ver estructura</button>
+                <button type="button" className={boton} onClick={() => setAtardecer(!atardecer)}>{atardecer ? "De día" : "Atardecer"}</button>
+              </div>
             </div>
-            <p className="pointer-events-none absolute bottom-2 left-3 right-3 text-xs text-gray-500">Arrastra para girar · Esquema referencial, no es un diseño estructural</p>
+            <div className="pointer-events-none absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
+              <p className="rounded-sm bg-black/60 px-2 py-1 text-xs text-white">Arrastra para girar · Modelo referencial, no es un diseño estructural</p>
+              <div className={barra}>
+                <button type="button" className={boton} onClick={() => setAnimando(!animando)} aria-label={animando ? "Pausar animación" : "Reproducir animación"}>{animando ? <Pause aria-hidden size={18} /> : <Play aria-hidden size={18} />}</button>
+                <button type="button" className={boton} onClick={armarDeNuevo} aria-label="Armar de nuevo"><RefreshCw aria-hidden size={18} /></button>
+              </div>
+            </div>
           </div>
 
           <ol className="grid grid-cols-5 border-t border-gray-200">
@@ -316,7 +91,7 @@ export default function ConstructorNave() {
               <li key={nombre}>
                 <button type="button" onClick={() => irAEtapa(i)} aria-current={etapaActual === i ? "step" : undefined}
                   className={`relative min-h-14 w-full px-0 text-[10px] font-semibold tracking-tight text-gray-500 hover:text-black aria-[current=step]:text-black sm:text-sm sm:tracking-normal ${foco}`}>
-                  <span aria-hidden className="absolute left-0 top-0 h-[3px] bg-[#ff6128]" style={{ width: `${i === 0 ? 100 : limitar(vista.t - (i - 1)) * 100}%` }} />
+                  <span aria-hidden className="absolute left-0 top-0 h-[3px] bg-[#ff6128]" style={{ width: `${i === 0 ? 100 : limitar(t - (i - 1)) * 100}%` }} />
                   {nombre}
                 </button>
               </li>
