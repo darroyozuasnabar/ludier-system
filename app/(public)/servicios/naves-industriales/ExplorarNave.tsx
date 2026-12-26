@@ -22,8 +22,7 @@ export default function ExplorarNave() {
           alt="Estructura metálica de nave industrial con columnas y vigas de cubierta"
           width={739}
           height={415}
-          preload
-          sizes="(min-width: 1024px) 55vw, 100vw"
+          sizes="(min-width: 1024px) 50vw, 100vw"
           className="h-auto w-full"
         />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
