@@ -32,7 +32,6 @@ export default function Escena3D(props: Props) {
     let limpiar = () => {};
 
     // Three.js se descarga aparte, así no retrasa la carga del texto de la página.
-    // @ts-expect-error Three.js is resolved by the installed package at build time.
     import("three").then((THREE) => {
       if (cancelado) return;
       let renderer: any;
