@@ -61,7 +61,7 @@ export default function ServicioCard({ servicio }: { servicio: ServicioCatalogo 
           </span>
         </div>
       </Link>
-      <div className="flex min-h-[4.5rem] items-center border-t border-[var(--ludier-border)] bg-[var(--ludier-paper)] px-6 py-3">
+      <div className="flex min-h-[4.5rem] flex-wrap items-center gap-x-4 border-t border-[var(--ludier-border)] bg-[var(--ludier-paper)] px-6 py-3">
         {links.map((link) => (
           <Link
             key={link.href}

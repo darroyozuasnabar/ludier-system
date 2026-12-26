@@ -39,6 +39,7 @@ export const SERVICIOS_CATALOGO: ServicioCatalogo[] = [
     linkLabel: "Ver estructuras metálicas",
     relatedLinks: [
       { label: "Techos y coberturas metálicas", href: "/servicios/estructuras-metalicas-para-techos" },
+      { label: "Naves industriales", href: "/servicios/estructuras-metalicas#naves-industriales" },
     ],
   },
   {

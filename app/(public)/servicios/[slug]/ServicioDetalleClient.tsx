@@ -899,6 +899,21 @@ export default function ServicioDetalleClient({ slug }: { slug: string }) {
       </section>
 
       {/* SUB-SERVICIOS */}
+      {slug === "estructuras-metalicas" && (
+        <section id="naves-industriales" aria-labelledby="titulo-naves" className="scroll-mt-24 border-b border-[#D8D8D4] bg-white px-6 py-16">
+          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
+            <div>
+              <h2 id="titulo-naves" className="text-3xl font-semibold text-[#1E2126]">Estructuras metálicas para naves industriales en Lima</h2>
+              <p className="mt-4 leading-relaxed text-[#454950]">Cotiza la fabricación y el montaje de la estructura de tu almacén, taller o planta. Podemos revisar en conjunto los pórticos, la cobertura y los cerramientos que figuran en tus planos, tanto para una nave nueva como para una ampliación.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold text-[#1E2126]">¿Qué necesitamos para cotizar tu nave?</h3>
+              <p className="mt-3 leading-relaxed text-[#454950]">Indica el distrito, el uso de la nave, el ancho, el largo y la altura libre que necesitas. Si tienes planos o metrados, menciónalos junto con la fecha prevista de montaje y las condiciones de acceso a la obra.</p>
+              <Link href="/contacto?servicio=Naves%20industriales&from=estructuras-naves" className="mt-5 inline-flex rounded-sm bg-[#1E2126] px-5 py-3 font-semibold text-white hover:bg-[#383C42]">Cotizar mi nave industrial</Link>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="py-20 lg:py-28">
         <div
           ref={gridRef}

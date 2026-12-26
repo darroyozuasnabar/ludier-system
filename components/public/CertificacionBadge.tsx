@@ -89,7 +89,7 @@ export default function CertificacionBadge() {
               <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#8B8F86]">
                 <span className="flex items-center gap-1">
                   <Award className="h-3.5 w-3.5 text-[#FF5A1F]" />
-                  ISO 9001 • 14001 • 45001 • 37001
+                  Homologación por Hodelpe
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="h-3 w-3 text-[#FF5A1F]">✓</span>

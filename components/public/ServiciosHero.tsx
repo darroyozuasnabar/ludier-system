@@ -5,32 +5,8 @@ import { ArrowRight, CheckCircle, ChevronDown, PhoneCall } from "lucide-react";
 import Reveal from "@/components/public/Reveal";
 import ScrollToLink from "@/components/public/ScrollToLink";
 import ServiciosShowcase from "@/components/public/ServiciosShowcase";
-import { useEffect, useState } from "react";
 
 export default function ServiciosHero() {
-  const [typedText, setTypedText] = useState("");
-  const fullText = "metalmecánica";
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setTypedText(fullText);
-      return;
-    }
-
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < fullText.length) {
-        setTypedText(fullText.slice(0, i + 1));
-        i++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 80);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section className="relative overflow-hidden bg-[#14161A] pb-16 pt-28 lg:pb-24 lg:pt-36">
       {/* Fondo de Grid y Glow */}
@@ -58,8 +34,7 @@ export default function ServiciosHero() {
               <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl">
                 Servicios de{" "}
                 <span className="text-[#FF5A1F]">
-                  {typedText}
-                  <span className="animate-pulse">|</span>
+                  metalmecánica
                 </span>
               </h1>
             </Reveal>
