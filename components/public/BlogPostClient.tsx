@@ -400,7 +400,6 @@ export default function BlogPostClient({
         <CotizacionRapida
           key={post.slug}
           servicio={servicio}
-          origen={`blog-${post.slug}-rapido`}
           foto={obra?.foto ?? post.imagen}
           fotoAlt={obra?.detalle ?? post.titulo}
           encuadre={obra?.encuadre}
