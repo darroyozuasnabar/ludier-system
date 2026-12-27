@@ -76,6 +76,7 @@ export async function POST(req: NextRequest) {
     // 4. Correo al cliente
     // FIX MOBILE F1: el acuse es secundario; su fallo no debe impedir captar el lead.
     try {
+    if (email) {
     const clientEmail = await resend.emails.send({
       from: 'LUDIER <contacto@grupoludier.com>',
       to: email,
@@ -114,6 +115,7 @@ export async function POST(req: NextRequest) {
     });
 
     if (clientEmail.error) console.error(clientEmail.error.message);
+    }
     } catch (error) {
       console.error(error instanceof Error ? error.message : 'Error al enviar el acuse');
     }
@@ -144,9 +146,9 @@ export async function POST(req: NextRequest) {
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #1E2126;">Email:</td>
-                <td style="padding: 8px 0; color: #565C63;"><a href="mailto:${email}">${email}</a></td>
+                <td style="padding: 8px 0; color: #565C63;">${email ? `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : "No dejó correo"}</td>
               </tr>
-              ${telefono ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #1E2126;">Teléfono:</td><td style="padding: 8px 0; color: #565C63;">${telefono}</td></tr>` : ''}
+              ${telefono ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #1E2126;">Teléfono:</td><td style="padding: 8px 0; color: #565C63;">${escapeHtml(telefono)}</td></tr>` : ''}
               <tr>
                 <td style="padding: 8px 0; font-weight: bold; color: #1E2126;">Asunto:</td>
                 <td style="padding: 8px 0; color: #565C63;">${sanitizedAsunto}</td>

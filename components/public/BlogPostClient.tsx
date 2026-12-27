@@ -16,6 +16,7 @@ import {
 import type { BlogPost } from "@/lib/blog-posts";
 import WhatsAppLink from "@/components/public/WhatsAppLink";
 import GaleriaReferencia from "@/components/public/GaleriaReferencia";
+import CotizacionRapida from "@/components/public/CotizacionRapida";
 
 const FONT_DISPLAY = 'var(--font-display, Oswald, ui-sans-serif, sans-serif)';
 const FONT_BODY = 'var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif)';
@@ -62,6 +63,13 @@ const obrasPorGuia: Record<string, ObraDeGuia> = {
   },
 };
 
+const mensajesWhatsApp: Record<string, string> = {
+  "barandas-metalicas-balcones-guia": "Hola LUDIER, quiero cotizar barandas. Metros lineales: ___, acabado: ___, distrito: ___.",
+  "escaleras-metalicas-edificios-guia": "Hola LUDIER, quiero cotizar una escalera. Uso: ___, altura a subir: ___, distrito: ___.",
+  "cercos-perimetrales-industrial-guia": "Hola LUDIER, quiero cotizar un cerco. Largo: ___, altura: ___, distrito: ___.",
+  "chutes-metalicos-construccion-guia": "Hola LUDIER, quiero cotizar un chute. Número de pisos: ___, fecha de inicio: ___, distrito: ___.",
+};
+
 export default function BlogPostClient({
   post,
   relacionados,
@@ -82,7 +90,9 @@ export default function BlogPostClient({
   const whatsappUrl = `https://wa.me/51965391256?text=${encodeURIComponent(
     portonesGuide
       ? "Hola LUDIER, quiero cotizar un portón. El ancho es ___, el alto es ___ y el distrito es ___."
-      : `Hola LUDIER, leí el artículo "${post.titulo}" y quiero cotizar un proyecto similar.`
+      : obra
+        ? mensajesWhatsApp[post.slug]
+        : `Hola LUDIER, leí el artículo "${post.titulo}" y quiero cotizar un proyecto similar.`
   )}`;
   // FIX SEO PORTONES: dividir solo en un h2 de nivel superior para insertar un CTA React medible.
   const splitAt = portonesGuide?.inlineAnchor
@@ -235,6 +245,13 @@ export default function BlogPostClient({
                 <Link href={`/proyectos/${obra.proyecto}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">Ver la obra <ArrowRight size={15} aria-hidden /></Link>
                 <p className="mt-2 text-sm leading-relaxed text-[#494D52]">{obra.datos}</p>
                 <Link href={`/servicios/${obra.ficha}`} className="mt-4 inline-flex min-h-11 items-center rounded-sm bg-[#202328] px-4 py-2 text-sm font-semibold text-white">Ver servicio de {obra.servicio.toLowerCase()}</Link>
+                <div className="mt-2 flex flex-col items-start">
+                  <WhatsAppLink href={whatsappUrl} location={`blog-arriba-${post.slug}`} page={`blog-${post.slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+                    <MessageCircle className="h-4 w-4" aria-hidden /> Cotizar con mis medidas
+                  </WhatsAppLink>
+                  <a href="#cotizar" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Prefiero que me llamen</a>
+                  <Link href="/servicios/empresas-estructuras-metalicas" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">¿Es para una obra? Servicio para constructoras</Link>
+                </div>
               </div>
             </section>
           ) : <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-[#E3E1D8] bg-[#14161A] shadow-xl mb-12">
@@ -376,6 +393,10 @@ export default function BlogPostClient({
             </div>
           </div>
         </section>
+      )}
+
+      {servicio && (
+        <CotizacionRapida key={post.slug} servicio={servicio} origen={`blog-${post.slug}-rapido`} />
       )}
 
       {/* CTA FINAL */}

@@ -13,7 +13,8 @@ export const contactoSchema = z.object({
     ctaSource: z.string().max(100).regex(/^[a-zA-Z0-9_.:-]*$/),
   }).default({ landingPath: "/contacto", currentPath: "/contacto", ctaSource: "" }),
   nombre: nombreSchema,
-  email: emailSchema,
+  // El formulario corto de las guías pide celular; el correo queda opcional.
+  email: emailSchema.or(z.literal("")).default(""),
   telefono: phoneSchema,
   // FIX TRACKING F5: aceptar empresa opcional para persistirla en Lead sin cambiar el formulario.
   empresa: z.string().trim().max(150, "La empresa no puede exceder los 150 caracteres").optional(),
@@ -22,6 +23,9 @@ export const contactoSchema = z.object({
     .min(3, "El asunto debe tener al menos 3 caracteres")
     .max(100, "El asunto no puede exceder los 100 caracteres"),
   mensaje: mensajeSchema,
+}).refine((d) => d.email !== "" || (d.telefono ?? "").replace(/\D/g, "").length >= 9, {
+  path: ["telefono"],
+  message: "Déjanos un celular de 9 dígitos o un correo",
 });
 
 export type ContactoWebInput = z.infer<typeof contactoSchema>;
