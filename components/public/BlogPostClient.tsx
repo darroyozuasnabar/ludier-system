@@ -246,10 +246,9 @@ export default function BlogPostClient({
                 <p className="mt-2 text-sm leading-relaxed text-[#494D52]">{obra.datos}</p>
                 <Link href={`/servicios/${obra.ficha}`} className="mt-4 inline-flex min-h-11 items-center rounded-sm bg-[#202328] px-4 py-2 text-sm font-semibold text-white">Ver servicio de {obra.servicio.toLowerCase()}</Link>
                 <div className="mt-2 flex flex-col items-start">
-                  <WhatsAppLink href={whatsappUrl} location={`blog-arriba-${post.slug}`} page={`blog-${post.slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
-                    <MessageCircle className="h-4 w-4" aria-hidden /> Cotizar con mis medidas
+                  <WhatsAppLink href={whatsappUrl} location={`blog-arriba-${post.slug}`} page={`blog-${post.slug}`} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 text-base font-semibold text-[#14161A]">
+                    <MessageCircle className="h-5 w-5" aria-hidden /> Cotizar por WhatsApp
                   </WhatsAppLink>
-                  <a href="#cotizar" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Prefiero que me llamen</a>
                   <Link href="/servicios/empresas-estructuras-metalicas" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">¿Es para una obra? Servicio para constructoras</Link>
                 </div>
               </div>
@@ -396,10 +395,19 @@ export default function BlogPostClient({
       )}
 
       {servicio && (
-        <CotizacionRapida key={post.slug} servicio={servicio} origen={`blog-${post.slug}-rapido`} />
+        <CotizacionRapida
+          key={post.slug}
+          servicio={servicio}
+          origen={`blog-${post.slug}-rapido`}
+          foto={obra?.foto ?? post.imagen}
+          fotoAlt={obra?.detalle ?? post.titulo}
+          whatsappUrl={whatsappUrl}
+          page={`blog-${post.slug}`}
+        />
       )}
 
-      {/* CTA FINAL */}
+      {/* CTA FINAL: las guías de servicio ya cierran con el bloque de WhatsApp. */}
+      {!servicio && (
       <section className="bg-white py-16 lg:py-24 border-t border-[#E3E1D8]">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <div className="bg-gradient-to-br from-[#FF5A1F]/5 to-[#FF7A44]/5 border border-[#FF5A1F]/10 rounded-2xl p-8 md:p-12 shadow-sm">
@@ -445,6 +453,7 @@ export default function BlogPostClient({
           </div>
         </div>
       </section>
+      )}
 
       {/* FIX MOBILE F3B: reglas limitadas al HTML del artículo, sin plugin typography. */}
       <style jsx global>{`

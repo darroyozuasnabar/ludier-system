@@ -35,7 +35,8 @@ export async function POST(req: NextRequest) {
     const validated = await validateBody(req, contactoSchema);
     if (validated instanceof NextResponse) return validated;
 
-    const { nombre, email, telefono, asunto, mensaje } = validated;
+    const { nombre, telefono, asunto, mensaje } = validated;
+    const email = validated.email ?? "";
     // FIX TRACKING F5: defaults compatibles con el tipo de entrada de Zod y clientes antiguos.
     const leadId = validated.leadId ?? crypto.randomUUID();
     const source = validated.source ?? { landingPath: "/contacto", currentPath: "/contacto", ctaSource: "" };
