@@ -95,7 +95,7 @@ const FAQS = [
   },
   {
     q: "¿El techo metálico requiere mantenimiento?",
-    a: "Un techo con acero galvanizado y pintura electrostática puede durar décadas sin mantenimiento. Si el ambiente es muy corrosivo (cerca al mar o industria química), recomendamos una revisión anual de anclajes y sellados.",
+    a: "Sí. Conviene revisar anclajes, sellos y acabado de forma periódica. La frecuencia depende del ambiente: cerca al mar o en industrias con agentes corrosivos se requiere más control.",
   },
   {
     q: "¿Resisten los techos metálicos los sismos y el viento?",
@@ -107,15 +107,15 @@ const FAQS = [
   },
   {
     q: "¿En cuánto tiempo entregan y montan el techo?",
-    a: "El tiempo varía según la complejidad. Para un techo de 100 m², la fabricación toma 1-2 semanas y el montaje 2-3 días. Al enviar tus planos te damos un plazo exacto.",
+    a: "Depende del área, la complejidad y las condiciones de la obra. Al revisar tus planos te indicamos el plazo de fabricación y montaje.",
   },
 ];
 
 const MATERIALS = [
-  { name: "Calamina Galvanizada", use: "Naves industriales, almacenes, techos livianos", corrosion: "Alta", cost: "Menor", featured: true },
-  { name: "Panel Aislante (Poliuretano)", use: "Cámaras frigoríficas, naves con control de temperatura", corrosion: "Muy alta", cost: "Mayor" },
-  { name: "Cobertura de Policarbonato", use: "Estacionamientos, patios, azoteas", corrosion: "Alta", cost: "Medio" },
-  { name: "Teja Metálica", use: "Proyectos residenciales, techos decorativos", corrosion: "Alta", cost: "Mayor" },
+  { name: "Calamina Galvanizada", use: "Naves industriales, almacenes, techos livianos", cost: "Menor" },
+  { name: "Panel Aislante (Poliuretano)", use: "Cámaras frigoríficas, naves con control de temperatura", cost: "Mayor" },
+  { name: "Cobertura de Policarbonato", use: "Estacionamientos, patios, azoteas", cost: "Medio" },
+  { name: "Teja Metálica", use: "Proyectos residenciales, techos decorativos", cost: "Mayor" },
 ];
 
 const PROCESS = [
@@ -307,7 +307,8 @@ export default function TechosMetalicosPage() {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "Servicios", item: `${SITE_URL}/servicios` },
-      { "@type": "ListItem", position: 3, name: "Techos Metálicos", item: PAGE_URL },
+      { "@type": "ListItem", position: 3, name: "Estructuras Metálicas", item: `${SITE_URL}/servicios/estructuras-metalicas` },
+      { "@type": "ListItem", position: 4, name: "Techos Metálicos", item: PAGE_URL },
     ],
   };
 
@@ -392,32 +393,6 @@ export default function TechosMetalicosPage() {
           </div>
         </section>
 
-        {/* CHIPS DE SUBCATEGORÍA */}
-        <nav
-          aria-label="Otras subcategorías de estructuras metálicas"
-          className="border-b border-[#E3E1D8] bg-white"
-        >
-          <div className="mx-auto max-w-6xl px-4 py-4">
-            <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-[#8B8F86]">
-              Otras soluciones de Estructuras Metálicas
-            </p>
-            {/* FIX OVERFLOW MOBILE: D — permitir reducir el ancho mínimo de cada chip. */}
-            <ul className="flex flex-wrap gap-2">
-              {OTHER_SUBCATEGORIES.map((sub) => (
-                <li key={sub.id} className="min-w-0">
-                  <Link
-                    href={`/servicios/estructuras-metalicas#${sub.id}`}
-                    className="inline-flex items-center gap-1.5 border border-[#E3E1D8] bg-[#F7F7F4] px-3.5 py-2 text-sm font-medium text-[#1E2126] transition-colors hover:border-[#FF5A1F] hover:bg-[#FFF3EC] hover:text-[#FF5A1F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
-                  >
-                    {sub.title}
-                    <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-
         {/* FRANJA DE CONFIANZA */}
         <section className="border-b border-[#E3E1D8] bg-white py-5" aria-label="Por qué trabajar con LUDIER">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 md:grid-cols-4">
@@ -446,34 +421,27 @@ export default function TechosMetalicosPage() {
                 ¿Por qué elegir un techo metálico para tu obra?
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-[#565C63]">
-                En Lima, los techos de concreto o fibrocemento se agrietan con el tiempo y requieren mantenimiento constante. El techo metálico galvanizado ofrece una solución duradera y de bajo mantenimiento:
+                Un techo metálico se fabrica en taller y se monta por tramos. El material se elige según el uso del espacio, el área a cubrir y el ambiente de la obra:
               </p>
 
               {/* FIX OVERFLOW MOBILE: E — limitar el scroll horizontal al wrapper de tabla. */}
               <div className="mt-6 overflow-x-auto max-w-full">
-                <table className="w-full min-w-[560px] border-collapse bg-white text-left text-sm">
+                <table className="w-full min-w-[480px] border-collapse bg-white text-left text-sm">
                   <caption className="sr-only">Comparación de materiales para techos</caption>
                   <thead>
                     <tr className="border-b border-[#E3E1D8] bg-[#EFEEE8] text-[#1E2126]">
                       <th scope="col" className="p-3 font-semibold">Tipo de Techo</th>
                       <th scope="col" className="p-3 font-semibold">Ideal para</th>
-                      <th scope="col" className="p-3 font-semibold">Resistencia a la corrosión</th>
                       <th scope="col" className="p-3 font-semibold">Costo</th>
                     </tr>
                   </thead>
                   <tbody>
                     {MATERIALS.map((m) => (
-                      <tr key={m.name} className={`border-b border-[#E3E1D8] ${m.featured ? "bg-[#FFF3EC]" : ""}`}>
+                      <tr key={m.name} className="border-b border-[#E3E1D8]">
                         <th scope="row" className="p-3 font-semibold">
                           {m.name}
-                          {m.featured && (
-                            <span className="ml-2 rounded-sm bg-[#FF5A1F] px-1.5 py-0.5 text-xs font-medium text-white">
-                              Más pedido
-                            </span>
-                          )}
                         </th>
                         <td className="p-3 text-[#565C63]">{m.use}</td>
-                        <td className="p-3 text-[#565C63]">{m.corrosion}</td>
                         <td className="p-3 text-[#565C63]">{m.cost}</td>
                       </tr>
                     ))}
@@ -483,9 +451,9 @@ export default function TechosMetalicosPage() {
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
-                  { icon: Sun, title: "Aislación térmica", text: "Los paneles con poliuretano o lana de vidrio reducen la temperatura interior hasta 10°C en verano." },
-                  { icon: Droplets, title: "Resistencia a la lluvia", text: "El acero galvanizado no se oxida ni se filtra, incluso en las lluvias más intensas de Lima." },
-                  { icon: HardHat, title: "Montaje seguro", text: "Personal propio para instalar con anclajes certificados y coordinación con tu jefe de obra." },
+                  { icon: Sun, title: "Aislación térmica", text: "Los paneles con poliuretano o lana de vidrio ayudan a reducir el calor en el interior." },
+                  { icon: Droplets, title: "Sellos y drenaje", text: "Los traslapes, sellos y la salida del agua se definen según el área y la pendiente." },
+                  { icon: HardHat, title: "Montaje seguro", text: "Personal propio para instalar y coordinación con tu jefe de obra." },
                   { icon: ShieldCheck, title: "Fabricación a medida", text: "Diseñamos el techo según el área, altura y tipo de cubierta que necesites." },
                 ].map(({ icon: Icon, title, text }) => (
                   <div key={title} className="border-l-4 border-[#FF5A1F] bg-white p-5">
@@ -512,6 +480,13 @@ export default function TechosMetalicosPage() {
                 Cotizar techo para nave industrial
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
+              <p className="mt-2 text-sm text-[#565C63]">
+                ¿Necesitas la estructura completa? Mira la ficha de{" "}
+                <Link href="/servicios/naves-industriales" className="font-semibold text-[#1E2126] underline underline-offset-4">
+                  naves industriales
+                </Link>
+                .
+              </p>
             </section>
 
             {/* Proceso */}
@@ -545,7 +520,7 @@ export default function TechosMetalicosPage() {
                 Obras donde ya instalamos
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-[#565C63]">
-                Somos una empresa especializada en soluciones metalmecánicas para proyectos de construcción. Estos son dos de nuestros proyectos.
+                Somos una empresa especializada en soluciones metalmecánicas para proyectos de construcción. Conoce uno de nuestros trabajos y el portafolio completo.
               </p>
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 {PROJECTS.map((p) => (
