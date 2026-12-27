@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, MessageCircle, Pause, Play, RefreshCw } from "lucide-react";
+import WhatsAppLink from "@/components/public/WhatsAppLink";
 import Escena3D, { type Medidas, type Vista } from "./Escena3D";
 
 const ETAPAS = ["Trazo", "Columnas", "Pórticos", "Cubierta", "Cerramientos"];
@@ -134,10 +135,11 @@ export default function ConstructorNave() {
           </p>
 
           <div className="grid gap-3">
-            <a href={`https://wa.me/51965391256?text=${encodeURIComponent(mensaje)}`} target="_blank" rel="noopener noreferrer"
+            <WhatsAppLink href={`https://wa.me/51965391256?text=${encodeURIComponent(mensaje)}`}
+              location="cotizador_nave" page="naves-industriales"
               className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#ff6128] px-4 font-semibold text-black transition-colors hover:bg-[#ff7d4d] ${foco}`}>
               <MessageCircle aria-hidden size={18} /> Enviar por WhatsApp
-            </a>
+            </WhatsAppLink>
             <button type="submit" className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-gray-300 px-4 font-semibold hover:bg-gray-100 ${foco}`}>
               Ir al formulario <ArrowRight aria-hidden size={18} />
             </button>

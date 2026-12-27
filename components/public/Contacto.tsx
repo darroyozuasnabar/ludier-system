@@ -228,11 +228,20 @@ function ContactoInner() {
         if (prev.asunto || prev.mensaje) return prev;
 
         const proyectoTexto = proyectoParam ? ` del proyecto ${proyectoParam}` : "";
-        return {
-          ...prev,
-          asunto: `Cotización: ${servicioParam}`,
-          mensaje: `Hola, me interesa un servicio como el de "${servicioParam}"${proyectoTexto}. ¿Podrían darme más información y una cotización?`,
-        };
+        let mensaje = `Hola, me interesa un servicio como el de "${servicioParam}"${proyectoTexto}. ¿Podrían darme más información y una cotización?`;
+
+        // El cotizador de naves envía las medidas por la URL.
+        if (searchParams.get("from") === "ficha-naves-industriales") {
+          const distrito = searchParams.get("distrito")?.trim();
+          mensaje = [
+            "Hola, quiero cotizar una nave industrial.",
+            `Alcance: ${proyectoParam}`,
+            `Ancho: ${searchParams.get("ancho")} m | Largo: ${searchParams.get("largo")} m | Altura libre: ${searchParams.get("altura")} m`,
+            distrito && `Distrito: ${distrito}`,
+          ].filter(Boolean).join("\n");
+        }
+
+        return { ...prev, asunto: `Cotización: ${servicioParam}`, mensaje };
       });
 
       setTimeout(() => {
