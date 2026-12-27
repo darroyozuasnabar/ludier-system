@@ -34,9 +34,9 @@ export async function generateMetadata({
   const url = `${SITE_URL}/blog/${post.slug}`;
 
   return {
-    // FIX CTR PORTONES: mantener sus 57 caracteres; los demás títulos conservan su marca.
+    // Portones y barandas usan el título sin la marca para que no se corte.
     title: {
-      absolute: slug === "portones-metalicos-tipos-precios-guia"
+      absolute: slug === "portones-metalicos-tipos-precios-guia" || slug === "barandas-metalicas-balcones-guia"
         ? post.titulo
         : `${post.titulo} | LUDIER`,
     },

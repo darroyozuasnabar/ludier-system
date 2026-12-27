@@ -354,7 +354,7 @@ export const POSTS: BlogPost[] = [
   {
     id: 3,
     slug: "barandas-metalicas-balcones-guia",
-    titulo: "Barandas metálicas para balcones: tipos, precios y normativas (2026)",
+    titulo: "Barandas metálicas para balcones: modelos y precios en Lima",
     extracto:
       "Todo sobre barandas metálicas para balcones: tipos, materiales, precios y normativas. Guía técnica por LUDIER.",
     contenido: `
@@ -370,7 +370,6 @@ export const POSTS: BlogPost[] = [
         <li><strong>Resistencia estructural:</strong> el acero soporta cargas mayores que la madera y no se astilla ni se dobla.</li>
         <li><strong>Bajo mantenimiento:</strong> con galvanizado o pintura electrostática, duran décadas sin intervención.</li>
         <li><strong>Diseño personalizable:</strong> desde líneas minimalistas hasta patrones decorativos. Cualquier diseño es posible.</li>
-        <li><strong>Costo accesible:</strong> 30-40% más económicas que las de vidrio templado, sin perder elegancia.</li>
         <li><strong>Resistencia sísmica:</strong> el acero disipa energía durante sismos, a diferencia del vidrio o la madera.</li>
       </ul>
 
@@ -407,31 +406,23 @@ export const POSTS: BlogPost[] = [
 
       <h2>Normativas para barandas de balcón en Perú</h2>
 
-      <p>Las barandas metálicas para balcones deben cumplir con la <strong>Norma E.020 de Cargas</strong> y la <strong>Norma G.050 de Seguridad durante la Construcción</strong> del Reglamento Nacional de Edificaciones (RNE):</p>
+      <p>El Reglamento Nacional de Edificaciones (RNE) regula las barandas principalmente en la <strong>Norma A.010</strong> (condiciones de diseño) y la <strong>Norma E.020</strong> (cargas):</p>
 
       <ul>
-        <li><strong>Altura mínima:</strong> 1.00 m desde el nivel del piso terminado hasta el pasamanos superior</li>
-        <li><strong>Resistencia horizontal:</strong> 75 kg/m aplicado en cualquier punto del pasamanos</li>
-        <li><strong>Separación entre barrotes:</strong> máxima 12 cm (para evitar paso de niños)</li>
-        <li><strong>Carga vertical:</strong> 100 kg en cualquier punto del pasamanos</li>
-        <li><strong>Anclaje:</strong> al menos 2 puntos por metro lineal, con pernos de expansión de 3/8" mínimo</li>
+        <li><strong>Altura mínima general:</strong> 1.00 m desde el piso terminado</li>
+        <li><strong>En azoteas o desde 11 m de altura:</strong> 1.10 m como mínimo</li>
+        <li><strong>Resistencia y anclaje:</strong> se diseñan según las cargas de la E.020 y el elemento donde se fijan</li>
       </ul>
 
-      <p>Para balcones en edificios comerciales o de uso público, las exigencias pueden ser mayores. Consulta siempre con un ingeniero estructural antes de instalar.</p>
+      <p>Las exigencias dependen del uso y la altura del edificio. Antes de fabricar, revisa la norma vigente con el proyectista de tu obra.</p>
 
       <h2>¿Cuánto cuestan las barandas metálicas para balcones en Lima?</h2>
 
       <p>El precio depende de 4 factores: tipo de diseño, acabado, cantidad de metros lineales y complejidad del montaje.</p>
 
-      <ul>
-        <li><strong>Barandas de tubos horizontales (acero negro + pintura):</strong> desde <strong>S/ 180 por metro lineal</strong></li>
-        <li><strong>Barandas de barrotes verticales (galvanizado + electrostática):</strong> desde <strong>S/ 280 por metro lineal</strong></li>
-        <li><strong>Barandas con malla electrosoldada:</strong> desde <strong>S/ 220 por metro lineal</strong></li>
-        <li><strong>Barandas con vidrio templado + estructura metálica:</strong> desde <strong>S/ 650 por metro lineal</strong></li>
-        <li><strong>Diseños personalizados:</strong> cotización caso por caso según planos</li>
-      </ul>
+      <p>Como referencia, una baranda metálica para balcón cuesta <strong>desde S/ 450 por metro lineal</strong>. Las barandas con vidrio templado, acero inoxidable o diseños personalizados se cotizan aparte.</p>
 
-      <p><strong>Referencia orientativa:</strong> un balcón típico de 4 metros lineales con baranda de barrotes verticales galvanizada + electrostática puede costar entre <strong>S/ 1,100 y S/ 1,400</strong> instalado.</p>
+      <p><strong>Ejemplo:</strong> un balcón de 4 metros lineales parte desde <strong>S/ 1,800</strong>.</p>
 
       <p>El precio final depende de: cantidad total de metros lineales, tipo de acabado, cantidad de anclajes requeridos, y plazo de entrega.</p>
 
@@ -447,7 +438,7 @@ export const POSTS: BlogPost[] = [
       <h2>Errores comunes al contratar barandas para balcones</h2>
 
       <ul>
-        <li><strong>1. Elegir por precio y no por calidad:</strong> una baranda barata puede fallar en 3-5 años y poner en riesgo vidas. Priorizá fabricantes certificados.</li>
+        <li><strong>1. Elegir por precio y no por calidad:</strong> una baranda barata puede fallar en 3-5 años y poner en riesgo vidas. Prioriza fabricantes con obras que puedas verificar.</li>
         <li><strong>2. Ignorar el tipo de acero:</strong> algunos proveedores usan acero reciclado sin trazabilidad. Siempre pide certificado de calidad.</li>
         <li><strong>3. No verificar las normativas:</strong> algunas barandas no cumplen con la altura mínima o separación entre barrotes. Esto puede causar problemas legales.</li>
         <li><strong>4. Olvidar el mantenimiento:</strong> una baranda bien acabada puede durar 20 años; una con acabado económico requiere repintado cada 2 años.</li>
@@ -509,7 +500,7 @@ export const POSTS: BlogPost[] = [
       "barandas de balcón Perú",
     ],
     metaDescription:
-      "Compara modelos de barandas metálicas para balcones en Lima, acabados y precios de referencia. Mira una instalación de Ludier y qué medidas enviar para cotizar.",
+      "Barandas metálicas para balcones en Lima desde S/ 450 por metro lineal. Compara modelos, acabados y alturas, y revisa qué medidas enviar para cotizar.",
   },
 
   // ============================================================
