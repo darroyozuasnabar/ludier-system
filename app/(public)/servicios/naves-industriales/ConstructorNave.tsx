@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ArrowRight, MessageCircle, Pause, Play, RefreshCw } from "lucide-react";
 import WhatsAppLink from "@/components/public/WhatsAppLink";
 import Escena3D, { type Medidas, type Vista } from "./Escena3D";
@@ -29,7 +30,14 @@ export default function ConstructorNave() {
   const [reinicio, setReinicio] = useState({ desde: 0, id: 0 });
   const [animando, setAnimando] = useState(true);
 
+  // En celular el 3D se carga solo si el usuario lo pide: consume mucho procesador.
+  const [ver3D, setVer3D] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 1024px)").matches) setVer3D(true);
+  }, []);
+
   const irAEtapa = (i: number) => {
+    setVer3D(true);
     setMeta(i);
     setReinicio((r) => ({ desde: Math.max(0, i - 1), id: r.id + 1 }));
     setAnimando(true);
@@ -68,23 +76,36 @@ export default function ConstructorNave() {
       <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="relative flex min-w-0 flex-col">
           <div className="relative min-h-[420px] flex-1 sm:min-h-[560px]">
-            <Escena3D medidas={medidas} meta={meta} reinicio={reinicio} vista={vista} atardecer={atardecer} estructura={estructura} animando={animando} onAvance={setT} />
-            <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap justify-between gap-2">
-              <div className={barra} role="group" aria-label="Punto de vista">
-                {VISTAS.map((v) => <button key={v.id} type="button" className={boton} aria-pressed={vista === v.id} onClick={() => setVista(v.id)}>{v.nombre}</button>)}
+            {ver3D ? (
+              <>
+              <Escena3D medidas={medidas} meta={meta} reinicio={reinicio} vista={vista} atardecer={atardecer} estructura={estructura} animando={animando} onAvance={setT} />
+              <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap justify-between gap-2">
+                <div className={barra} role="group" aria-label="Punto de vista">
+                  {VISTAS.map((v) => <button key={v.id} type="button" className={boton} aria-pressed={vista === v.id} onClick={() => setVista(v.id)}>{v.nombre}</button>)}
+                </div>
+                <div className={barra}>
+                  <button type="button" className={boton} aria-pressed={estructura} onClick={() => setEstructura(!estructura)}>Ver estructura</button>
+                  <button type="button" className={boton} onClick={() => setAtardecer(!atardecer)}>{atardecer ? "De día" : "Atardecer"}</button>
+                </div>
               </div>
-              <div className={barra}>
-                <button type="button" className={boton} aria-pressed={estructura} onClick={() => setEstructura(!estructura)}>Ver estructura</button>
-                <button type="button" className={boton} onClick={() => setAtardecer(!atardecer)}>{atardecer ? "De día" : "Atardecer"}</button>
+              <div className="pointer-events-none absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
+                <p className="rounded-sm bg-black/60 px-2 py-1 text-xs text-white">Arrastra para girar · Modelo referencial, no es un diseño estructural</p>
+                <div className={barra}>
+                  <button type="button" className={boton} onClick={() => setAnimando(!animando)} aria-label={animando ? "Pausar animación" : "Reproducir animación"}>{animando ? <Pause aria-hidden size={18} /> : <Play aria-hidden size={18} />}</button>
+                  <button type="button" className={boton} onClick={armarDeNuevo} aria-label="Armar de nuevo"><RefreshCw aria-hidden size={18} /></button>
+                </div>
               </div>
-            </div>
-            <div className="pointer-events-none absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
-              <p className="rounded-sm bg-black/60 px-2 py-1 text-xs text-white">Arrastra para girar · Modelo referencial, no es un diseño estructural</p>
-              <div className={barra}>
-                <button type="button" className={boton} onClick={() => setAnimando(!animando)} aria-label={animando ? "Pausar animación" : "Reproducir animación"}>{animando ? <Pause aria-hidden size={18} /> : <Play aria-hidden size={18} />}</button>
-                <button type="button" className={boton} onClick={armarDeNuevo} aria-label="Armar de nuevo"><RefreshCw aria-hidden size={18} /></button>
-              </div>
-            </div>
+              </>
+            ) : (
+              <>
+                <Image src="/img/navesIndustriales.jpg" alt="Estructura metálica de nave industrial" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover lg:hidden" priority />
+                <div className="absolute inset-0 grid place-items-center bg-black/40 lg:hidden">
+                  <button type="button" onClick={() => setVer3D(true)} className={`min-h-12 rounded-sm bg-white px-5 text-sm font-semibold text-black ${foco}`}>
+                    Ver modelo 3D
+                  </button>
+                </div>
+              </>
+            )}
           </div>
 
           <ol className="grid grid-cols-5 border-t border-gray-200">
