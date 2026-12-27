@@ -38,7 +38,7 @@ export const POSTS: BlogPost[] = [
     contenido: `
       <p>Elegir las estructuras metálicas correctas puede ser la diferencia entre un proyecto que dura 30 años y uno que empieza a fallar en 5. En Lima, donde la humedad costera, los sismos y la demanda de construcción vertical son factores críticos, esta decisión es aún más importante.</p>
 
-      <p>En esta guía te compartimos todo lo que necesitás saber antes de contratar un fabricante de estructuras metálicas: desde los tipos disponibles hasta los errores más comunes que vemos en obra, basados en más de 10 años fabricando para las principales constructoras del Perú.</p>
+      <p>En esta guía te compartimos todo lo que necesitas saber antes de contratar un fabricante de estructuras metálicas: desde los tipos disponibles hasta los errores más comunes que vemos en obra, basados en más de 10 años fabricando para las principales constructoras del Perú.</p>
 
       <h2>¿Qué son las estructuras metálicas y para qué se usan?</h2>
 
@@ -114,13 +114,13 @@ export const POSTS: BlogPost[] = [
         <li>Plazo de entrega esperado</li>
       </ol>
 
-      <p><a href="/contacto?servicio=estructuras-metalicas">Solicitá tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
+      <p><a href="/contacto?servicio=estructuras-metalicas">Solicita tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
 
       <h2>Los 5 errores más comunes al contratar</h2>
 
       <ul>
         <li><strong>1. Elegir por precio y no por calidad:</strong> un fabricante barato que no certifica soldaduras puede costarte el doble después, en retrabajos o en un accidente.</li>
-        <li><strong>2. No verificar el tipo de acero:</strong> hay proveedores que mezclan A36 con aceros reciclados sin trazabilidad. Siempre pedí certificado de calidad del acero.</li>
+        <li><strong>2. No verificar el tipo de acero:</strong> hay proveedores que mezclan A36 con aceros reciclados sin trazabilidad. Siempre pide certificado de calidad del acero.</li>
         <li><strong>3. No planificar los acabados desde el inicio:</strong> cambiar de acero negro a galvanizado después del montaje puede costar 3x más.</li>
         <li><strong>4. Ignorar el mantenimiento futuro:</strong> una estructura galvanizada puede durar 30 años sin mantenimiento; una con pintura básica requiere repintado cada 2-3 años.</li>
         <li><strong>5. No pedir visitas de obra:</strong> un buen fabricante visita la obra antes de cotizar y después de instalar. Si solo te cotiza por teléfono, desconfiá.</li>
@@ -137,7 +137,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Garantía escrita</strong> sobre la estructura y los acabados</li>
       </ul>
 
-      <p>Si tenés un proyecto en mente — sea una cobertura pequeña para tu casa o una nave industrial completa — <a href="/contacto?servicio=estructuras-metalicas">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tienes un proyecto en mente — sea una cobertura pequeña para tu casa o una nave industrial completa — <a href="/contacto?servicio=estructuras-metalicas">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -190,9 +190,9 @@ export const POSTS: BlogPost[] = [
     extracto:
       "Todo sobre chutes metálicos: tipos, normativas, precios y cómo elegir el mejor para tu obra. Guía técnica por LUDIER.",
     contenido: `
-      <p>Si trabajás en construcción vertical, sabés que la gestión de residuos es uno de los mayores dolores de cabeza. Los chutes metálicos se han convertido en la solución estándar para evacuar escombros de forma rápida, segura y eficiente en edificios de mediana y gran altura.</p>
+      <p>Si trabajas en construcción vertical, sabes que la gestión de residuos es uno de los mayores dolores de cabeza. Los chutes metálicos se han convertido en la solución estándar para evacuar escombros de forma rápida, segura y eficiente en edificios de mediana y gran altura.</p>
 
-      <p>En esta guía te explicamos todo lo que necesitás saber antes de contratar chutes metálicos para tu obra: tipos, materiales, normativas, precios de referencia y errores comunes. Basado en más de 10 años instalando chutes en proyectos como el Hilton MDP (19 pisos) y QANTUA.</p>
+      <p>En esta guía te explicamos todo lo que necesitas saber antes de contratar chutes metálicos para tu obra: tipos, materiales, normativas, precios de referencia y errores comunes. Basado en más de 10 años instalando chutes en proyectos como el Hilton MDP (19 pisos) y QANTUA.</p>
 
       <h2>¿Qué es un chute metálico y para qué sirve?</h2>
 
@@ -278,7 +278,7 @@ export const POSTS: BlogPost[] = [
         <li>Duración estimada de la obra</li>
       </ol>
 
-      <p><a href="/contacto?servicio=cercos-cerramientos">Solicitá tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
+      <p><a href="/contacto?servicio=cercos-cerramientos">Solicita tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
 
       <h2>Errores comunes al contratar chutes metálicos</h2>
 
@@ -287,7 +287,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>2. Ignorar el tipo de residuo:</strong> un chute para concreto no es lo mismo que uno para cerámica o para residuos mixtos. El espesor del acero cambia.</li>
         <li><strong>3. No prever el mantenimiento:</strong> los chutes se desgastan y necesitan reparación durante la obra. Contratá con alguien que ofrezca servicio técnico.</li>
         <li><strong>4. Subestimar el tiempo de instalación:</strong> un chute de 15 pisos tarda entre 2 y 4 días en montarse completamente. Planificá con margen.</li>
-        <li><strong>5. No exigir certificados:</strong> pedí siempre certificado de calidad del acero y protocolo de soldadura del fabricante.</li>
+        <li><strong>5. No exigir certificados:</strong> pide siempre certificado de calidad del acero y protocolo de soldadura del fabricante.</li>
       </ul>
 
       <h2>¿Por qué elegir LUDIER para tu obra?</h2>
@@ -302,7 +302,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Servicio técnico durante la obra</strong> (reparaciones, ajustes, retiro al finalizar)</li>
       </ul>
 
-      <p>Si tu obra necesita chutes metálicos — ya sea para un edificio de 10 pisos o un rascacielos de 25 — <a href="/contacto?servicio=cercos-cerramientos">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tu obra necesita chutes metálicos — ya sea para un edificio de 10 pisos o un rascacielos de 25 — <a href="/contacto?servicio=cercos-cerramientos">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -360,7 +360,7 @@ export const POSTS: BlogPost[] = [
     contenido: `
       <p>Las barandas de balcón son uno de los elementos más importantes de cualquier edificio residencial. No solo cumplen una función de seguridad crítica, sino que también definen la estética de la fachada y la personalidad del proyecto.</p>
 
-      <p>En esta guía te explicamos todo lo que necesitás saber antes de contratar barandas metálicas para balcones: tipos, materiales, normativas, precios de referencia y errores comunes. Basado en más de 10 años instalando barandas en proyectos como Zendai, QANTUA y otros edificios residenciales en Lima.</p>
+      <p>En esta guía te explicamos todo lo que necesitas saber antes de contratar barandas metálicas para balcones: tipos, materiales, normativas, precios de referencia y errores comunes. Basado en más de 10 años instalando barandas en proyectos como Zendai, QANTUA y otros edificios residenciales en Lima.</p>
 
       <h2>¿Por qué elegir barandas metálicas y no otros materiales?</h2>
 
@@ -417,7 +417,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Anclaje:</strong> al menos 2 puntos por metro lineal, con pernos de expansión de 3/8" mínimo</li>
       </ul>
 
-      <p>Para balcones en edificios comerciales o de uso público, las exigencias pueden ser mayores. Consultá siempre con un ingeniero estructural antes de instalar.</p>
+      <p>Para balcones en edificios comerciales o de uso público, las exigencias pueden ser mayores. Consulta siempre con un ingeniero estructural antes de instalar.</p>
 
       <h2>¿Cuánto cuestan las barandas metálicas para balcones en Lima?</h2>
 
@@ -442,13 +442,13 @@ export const POSTS: BlogPost[] = [
         <li>Ubicación y accesibilidad del balcón</li>
       </ol>
 
-      <p><a href="/contacto?servicio=barandas-pasamanos">Solicitá tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
+      <p><a href="/contacto?servicio=barandas-pasamanos">Solicita tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
 
       <h2>Errores comunes al contratar barandas para balcones</h2>
 
       <ul>
         <li><strong>1. Elegir por precio y no por calidad:</strong> una baranda barata puede fallar en 3-5 años y poner en riesgo vidas. Priorizá fabricantes certificados.</li>
-        <li><strong>2. Ignorar el tipo de acero:</strong> algunos proveedores usan acero reciclado sin trazabilidad. Siempre pedí certificado de calidad.</li>
+        <li><strong>2. Ignorar el tipo de acero:</strong> algunos proveedores usan acero reciclado sin trazabilidad. Siempre pide certificado de calidad.</li>
         <li><strong>3. No verificar las normativas:</strong> algunas barandas no cumplen con la altura mínima o separación entre barrotes. Esto puede causar problemas legales.</li>
         <li><strong>4. Olvidar el mantenimiento:</strong> una baranda bien acabada puede durar 20 años; una con acabado económico requiere repintado cada 2 años.</li>
         <li><strong>5. No pedir visita técnica:</strong> un buen fabricante visita el balcón antes de cotizar para verificar medidas y tipo de anclaje.</li>
@@ -466,7 +466,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Garantía escrita</strong> sobre estructura y acabados</li>
       </ul>
 
-      <p>Si tenés un balcón nuevo, una remodelación o querés renovar las barandas existentes, <a href="/contacto?servicio=barandas-pasamanos">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tienes un balcón nuevo, una remodelación o quieres renovar las barandas existentes, <a href="/contacto?servicio=barandas-pasamanos">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -652,7 +652,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Protocolos auditables</strong> que cumplen con SUNAFIL y las principales constructoras del país</li>
       </ul>
 
-      <p>Si buscás un fabricante de estructuras metálicas que se tome la seguridad en serio, <a href="/contacto?servicio=estructuras-metalicas">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si buscas un fabricante de estructuras metálicas que se tome la seguridad en serio, <a href="/contacto?servicio=estructuras-metalicas">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -707,13 +707,13 @@ export const POSTS: BlogPost[] = [
     extracto:
       "Cómo funciona la fabricación metálica a medida: tipos, materiales, proceso paso a paso y errores comunes. Guía por LUDIER.",
     contenido: `
-      <p>La fabricación metálica a medida es lo que diferencia un proyecto estándar de uno completamente personalizado. Cuando tenés un plano específico, un requerimiento técnico particular o una pieza que no existe en el mercado, la fabricación a medida es la única solución.</p>
+      <p>La fabricación metálica a medida es lo que diferencia un proyecto estándar de uno completamente personalizado. Cuando tienes un plano específico, un requerimiento técnico particular o una pieza que no existe en el mercado, la fabricación a medida es la única solución.</p>
 
       <p>En esta guía te explicamos cómo funciona el proceso de fabricación metálica a medida, qué elementos se pueden fabricar, cuánto cuesta y cómo elegir al fabricante correcto. Basado en más de 10 años fabricando piezas personalizadas para las principales constructoras del Perú.</p>
 
       <h2>¿Qué es la fabricación metálica a medida?</h2>
 
-      <p>Es el proceso de diseño, fabricación e instalación de piezas o estructuras metálicas según especificaciones técnicas únicas del cliente. A diferencia de la fabricación estándar (donde comprás un producto con dimensiones fijas), la fabricación a medida permite:</p>
+      <p>Es el proceso de diseño, fabricación e instalación de piezas o estructuras metálicas según especificaciones técnicas únicas del cliente. A diferencia de la fabricación estándar (donde compras un producto con dimensiones fijas), la fabricación a medida permite:</p>
 
       <ul>
         <li><strong>Adaptar la pieza</strong> a las dimensiones exactas del espacio disponible</li>
@@ -835,14 +835,14 @@ export const POSTS: BlogPost[] = [
         <li>Plazo de entrega esperado</li>
       </ol>
 
-      <p><a href="/contacto?servicio=fabricacion-medida">Solicitá tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
+      <p><a href="/contacto?servicio=fabricacion-medida">Solicita tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
 
       <h2>Errores comunes al contratar fabricación a medida</h2>
 
       <ul>
-        <li><strong>1. No definir bien las especificaciones:</strong> "algo así como esto" no es suficiente. Necesitás planos o al menos medidas exactas</li>
+        <li><strong>1. No definir bien las especificaciones:</strong> "algo así como esto" no es suficiente. Necesitas planos o al menos medidas exactas</li>
         <li><strong>2. Elegir solo por precio:</strong> un fabricante barato que no certifica soldaduras puede entregarte una pieza que falle en 6 meses</li>
-        <li><strong>3. No verificar la experiencia del taller:</strong> pedí referencias, fotos de trabajos similares, certificaciones</li>
+        <li><strong>3. No verificar la experiencia del taller:</strong> pide referencias, fotos de trabajos similares, certificaciones</li>
         <li><strong>4. Ignorar los acabados:</strong> un elemento exterior en acero negro sin protección se oxida en semanas en Lima</li>
         <li><strong>5. No planificar los plazos:</strong> la fabricación a medida toma más tiempo que un producto estándar. Planificá con margen</li>
       </ul>
@@ -859,7 +859,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Garantía escrita</strong> sobre fabricación y acabados</li>
       </ul>
 
-      <p>Si tenés un plano, una idea o un requerimiento específico, <a href="/contacto?servicio=fabricacion-medida">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tienes un plano, una idea o un requerimiento específico, <a href="/contacto?servicio=fabricacion-medida">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -870,7 +870,7 @@ export const POSTS: BlogPost[] = [
       <p>Sí. Aceptamos proyectos desde 1 unidad. Aunque el costo unitario es más alto que en producción en serie, seguimos siendo competitivos.</p>
 
       <h3>¿Qué necesito para pedir una cotización?</h3>
-      <p>Ideal: planos con dimensiones y especificaciones. Si no tenés planos: fotos, medidas básicas y una idea del uso. Nosotros te ayudamos a definir el resto.</p>
+      <p>Ideal: planos con dimensiones y especificaciones. Si no tienes planos: fotos, medidas básicas y una idea del uso. Nosotros te ayudamos a definir el resto.</p>
 
       <h3>¿Hacen envíos fuera de Lima?</h3>
       <p>Sí. Realizamos envíos a todo el Perú para proyectos medianos y grandes. Coordinamos el transporte con el cliente.</p>
@@ -914,9 +914,9 @@ export const POSTS: BlogPost[] = [
     extracto:
       "Todo sobre normativas de construcción en Perú: RNE, E.030, E.020, E.090, G.050 y su aplicación práctica. Guía por LUDIER.",
     contenido: `
-      <p>Si trabajás en construcción en Perú, sabés que las normativas no son un detalle menor. Son la diferencia entre una obra legal, segura y bien ejecutada, y una obra con multas, paralizaciones y riesgos legales.</p>
+      <p>Si trabajas en construcción en Perú, sabes que las normativas no son un detalle menor. Son la diferencia entre una obra legal, segura y bien ejecutada, y una obra con multas, paralizaciones y riesgos legales.</p>
 
-      <p>En esta guía te explicamos las principales normativas que rigen la construcción en Perú, cómo aplican a estructuras metálicas y qué necesitás saber antes de iniciar un proyecto. Basado en más de 10 años ejecutando obras para las principales constructoras del país.</p>
+      <p>En esta guía te explicamos las principales normativas que rigen la construcción en Perú, cómo aplican a estructuras metálicas y qué necesitas saber antes de iniciar un proyecto. Basado en más de 10 años ejecutando obras para las principales constructoras del país.</p>
 
       <h2>¿Qué es el Reglamento Nacional de Edificaciones (RNE)?</h2>
 
@@ -1010,20 +1010,20 @@ export const POSTS: BlogPost[] = [
       <p>Si vas a construir o remodelar:</p>
 
       <ul>
-        <li><strong>Necesitás un ingeniero estructural</strong> que diseñe según E.030, E.020 y E.090</li>
-        <li><strong>Necesitás un estudio de suelos</strong> según E.050 (excepto proyectos menores)</li>
-        <li><strong>Necesitás permisos municipales</strong> que verifican cumplimiento del RNE</li>
-        <li><strong>Necesitás contratar fabricantes certificados</strong> que apliquen las normas</li>
-        <li><strong>Necesitás protocolos de seguridad</strong> según G.050 y Ley 29783</li>
+        <li><strong>Necesitas un ingeniero estructural</strong> que diseñe según E.030, E.020 y E.090</li>
+        <li><strong>Necesitas un estudio de suelos</strong> según E.050 (excepto proyectos menores)</li>
+        <li><strong>Necesitas permisos municipales</strong> que verifican cumplimiento del RNE</li>
+        <li><strong>Necesitas contratar fabricantes certificados</strong> que apliquen las normas</li>
+        <li><strong>Necesitas protocolos de seguridad</strong> según G.050 y Ley 29783</li>
       </ul>
 
       <p>Si sos fabricante o contratista:</p>
 
       <ul>
-        <li><strong>Debés cumplir con E.090</strong> en el diseño y fabricación</li>
-        <li><strong>Debés certificar soldadores</strong> según AWS D1.1</li>
-        <li><strong>Debés implementar SGSST</strong> según Ley 29783</li>
-        <li><strong>Debés reportar accidentes</strong> a SUNAFIL en 24 horas</li>
+        <li><strong>Debes cumplir con E.090</strong> en el diseño y fabricación</li>
+        <li><strong>Debes certificar soldadores</strong> según AWS D1.1</li>
+        <li><strong>Debes implementar SGSST</strong> según Ley 29783</li>
+        <li><strong>Debes reportar accidentes</strong> a SUNAFIL en 24 horas</li>
       </ul>
 
       <h2>Errores comunes con normativas</h2>
@@ -1048,7 +1048,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>20+ proyectos entregados</strong> sin observaciones de cumplimiento</li>
       </ul>
 
-      <p>Si tu proyecto requiere estructuras metálicas que cumplan con todas las normativas peruanas, <a href="/contacto?servicio=estructuras-metalicas">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tu proyecto requiere estructuras metálicas que cumplan con todas las normativas peruanas, <a href="/contacto?servicio=estructuras-metalicas">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -1105,7 +1105,7 @@ export const POSTS: BlogPost[] = [
     contenido: `
       <p>Las escaleras metálicas son uno de los elementos más críticos en cualquier edificio. No solo cumplen una función de circulación vertical, sino que también son componentes clave de los sistemas de evacuación en caso de emergencia. Una escalera mal diseñada o instalada puede poner en riesgo vidas.</p>
 
-      <p>En esta guía te explicamos todo lo que necesitás saber antes de contratar escaleras metálicas: tipos, materiales, normativas peruanas y precios de referencia. Basado en más de 10 años fabricando escaleras para proyectos como Zendai, QANTUA y otras obras en Lima.</p>
+      <p>En esta guía te explicamos todo lo que necesitas saber antes de contratar escaleras metálicas: tipos, materiales, normativas peruanas y precios de referencia. Basado en más de 10 años fabricando escaleras para proyectos como Zendai, QANTUA y otras obras en Lima.</p>
 
       <h2>¿Qué son las escaleras metálicas y por qué elegirlas?</h2>
 
@@ -1210,7 +1210,7 @@ export const POSTS: BlogPost[] = [
         <li>Requerimiento de uso (emergencia, industrial, decorativa)</li>
       </ol>
 
-      <p><a href="/contacto?servicio=escaleras-metalicas">Solicitá tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
+      <p><a href="/contacto?servicio=escaleras-metalicas">Solicita tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
 
       <h2>Errores comunes al contratar escaleras metálicas</h2>
 
@@ -1235,7 +1235,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Garantía escrita</strong> sobre estructura y acabados</li>
       </ul>
 
-      <p>Si tu proyecto necesita escaleras metálicas — ya sea para emergencia, uso industrial o diseño arquitectónico — <a href="/contacto?servicio=escaleras-metalicas">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tu proyecto necesita escaleras metálicas — ya sea para emergencia, uso industrial o diseño arquitectónico — <a href="/contacto?servicio=escaleras-metalicas">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -1290,11 +1290,11 @@ export const POSTS: BlogPost[] = [
     // FIX CTR PORTONES: título de 57 caracteres, conservando el cuerpo del artículo.
     titulo: "Portones Metálicos en Lima: Precios por m² y Modelos 2026",
     extracto:
-      "Fabricación e instalación de portones metálicos para constructoras e inmobiliarias en Lima. Precio por metro lineal, modelos corredizos y batientes. Cotiza hoy.",
+      "Fabricación e instalación de portones metálicos para constructoras e inmobiliarias en Lima. Precios por m², modelos corredizos y batientes. Cotiza hoy.",
     contenido: `
       <p>El portón es la primera impresión de cualquier propiedad. No solo cumple una función de seguridad, sino que también define la estética de la fachada. Un portón metálico bien diseñado puede transformar la percepción de un edificio o casa.</p>
 
-      <p>En esta guía te explicamos todo lo que necesitás saber antes de contratar portones metálicos: tipos, materiales, sistemas de automatización, precios de referencia y errores comunes. Basado en más de 10 años fabricando portones para proyectos residenciales, comerciales e industriales en Lima.</p>
+      <p>En esta guía te explicamos todo lo que necesitas saber antes de contratar portones metálicos: tipos, materiales, sistemas de automatización, precios de referencia y errores comunes. Basado en más de 10 años fabricando portones para proyectos residenciales, comerciales e industriales en Lima.</p>
 
       <h2>¿Qué son los portones metálicos y por qué elegirlos?</h2>
 
@@ -1400,7 +1400,7 @@ export const POSTS: BlogPost[] = [
         <li>Ubicación y accesibilidad del acceso</li>
       </ol>
 
-      <p><a href="/contacto?servicio=puertas-portones">Solicitá tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
+      <p><a href="/contacto?servicio=puertas-portones">Solicita tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
 
       <h2>Errores comunes al contratar portones metálicos</h2>
 
@@ -1425,7 +1425,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Garantía escrita</strong> sobre estructura, acabados y automatización</li>
       </ul>
 
-      <p>Si tenés un proyecto de portón nuevo o querés renovar el existente, <a href="/contacto?servicio=puertas-portones">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tienes un proyecto de portón nuevo o quieres renovar el existente, <a href="/contacto?servicio=puertas-portones">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 
@@ -1484,7 +1484,7 @@ export const POSTS: BlogPost[] = [
     contenido: `
       <p>Los cercos perimetrales son la primera línea de seguridad de cualquier propiedad industrial, comercial o residencial. En sectores como construcción, minería y manufactura, un cerco bien diseñado no es un lujo: es una necesidad operativa y legal.</p>
 
-      <p>En esta guía te explicamos todo lo que necesitás saber antes de contratar cercos perimetrales: tipos, materiales, normativas y precios de referencia. Basado en más de 10 años fabricando cerramientos para las principales constructoras del Perú.</p>
+      <p>En esta guía te explicamos todo lo que necesitas saber antes de contratar cercos perimetrales: tipos, materiales, normativas y precios de referencia. Basado en más de 10 años fabricando cerramientos para las principales constructoras del Perú.</p>
 
       <h2>¿Qué son los cercos perimetrales?</h2>
 
@@ -1588,7 +1588,7 @@ export const POSTS: BlogPost[] = [
         <li>Planos o ubicación del terreno</li>
       </ol>
 
-      <p><a href="/contacto?servicio=cercos-cerramientos">Solicitá tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
+      <p><a href="/contacto?servicio=cercos-cerramientos">Solicita tu cotización sin compromiso</a> — te respondemos en menos de 24 horas.</p>
 
       <h2>Errores comunes al contratar cercos perimetrales</h2>
 
@@ -1613,7 +1613,7 @@ export const POSTS: BlogPost[] = [
         <li><strong>Servicio de instalación y mantenimiento</strong> durante la obra</li>
       </ul>
 
-      <p>Si tu obra o industria necesita cercos perimetrales — ya sea para obra temporal, cerramiento permanente o seguridad reforzada — <a href="/contacto?servicio=cercos-cerramientos">pedí tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
+      <p>Si tu obra o industria necesita cercos perimetrales — ya sea para obra temporal, cerramiento permanente o seguridad reforzada — <a href="/contacto?servicio=cercos-cerramientos">pide tu cotización sin compromiso</a>. Te respondemos en menos de 24 horas.</p>
 
       <h2>Preguntas frecuentes</h2>
 

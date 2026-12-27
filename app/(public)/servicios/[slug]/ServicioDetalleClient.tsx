@@ -943,6 +943,15 @@ export default function ServicioDetalleClient({ slug }: { slug: string }) {
               Conoce la lista completa de servicios que ofrecemos dentro de esta
               categoría.
             </p>
+            {categoria.slug === "puertas-portones" && (
+              <p className="mt-3 text-sm text-[#565C63]">
+                Revisa también la{" "}
+                <Link href="/blog/portones-metalicos-tipos-precios-guia" className="font-semibold text-[#1E2126] underline underline-offset-4">
+                  guía de tipos y precios de portones metálicos
+                </Link>
+                .
+              </p>
+            )}
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
