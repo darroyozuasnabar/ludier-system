@@ -14,11 +14,12 @@ type Props = {
   origen: string;
   foto: string;
   fotoAlt: string;
+  encuadre?: string;
   whatsappUrl: string;
   page: string;
 };
 
-export default function CotizacionRapida({ servicio, origen, foto, fotoAlt, whatsappUrl, page }: Props) {
+export default function CotizacionRapida({ servicio, origen, foto, fotoAlt, encuadre, whatsappUrl, page }: Props) {
   const [estado, setEstado] = useState<"listo" | "enviando" | "enviado">("listo");
   const [error, setError] = useState("");
 
@@ -67,7 +68,7 @@ export default function CotizacionRapida({ servicio, origen, foto, fotoAlt, what
     <section aria-labelledby="titulo-cotizar" className="border-t border-[#E3E1D8] bg-[#14161A] py-12">
       <div className="mx-auto grid max-w-4xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
-          <Image src={foto} alt={fotoAlt} fill sizes="(min-width: 768px) 420px, 100vw" className="object-cover" />
+          <Image src={foto} alt={fotoAlt} fill sizes="(min-width: 768px) 420px, 100vw" className="object-cover" style={{ objectPosition: encuadre }} />
         </div>
         <div className="text-white">
           <h2 id="titulo-cotizar" className="text-3xl font-semibold text-white">

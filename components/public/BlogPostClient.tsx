@@ -30,6 +30,7 @@ type ObraDeGuia = {
   foto: string;
   detalle: string;
   datos: string;
+  encuadre?: string;
 };
 
 const obrasPorGuia: Record<string, ObraDeGuia> = {
@@ -57,7 +58,8 @@ const obrasPorGuia: Record<string, ObraDeGuia> = {
   "chutes-metalicos-construccion-guia": {
     servicio: "Chutes metálicos", ficha: "chutes-metalicos-para-construccion",
     proyecto: "catalina-tower", obra: "Evacuación de escombros en Catalina Tower",
-    foto: "/img/proyectos/catalina-tower/chute-metalico-evacuacion-escombros-catalina-tower-lima.jpg",
+    foto: "/img/proyectos/catalina-tower/catalina-tower-chute-metalico-lima-ludier.jpg",
+    encuadre: "50% 15%",
     detalle: "Chute metálico de evacuación de escombros instalado en Catalina Tower, en La Victoria.",
     datos: "Indica el número de pisos, el distrito y la fecha en que necesitas empezar a evacuar escombros.",
   },
@@ -238,7 +240,7 @@ export default function BlogPostClient({
           {obra ? (
             <section aria-label="Obra realizada por Ludier" className="mb-12 grid overflow-hidden rounded-sm border border-[#D4D2C9] bg-white sm:grid-cols-2">
               <div className="relative aspect-[4/3] sm:aspect-auto">
-                <Image src={obra.foto} alt={obra.detalle} fill sizes="(min-width: 900px) 400px, (min-width: 640px) 45vw, 100vw" className="object-cover" />
+                <Image src={obra.foto} alt={obra.detalle} fill sizes="(min-width: 900px) 400px, (min-width: 640px) 45vw, 100vw" className="object-cover" style={{ objectPosition: obra.encuadre }} />
               </div>
               <div className="p-6 sm:p-8">
                 <h2 className="text-2xl font-semibold text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>{obra.obra}</h2>
@@ -401,6 +403,7 @@ export default function BlogPostClient({
           origen={`blog-${post.slug}-rapido`}
           foto={obra?.foto ?? post.imagen}
           fotoAlt={obra?.detalle ?? post.titulo}
+          encuadre={obra?.encuadre}
           whatsappUrl={whatsappUrl}
           page={`blog-${post.slug}`}
         />
