@@ -44,7 +44,7 @@ export const proyectosData: Proyecto[] = [
     slug: "zendai",
     titulo: "Edificio Zendai",
     cliente: "Desarrollo Inmobiliario FG S.A.C. / Grupo LAR",
-    ubicacion: "Santa Catalina, La Victoria, Lima",
+    ubicacion: "Jr. Francisco Graña 153, Santa Catalina, La Victoria, Lima",
     categoria: "residencial",
     servicios: [
       "Fabricación e instalación de barandas metálicas de seguridad en balcones de fachada frontal y laterales.",
@@ -100,7 +100,7 @@ export const proyectosData: Proyecto[] = [
     slug: "elant-fase-3",
     titulo: "Proyecto Elant Fase 3",
     cliente: "Grupo LAR",
-    ubicacion: "La Victoria, Lima",
+    ubicacion: "Av. Canadá 155, La Victoria, Lima",
     categoria: "residencial",
     servicios: [
       "Trabajos varios de carpintería y cerrajería metálica en obra.",
@@ -121,7 +121,7 @@ export const proyectosData: Proyecto[] = [
     slug: "distrito-34",
     titulo: "Distrito 34",
     cliente: "Grupo LAR",
-    ubicacion: "Cercado de Lima",
+    ubicacion: "Av. República de Panamá 4075, Surquillo, Lima",
     categoria: "residencial",
     servicios: [
       "Habilitación de portón abatible mediante corte de hoja de cerco metálico existente.",
