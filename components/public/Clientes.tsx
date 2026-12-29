@@ -279,7 +279,7 @@ function LogoItem({
           decoding="async"
           width={360}
           height={144}
-          className="h-auto w-[55px] object-contain transition-transform duration-500 ease-out md:w-[65px] lg:w-[75px]"
+          className="h-auto w-[65px] object-contain transition-transform duration-500 ease-out md:w-[75px] lg:w-[85px]"
           style={{
             filter: isHovered ? filterActive : filterIdle,
             transform: isHovered && !isMobile ? "translateY(-6px)" : "translateY(0)",
