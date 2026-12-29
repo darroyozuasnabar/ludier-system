@@ -7,17 +7,25 @@ const FONT_BODY = 'var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif)
 const FONT_MONO =
   'var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, monospace)';
 
-const clientes = [
-  { nombre: "Grupo LAR", logo: "/img/clientes/grupoLarLogo.webp" },
-  { nombre: "MDP Construcciones", logo: "/img/clientes/MDP_LOGO.webp" },
-  { nombre: "Flat Canevaro", logo: "/img/clientes/flatLogo.webp" },
-  { nombre: "Grupo Percola", logo: "/img/clientes/grupo_pergola_logo.webp" },
-  { nombre: "Real Edificaciones", logo: "/img/clientes/RealEdificaciones.webp" },
-  { nombre: "CHL", logo: "/img/clientes/CHL_Logo.webp" },
-  { nombre: "Zonum Inmobiliaria", logo: "/img/clientes/zonumInmobiliariaLogo.webp" },
-  { nombre: "Constructora M&J", logo: "/img/clientes/constructoraM&J.webp" },
-  { nombre: "XYZ Inmobiliaria", logo: "/img/clientes/xyz-inmobiliaria-logo.webp" },
-  { nombre: "Diseño Meta", logo: "/img/clientes/disenoMetaLogo.webp" },
+const clientes: { nombre: string; logo: string; anchoLogo?: string }[] = [
+  { nombre: "Grupo LAR", logo: "/img/grupoLarLogo.png" },
+  { nombre: "MDP Construcciones", logo: "/img/MDP_LOGO.png" },
+  { nombre: "Flat Canevaro", logo: "/img/flatLogo.png" },
+  { nombre: "Grupo Percola", logo: "/img/grupo_pergola_logo.png" },
+  { nombre: "Real Edificaciones", logo: "/img/RealEdificaciones.png" },
+  { nombre: "CHL", logo: "/img/CHL_Logo.png" },
+  { nombre: "Zonum Inmobiliaria", logo: "/img/zonumInmobiliariaLogo.png" },
+  { nombre: "Constructora M&J", logo: "/img/constructoraM&J.png" },
+  {
+    nombre: "XYZ Inmobiliaria",
+    logo: "/img/xyz-inmobiliaria-logo.webp",
+    anchoLogo: "max-w-[64px] md:max-w-[92px] lg:max-w-[116px]",
+  },
+  {
+    nombre: "Diseño Meta",
+    logo: "/img/clientes/disenoMetaLogo.webp",
+    anchoLogo: "max-w-[50px] md:max-w-[72px] lg:max-w-[90px]",
+  },
 ];
 
 const stats = [
@@ -227,13 +235,16 @@ function LogoItem({
   index: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
+  const anchoLogo =
+    cliente.anchoLogo ??
+    (isMobile ? "max-w-[140px] xs:max-w-[160px]" : "max-w-[130px] md:max-w-[200px] lg:max-w-[240px]");
 
   return (
     <li
       className={`flex shrink-0 ${
         isMobile
-          ? "items-center gap-3 pr-5"
-          : "flex-col items-center px-5 lg:px-6"
+          ? "items-center gap-3 pr-8"
+          : "flex-col items-center px-8 lg:px-12"
       } outline-none`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -277,9 +288,7 @@ function LogoItem({
           alt={cliente.nombre}
           loading="lazy"
           decoding="async"
-          width={360}
-          height={144}
-          className="h-auto w-[65px] object-contain transition-transform duration-500 ease-out md:w-[75px] lg:w-[85px]"
+          className={`${isMobile ? "h-11 xs:h-[54px]" : "h-14 md:h-[72px] lg:h-[90px]"} ${anchoLogo} w-auto object-contain transition-transform duration-500 ease-out`}
           style={{
             filter: isHovered ? filterActive : filterIdle,
             transform: isHovered && !isMobile ? "translateY(-6px)" : "translateY(0)",
@@ -291,9 +300,9 @@ function LogoItem({
       {!isMobile && (
         <>
           <span
-            className="mt-3 w-px"
+            className="mt-3 w-px md:mt-5"
             style={{
-              height: 24,
+              height: 34,
               background: isHovered
                 ? "linear-gradient(to bottom, rgba(58,63,69,0.6), #FF5A1F)"
                 : "linear-gradient(to bottom, rgba(58,63,69,0.6), rgba(58,63,69,0.6))",
