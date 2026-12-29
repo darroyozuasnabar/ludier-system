@@ -232,8 +232,8 @@ function LogoItem({
     <li
       className={`flex shrink-0 ${
         isMobile
-          ? "items-center gap-3 pr-8" 
-          : "flex-col items-center px-8 lg:px-12" 
+          ? "items-center gap-3 pr-5"
+          : "flex-col items-center px-5 lg:px-6"
       } outline-none`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -279,7 +279,7 @@ function LogoItem({
           decoding="async"
           width={360}
           height={144}
-          className="h-auto w-[120px] object-contain transition-transform duration-500 ease-out md:w-[160px] lg:w-[180px]"
+          className="h-auto w-[55px] object-contain transition-transform duration-500 ease-out md:w-[65px] lg:w-[75px]"
           style={{
             filter: isHovered ? filterActive : filterIdle,
             transform: isHovered && !isMobile ? "translateY(-6px)" : "translateY(0)",
@@ -291,9 +291,9 @@ function LogoItem({
       {!isMobile && (
         <>
           <span
-            className="mt-3 w-px md:mt-5"
+            className="mt-3 w-px"
             style={{
-              height: 34,
+              height: 24,
               background: isHovered
                 ? "linear-gradient(to bottom, rgba(58,63,69,0.6), #FF5A1F)"
                 : "linear-gradient(to bottom, rgba(58,63,69,0.6), rgba(58,63,69,0.6))",
@@ -323,7 +323,7 @@ export default function Clientes() {
       ref={mergeRefs(revealRef, parallaxRef)}
       id="clientes"
       aria-label="Clientes de LUDIER"
-      className="relative overflow-hidden bg-[#050505] py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-[#050505] py-16"
       style={{ fontFamily: FONT_BODY }}
     >
       <div
@@ -379,7 +379,7 @@ export default function Clientes() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 xs:px-6 sm:px-8 lg:px-12">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           style={{
             opacity: inView ? 1 : 0,
@@ -423,7 +423,7 @@ export default function Clientes() {
         </p>
 
         {/* Carrusel DESKTOP */}
-        <div className="relative mt-16 hidden md:block lg:mt-20">
+        <div className="relative mt-10 hidden md:block lg:mt-12">
           <div className="pointer-events-none absolute inset-x-0 bottom-[3px] h-px z-10">
             <div className="absolute inset-0 bg-[#26282C]" />
             <div
@@ -444,7 +444,7 @@ export default function Clientes() {
         </div>
 
         {/* Carrusel MÓVIL */}
-        <div className="relative mt-10 xs:mt-12 md:hidden py-4">
+        <div className="relative mt-8 py-4 md:hidden">
           <span
             className="pointer-events-none absolute top-2 h-px w-3 -translate-x-1/2 bg-[#3A3F45] z-10"
             style={{ left: 52 }}
@@ -481,7 +481,7 @@ export default function Clientes() {
         </div>
 
         {/* Estadísticas */}
-        <div className="mt-14 flex flex-col divide-y divide-[#1E2024] sm:flex-row sm:divide-x sm:divide-y-0 lg:mt-20">
+        <div className="mt-10 flex flex-col divide-y divide-[#1E2024] sm:flex-row sm:divide-x sm:divide-y-0 lg:mt-12">
           {stats.map((stat, index) => (
             <StatItem
               key={stat.label}
