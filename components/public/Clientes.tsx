@@ -21,6 +21,11 @@ const clientes: { nombre: string; logo: string; anchoLogo?: string }[] = [
     logo: "/img/xyz-inmobiliaria-logo.webp",
     anchoLogo: "max-w-[56px] md:max-w-[82px] lg:max-w-[104px]",
   },
+  {
+    nombre: "Diseño Meta",
+    logo: "/img/diseñoMetaLogo (1).png",
+    anchoLogo: "w-[140px]! md:w-[185px]! lg:w-[220px]! object-cover!",
+  },
 ];
 
 const stats = [
