@@ -69,7 +69,7 @@ export default function CertificacionBadge() {
                   className="text-xl font-semibold text-[#1E2126]"
                   style={{ fontFamily: FONT_DISPLAY }}
                 >
-                  Homologado por <span className="text-[#FF5A1F]">Grupo Lar</span>
+                  Homologados por <span className="text-[#FF5A1F]">Hodelpe</span>
                 </h3>
                 {/* 🔥 Sello APTO - AHORA MÁS GRANDE */}
                 <div className="relative h-14 w-14 shrink-0">
@@ -89,7 +89,7 @@ export default function CertificacionBadge() {
               <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#8B8F86]">
                 <span className="flex items-center gap-1">
                   <Award className="h-3.5 w-3.5 text-[#FF5A1F]" />
-                  Homologación por Hodelpe
+                  Para trabajar con Grupo LAR
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="h-3 w-3 text-[#FF5A1F]">✓</span>

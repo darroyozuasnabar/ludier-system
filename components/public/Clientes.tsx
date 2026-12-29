@@ -7,25 +7,17 @@ const FONT_BODY = 'var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif)
 const FONT_MONO =
   'var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, monospace)';
 
-const clientes: { nombre: string; logo: string; anchoLogo?: string }[] = [
-  { nombre: "Grupo LAR", logo: "/img/grupoLarLogo.png" },
-  { nombre: "MDP Construcciones", logo: "/img/MDP_LOGO.png" },
-  { nombre: "Flat Canevaro", logo: "/img/flatLogo.png" },
-  { nombre: "Grupo Percola", logo: "/img/grupo_pergola_logo.png" },
-  { nombre: "Real Edificaciones", logo: "/img/RealEdificaciones.png" },
-  { nombre: "CHL", logo: "/img/CHL_Logo.png" },
-  { nombre: "Zonum Inmobiliaria", logo: "/img/zonumInmobiliariaLogo.png" },
-  { nombre: "Constructora M&J", logo: "/img/constructoraM&J.png" },
-  {
-    nombre: "XYZ Inmobiliaria",
-    logo: "/img/xyz-inmobiliaria-logo.webp",
-    anchoLogo: "max-w-[56px] md:max-w-[82px] lg:max-w-[104px]",
-  },
-  {
-    nombre: "Diseño Meta",
-    logo: "/img/diseñoMetaLogo (1).png",
-    anchoLogo: "w-[140px]! md:w-[185px]! lg:w-[220px]! object-cover!",
-  },
+const clientes = [
+  { nombre: "Grupo LAR", logo: "/img/clientes/grupoLarLogo.webp" },
+  { nombre: "MDP Construcciones", logo: "/img/clientes/MDP_LOGO.webp" },
+  { nombre: "Flat Canevaro", logo: "/img/clientes/flatLogo.webp" },
+  { nombre: "Grupo Percola", logo: "/img/clientes/grupo_pergola_logo.webp" },
+  { nombre: "Real Edificaciones", logo: "/img/clientes/RealEdificaciones.webp" },
+  { nombre: "CHL", logo: "/img/clientes/CHL_Logo.webp" },
+  { nombre: "Zonum Inmobiliaria", logo: "/img/clientes/zonumInmobiliariaLogo.webp" },
+  { nombre: "Constructora M&J", logo: "/img/clientes/constructoraM&J.webp" },
+  { nombre: "XYZ Inmobiliaria", logo: "/img/clientes/xyz-inmobiliaria-logo.webp" },
+  { nombre: "Diseño Meta", logo: "/img/clientes/disenoMetaLogo.webp" },
 ];
 
 const stats = [
@@ -235,9 +227,6 @@ function LogoItem({
   index: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
-  const anchoLogo =
-    cliente.anchoLogo ??
-    (isMobile ? "max-w-[140px] xs:max-w-[160px]" : "max-w-[130px] md:max-w-[200px] lg:max-w-[240px]");
 
   return (
     <li
@@ -288,7 +277,9 @@ function LogoItem({
           alt={cliente.nombre}
           loading="lazy"
           decoding="async"
-          className={`${isMobile ? "h-10 xs:h-12" : "h-12 md:h-16 lg:h-20"} ${anchoLogo} w-auto object-contain transition-transform duration-500 ease-out`}
+          width={360}
+          height={144}
+          className="h-auto w-[120px] object-contain transition-transform duration-500 ease-out md:w-[160px] lg:w-[180px]"
           style={{
             filter: isHovered ? filterActive : filterIdle,
             transform: isHovered && !isMobile ? "translateY(-6px)" : "translateY(0)",
