@@ -31,6 +31,7 @@ const FONT_DISPLAY = "var(--font-display, Oswald, ui-sans-serif, sans-serif)";
 const FONT_BODY =
   "var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif)";
 const FONT_MONO = 'var(--font-mono, "JetBrains Mono", ui-monospace, monospace)';
+const SUBSERVICIO_IMAGE_SIZES = "(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, calc(100vw - 32px)";
 
 const WHATSAPP_INOX_URL = `https://wa.me/51965391256?text=${encodeURIComponent(
   "Hola LUDIER, vengo de la web y quiero cotizar barandas de acero inoxidable para mi obra. ¿Me pueden ayudar?",
@@ -120,10 +121,12 @@ function ImageCarousel({
   if (!isMultiple) {
     return (
       <div className="relative h-48 overflow-hidden bg-[#14161A]">
-        <img
+        <Image
           src={imagenes[0]}
           alt={nombre}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes={SUBSERVICIO_IMAGE_SIZES}
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
       </div>
@@ -142,10 +145,12 @@ function ImageCarousel({
       >
         {imagenes.map((img, idx) => (
           <div key={idx} className="min-w-full h-full relative flex-shrink-0">
-            <img
+            <Image
               src={img}
               alt={`${nombre} - imagen ${idx + 1}`}
-              className="w-full h-full object-cover"
+              fill
+              sizes={SUBSERVICIO_IMAGE_SIZES}
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
@@ -638,13 +643,13 @@ const categorias: Categoria[] = [
         nombre: "Soportes especiales",
         descripcion:
           "Soportes personalizados para tuberías, ductos y equipos, adaptados a cada necesidad.",
-        imagenes: ["/img/soportesMetalicos.jpg"],
+        imagenes: ["/img/SoportesMetalicos.jpg"],
       },
       {
         nombre: "Elementos metálicos personalizados",
         descripcion:
           "Fabricación de cualquier elemento metálico según plano, desde piezas pequeñas hasta estructuras complejas.",
-        imagenes: ["/img/elementosPersonalizados.png"],
+        imagenes: ["/img/ElementosPersonalizados.png"],
       },
       {
         nombre: "Fabricación según planos",
@@ -873,10 +878,14 @@ export default function ServicioDetalleClient({ slug }: { slug: string }) {
 
             <div className="relative">
               <div className="relative aspect-[4/3] rounded-sm overflow-hidden border border-[#3A3F45] bg-[#1D2024]">
-                <img
+                <Image
                   src={categoria.image}
                   alt={categoria.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(min-width: 1280px) 584px, (min-width: 1024px) calc(50vw - 56px), calc(100vw - 32px)"
+                  fetchPriority="high"
+                  loading="eager"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">

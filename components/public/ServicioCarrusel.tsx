@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { ETAPAS_INFO, type ServicioGaleria } from "@/lib/proyectos-galeria";
 import LightboxServicio from "./LightboxServicio";
@@ -88,12 +89,13 @@ export default function ServicioCarrusel({
             }
           }}
         >
-          <img
+          <Image
             key={foto.src}
             src={foto.src}
             alt={foto.alt}
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            fill
+            sizes="(min-width: 1152px) 346px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, calc(100vw - 32px)"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
 
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300" />

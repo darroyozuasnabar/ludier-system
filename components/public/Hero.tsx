@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import WhatsAppLink from "@/components/public/WhatsAppLink";
 import {
   ArrowRight,
@@ -435,12 +436,16 @@ export default function Hero() {
                   [{currentMedia.type === "video" ? "Vídeo" : "Foto"}]
                 </span>
 
-                <div key={currentIndex} className="media-fade h-full w-full">
+                <div key={currentIndex} className={`relative h-full w-full ${currentIndex > 0 ? "media-fade" : ""}`}>
                   {currentMedia.type === "image" ? (
-                    <img
+                    <Image
                       src={currentMedia.src}
                       alt={currentMedia.alt}
-                      className="h-full w-full object-cover"
+                      fill
+                      sizes="(min-width: 1280px) 566px, (min-width: 1024px) calc(50vw - 72px), calc(100vw - 32px)"
+                      loading="eager"
+                      fetchPriority={currentIndex === 0 ? "high" : "auto"}
+                      className="object-cover"
                     />
                   ) : (
                     <div className="relative h-full w-full bg-black">
@@ -448,6 +453,7 @@ export default function Hero() {
                         ref={videoRef}
                         src={currentMedia.src}
                         poster={currentMedia.poster}
+                        preload="none"
                         className="h-full w-full object-cover"
                         onEnded={() => setIsPlaying(false)}
                         playsInline

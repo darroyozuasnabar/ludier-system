@@ -2,6 +2,7 @@
 "use client";
 
 import { useMemo, useState, useRef, useEffect } from "react";
+import Image, { getImageProps } from "next/image";
 import { Camera, Plus, Play } from "lucide-react";
 import {
   CATEGORIAS_INFO,
@@ -158,11 +159,12 @@ export default function GaleriaFotos({ slug }: { slug: string }) {
                   )}ms`,
                 }}
               >
-                <img
+                <Image
                   src={foto.src}
                   alt={foto.alt}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  fill
+                  sizes="(min-width: 1152px) 260px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
 
                 {/* Overlay en hover */}
@@ -229,9 +231,9 @@ export default function GaleriaFotos({ slug }: { slug: string }) {
                 >
                   <video
                     src={video.src}
-                    poster={video.poster}
+                    poster={video.poster && getImageProps({ src: video.poster, alt: "", width: 480, height: 270 }).props.src}
                     controls
-                    preload="metadata"
+                    preload="none"
                     playsInline
                     className="w-full h-full object-contain"
                   >
