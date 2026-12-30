@@ -298,16 +298,6 @@ const ModalProyecto = ({
                 </li>
               ))}
             </ul>
-            {proyecto.serviciosContratados && (
-              <div className="mt-5">
-                <p className="mb-3 text-sm font-semibold text-[#C7CBD1]" style={{ fontFamily: FONT_DISPLAY }}>
-                  Alcances contratados
-                </p>
-                <ul className="list-disc space-y-2 pl-5 text-sm text-[#9AA0A6] sm:grid sm:grid-cols-2 sm:gap-x-6">
-                  {proyecto.serviciosContratados.map((servicio) => <li key={servicio}>{servicio}</li>)}
-                </ul>
-              </div>
-            )}
           </div>
 
           <div className="bg-[#1D2024] p-4 rounded-sm border border-[#3A3F45]">

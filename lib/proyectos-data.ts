@@ -10,7 +10,6 @@ export type Proyecto = {
   cliente?: string;
   ubicacion: string;
   servicios: string[];
-  serviciosContratados?: string[];
   resultado: string;
   imagen: string;
   // FIX D34: texto alternativo opcional, sin cambiar el formato de los proyectos existentes.
@@ -34,9 +33,7 @@ export const proyectosData: Proyecto[] = [
       "Fase 3: Fabricación de soportes e instalación de un chute metálico para evacuación de residuos de obra.",
       "Estructuras Complementarias: Montaje de techos metálicos, estructuras y techado de policarbonato en ductos de gas, fabricación de anclajes para ascensores y ganchos de izaje.",
       "Elementos de Seguridad y Detalle: Suministro de racks para bicicletas, ciclopuertos, escotillas hidráulicas, rejillas electrosoldadas, rejillas de sumidero, tapas de canaleta y cerramiento de vanos en fachadas.",
-      "Trabajos Auxiliares y Modificaciones: Apertura y cierre temporal de cercos, desmontaje de almacenes de ascensores, reparación de portones corredizos, estructuras para lavaderos y modificaciones estructurales en obra."
-    ],
-    serviciosContratados: [
+      "Trabajos Auxiliares y Modificaciones: Apertura y cierre temporal de cercos, desmontaje de almacenes de ascensores, reparación de portones corredizos, estructuras para lavaderos y modificaciones estructurales en obra.",
       "Fase 2: Retiro total de 76 metros lineales de cerco perimétrico de obra.",
       "Fase 3, torres G y H: Fabricación, traslado e instalación de barandas y pasamanos para balcones, escaleras de evacuación, rampas, azoteas y locales comerciales.",
       "Fase 3, torres G y H: Vigas metálicas de ingreso, escaleras de gato con canastilla para acceso a azoteas y cisternas, escotillas de acceso a techo y ventanas de inspección de cisterna.",
@@ -119,8 +116,6 @@ export const proyectosData: Proyecto[] = [
       "Retiro y desmontaje de cerco metálico existente.",
       "Fabricación de 34 estructuras metálicas para pedestales de señalización (bases, postes y marcos de 60x40 cm) con pintura epóxica y gloss negro.",
       "Perforación e instalación de pedestales con pernos de expansión mecánicos sobre piso de concreto en el estacionamiento.",
-    ],
-    serviciosContratados: [
       "Elant: Desmontaje y retiro de 36 pedestales metálicos, acopio dentro del edificio y resane puntual con mortero de las perforaciones en el piso de concreto.",
     ],
     resultado:
@@ -142,9 +137,7 @@ export const proyectosData: Proyecto[] = [
       "Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos.",
       "Armado de estructura: plancha base inferior de 15x15x3/8\", poste central en tubo de 1 1/4\" de 1.30 m de altura, y marco superior de 60x40 cm.",
       "Aplicación de pintura base epóxica y acabado final en gloss negro.",
-      "Perforación e instalación con cuatro (4) pernos de expansión mecánicos sobre piso de concreto."
-    ],
-    serviciosContratados: [
+      "Perforación e instalación con cuatro (4) pernos de expansión mecánicos sobre piso de concreto.",
       "Desmontaje y retiro de 143 pedestales metálicos, acopio dentro del edificio y resane puntual con mortero de las perforaciones en el piso de concreto.",
     ],
     resultado:
