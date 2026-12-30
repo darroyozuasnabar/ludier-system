@@ -83,6 +83,16 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
               </li>
             ))}
           </ul>
+          {proyecto.serviciosContratados && (
+            <div className="mt-6 border-t border-[#E3E1D8] pt-5">
+              <h3 className="mb-3 text-lg font-semibold text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>
+                Alcances contratados
+              </h3>
+              <ul className="list-disc space-y-2 pl-5 text-sm text-[#1E2126] sm:grid sm:grid-cols-2 sm:gap-x-6">
+                {proyecto.serviciosContratados.map((servicio) => <li key={servicio}>{servicio}</li>)}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
 

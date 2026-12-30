@@ -10,6 +10,7 @@ export type Proyecto = {
   cliente?: string;
   ubicacion: string;
   servicios: string[];
+  serviciosContratados?: string[];
   resultado: string;
   imagen: string;
   // FIX D34: texto alternativo opcional, sin cambiar el formato de los proyectos existentes.
@@ -22,7 +23,7 @@ export const proyectosData: Proyecto[] = [
   {
     id: 6,
     slug: "qantua",
-    titulo: "Proyecto Qantua (Fases 1 y 2)",
+    titulo: "Proyecto Qantua (Fases 1, 2 y 3)",
     cliente: "Desarrollo Plaza Grau S.A.C. / Grupo LAR",
     ubicacion: "Cercado de Lima (Av. Grau / Jr. Azángaro / Jr. Lampa)",
     categoria: "residencial",
@@ -30,9 +31,17 @@ export const proyectosData: Proyecto[] = [
       "Portones y Cerramientos: Fabricación e instalación de portones metálicos, cerramientos perimetrales de Aluzinc TR4 de gran altura, malla Raschell desmontable y cerco estructural ASTM A36.",
       "Barandas, Pasamanos y Escaleras: Instalación masiva de barandas en balcones, rampas y techos, pasamanos de alta resistencia, escaleras de evacuación y escaleras de gato galvanizadas con canastilla de protección.",
       "Chutes Metálicos: Fabricación, instalación, mantenimiento y desmontaje de chutes de escombros para las 6 torres del proyecto (Fases 1 y 2).",
+      "Fase 3: Fabricación de soportes e instalación de un chute metálico para evacuación de residuos de obra.",
       "Estructuras Complementarias: Montaje de techos metálicos, estructuras y techado de policarbonato en ductos de gas, fabricación de anclajes para ascensores y ganchos de izaje.",
       "Elementos de Seguridad y Detalle: Suministro de racks para bicicletas, ciclopuertos, escotillas hidráulicas, rejillas electrosoldadas, rejillas de sumidero, tapas de canaleta y cerramiento de vanos en fachadas.",
       "Trabajos Auxiliares y Modificaciones: Apertura y cierre temporal de cercos, desmontaje de almacenes de ascensores, reparación de portones corredizos, estructuras para lavaderos y modificaciones estructurales en obra."
+    ],
+    serviciosContratados: [
+      "Fase 2: Retiro total de 76 metros lineales de cerco perimétrico de obra.",
+      "Fase 3, torres G y H: Fabricación, traslado e instalación de barandas y pasamanos para balcones, escaleras de evacuación, rampas, azoteas y locales comerciales.",
+      "Fase 3, torres G y H: Vigas metálicas de ingreso, escaleras de gato con canastilla para acceso a azoteas y cisternas, escotillas de acceso a techo y ventanas de inspección de cisterna.",
+      "Fase 3, torres G y H: Coberturas metálicas con policarbonato, protecciones para ductos y rejillas para ductos de gas, sumideros, drenajes y cuarto de bombas.",
+      "Fase 3, torres G y H: Racks verticales para bicicletas, rejas tipo persiana para cajas de ascensores, escuadras de encofrado, ganchos para ascensores y soporte metálico para lavatorio en amenidades.",
     ],
     resultado:
       "Participación integral y continua en las Fases 1 y 2. LUDIER se consolidó como el socio estratégico de Grupo LAR, demostrando una capacidad operativa inigualable para ejecutar desde la seguridad perimetral hasta los acabados arquitectónicos. Mantenemos una alianza comercial activa para continuar brindando soluciones metalmecánicas integrales en las siguientes etapas del proyecto.",
@@ -111,6 +120,9 @@ export const proyectosData: Proyecto[] = [
       "Fabricación de 34 estructuras metálicas para pedestales de señalización (bases, postes y marcos de 60x40 cm) con pintura epóxica y gloss negro.",
       "Perforación e instalación de pedestales con pernos de expansión mecánicos sobre piso de concreto en el estacionamiento.",
     ],
+    serviciosContratados: [
+      "Elant: Desmontaje y retiro de 36 pedestales metálicos, acopio dentro del edificio y resane puntual con mortero de las perforaciones en el piso de concreto.",
+    ],
     resultado:
       "Ejecución de trabajos complementarios de alta precisión en el Proyecto Elant Fase 3, un desarrollo residencial de Grupo LAR en La Victoria. LUDIER demostró agilidad técnica para resolver requerimientos de cerrajería, habilitación de accesos, fabricación de estructuras de señalización y montaje de pedestales con pernos de expansión sobre concreto. La intervención puntual refuerza nuestra confiabilidad como proveedor operativo de Grupo LAR, garantizando nuestra disponibilidad para los futuros trabajos y adecuaciones que requiera el proyecto. Los 34 pedestales fabricados con pintura epóxica y gloss negro cumplieron con los estándares de señalización y seguridad exigidos por la constructora.",
     imagen: "/img/ProyectoElant.jpg",
@@ -132,8 +144,11 @@ export const proyectosData: Proyecto[] = [
       "Aplicación de pintura base epóxica y acabado final en gloss negro.",
       "Perforación e instalación con cuatro (4) pernos de expansión mecánicos sobre piso de concreto."
     ],
+    serviciosContratados: [
+      "Desmontaje y retiro de 143 pedestales metálicos, acopio dentro del edificio y resane puntual con mortero de las perforaciones en el piso de concreto.",
+    ],
     resultado:
-      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos en Distrito 34 de Grupo LAR. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. Cotización N° COT-2026-57. Monto: S/ 21,936.20 (con IGV).",
+      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos en Distrito 34 de Grupo LAR. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto.",
     imagen: "/img/Distrito34.jpg",
     alt: "Distrito 34 de Grupo LAR",
   },
