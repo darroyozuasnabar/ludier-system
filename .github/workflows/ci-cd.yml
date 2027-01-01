@@ -27,6 +27,10 @@ jobs:
       - name: 🔍 Verificar TypeScript
         run: npx tsc --noEmit
 
+      # SECURITY PUBLIC: impedir que el portafolio vuelva a incluir datos financieros internos.
+      - name: Verificar datos públicos de proyectos
+        run: npm test -- --runInBand __tests__/security/public-project-data.test.ts
+
       - name: 🧹 Ejecutar ESLint
         run: npm run lint || echo "⚠️ ESLint encontró problemas (no bloqueante)"
 

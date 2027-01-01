@@ -2,6 +2,7 @@
 //
 // Datos puros de proyectos — SIN "use client"
 // Se pueden importar desde Client Components Y Server Components
+// SECURITY PUBLIC: solo información publicable; sin importes ni referencias internas de cotizaciones.
 
 export type Proyecto = {
   id: number;
@@ -116,10 +117,11 @@ export const proyectosData: Proyecto[] = [
       "Retiro y desmontaje de cerco metálico existente.",
       "Fabricación de 34 estructuras metálicas para pedestales de señalización (bases, postes y marcos de 60x40 cm) con pintura epóxica y gloss negro.",
       "Perforación e instalación de pedestales con pernos de expansión mecánicos sobre piso de concreto en el estacionamiento.",
-      "Elant: Desmontaje y retiro de 36 pedestales metálicos, acopio dentro del edificio y resane puntual con mortero de las perforaciones en el piso de concreto.",
+      // Servicio independiente: 34 pedestales fabricados e instalados y 36 desmontados.
+      "Desmontaje y retiro de 36 pedestales metálicos, con acopio dentro del edificio y resane con mortero de las perforaciones en concreto.",
     ],
     resultado:
-      "Ejecución de trabajos complementarios de alta precisión en el Proyecto Elant Fase 3, un desarrollo residencial de Grupo LAR en La Victoria. LUDIER demostró agilidad técnica para resolver requerimientos de cerrajería, habilitación de accesos, fabricación de estructuras de señalización y montaje de pedestales con pernos de expansión sobre concreto. La intervención puntual refuerza nuestra confiabilidad como proveedor operativo de Grupo LAR, garantizando nuestra disponibilidad para los futuros trabajos y adecuaciones que requiera el proyecto. Los 34 pedestales fabricados con pintura epóxica y gloss negro cumplieron con los estándares de señalización y seguridad exigidos por la constructora.",
+      "Ejecución de trabajos complementarios de alta precisión en el Proyecto Elant Fase 3, un desarrollo residencial de Grupo LAR en La Victoria. LUDIER demostró agilidad técnica para resolver requerimientos de cerrajería, habilitación de accesos, fabricación de estructuras de señalización y montaje de pedestales con pernos de expansión sobre concreto. La intervención puntual refuerza nuestra confiabilidad como proveedor operativo de Grupo LAR, garantizando nuestra disponibilidad para los futuros trabajos y adecuaciones que requiera el proyecto. Los 34 pedestales fabricados con pintura epóxica y gloss negro cumplieron con los estándares de señalización y seguridad exigidos por la constructora. El alcance incluye además el desmontaje y retiro de 36 pedestales, su acopio dentro del edificio y el resane de las perforaciones con mortero.",
     imagen: "/img/ProyectoElant.jpg",
   },
     // FIX D34: actualizar la obra existente conservando su ID, URL y galería.
@@ -138,10 +140,11 @@ export const proyectosData: Proyecto[] = [
       "Armado de estructura: plancha base inferior de 15x15x3/8\", poste central en tubo de 1 1/4\" de 1.30 m de altura, y marco superior de 60x40 cm.",
       "Aplicación de pintura base epóxica y acabado final en gloss negro.",
       "Perforación e instalación con cuatro (4) pernos de expansión mecánicos sobre piso de concreto.",
-      "Desmontaje y retiro de 143 pedestales metálicos, acopio dentro del edificio y resane puntual con mortero de las perforaciones en el piso de concreto.",
+      // Servicio independiente de la fabricación e instalación de los 143 pedestales.
+      "Desmontaje y retiro de 143 pedestales metálicos, con acopio dentro del edificio y resane con mortero de las perforaciones en concreto.",
     ],
     resultado:
-      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos en Distrito 34 de Grupo LAR. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto.",
+      "Ejecución de trabajos de herrería y adecuación de accesos en la obra. Fabricación e instalación de 143 pedestales metálicos para letreros de venta de estacionamientos en Distrito 34 de Grupo LAR. El servicio incluyó armado de estructuras, pintura epóxica, acabado gloss negro y anclaje con pernos de expansión sobre concreto. El alcance incluye además el desmontaje y retiro de 143 pedestales, su acopio dentro del edificio y el resane de las perforaciones con mortero.",
     imagen: "/img/Distrito34.jpg",
     alt: "Distrito 34 de Grupo LAR",
   },
