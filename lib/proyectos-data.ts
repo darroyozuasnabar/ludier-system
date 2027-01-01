@@ -288,7 +288,7 @@ export const proyectosData: Proyecto[] = [
     ],
     resultado:
       "En 560 Place, en Santa Catalina, La Victoria, LUDIER desarrolla la fabricación e instalación de un chute metálico para evacuar escombros en un edificio de 22 pisos y azotea. El registro de obra muestra el ducto instalado junto a la fachada. El alcance del sistema contempla tolvas de recepción, soportes, una curva de descarga y desmontaje al finalizar la obra. El proyecto también contempla cuatro techos provisionales de protección durante la construcción.",
-    imagen: "/img/proyectos/560-Place/chute-metalico-fachada-560-place.webp",
-    alt: "Chute metálico de escombros instalado junto a la fachada del edificio 560 Place en La Victoria, Lima",
+    imagen: "/img/560Place.png",
+    alt: "Render de la fachada del edificio residencial 560 Place en Santa Catalina, La Victoria, Lima",
   },
 ];
