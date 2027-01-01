@@ -82,7 +82,7 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
 
         <div className="bg-white p-6 rounded-sm border border-[#E3E1D8]">
           <h2 className="text-xl font-semibold mb-3 text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>
-            {proyecto.estado === "cotizado" ? "Servicios cotizados" : "Servicios ejecutados"}
+            {proyecto.estado === "en-ejecucion" ? "Alcance de los trabajos" : proyecto.estado === "cotizado" ? "Servicios cotizados" : "Servicios ejecutados"}
           </h2>
           <ul className="grid sm:grid-cols-2 gap-2">
             {proyecto.servicios.map((s, i) => (
@@ -101,7 +101,7 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
       <div className="max-w-4xl mx-auto px-4 pb-16">
         <div className="bg-[#FF5A1F]/5 p-6 rounded-sm border border-[#FF5A1F]/20">
           <h2 className="text-xl font-semibold mb-2 text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>
-            {proyecto.estado === "cotizado" ? "Sobre el proyecto" : "Resultado"}
+            {proyecto.estado === "en-ejecucion" ? "Avance de obra" : proyecto.estado === "cotizado" ? "Sobre el proyecto" : "Resultado"}
           </h2>
           <p className="text-[#1E2126]">{proyecto.resultado}</p>
         </div>

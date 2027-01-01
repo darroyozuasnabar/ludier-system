@@ -11,7 +11,8 @@ export type Proyecto = {
   cliente?: string;
   ubicacion: string;
   servicios: string[];
-  estado?: "cotizado";
+  estado?: "cotizado" | "en-ejecucion";
+  seo?: { titulo: string; descripcion: string };
   resultado: string;
   imagen: string;
   // FIX D34: texto alternativo opcional, sin cambiar el formato de los proyectos existentes.
@@ -274,14 +275,20 @@ export const proyectosData: Proyecto[] = [
     cliente: "NOI Inmobiliaria",
     ubicacion: "La Victoria, Lima (Av. Esteban Campodónico 560, Santa Catalina)",
     categoria: "residencial",
-    estado: "cotizado",
+    // Registro real del montaje; no implica que toda la obra haya concluido.
+    estado: "en-ejecucion",
+    seo: {
+      titulo: "Chute metálico de 22 pisos en 560 Place | LUDIER",
+      descripcion:
+        "Chute metálico para 22 pisos y azotea en 560 Place, La Victoria. Registro del montaje para evacuar escombros, con fotos y video de obra de LUDIER.",
+    },
     servicios: [
       "Chute metálico para 22 pisos y azotea: fabricación e instalación de un sistema con curva para evacuar escombros, con verificación de funcionamiento y desmontaje al finalizar la obra.",
       "Techos provisionales de protección: cuatro cubiertas con estructura metálica y tablero fenólico de 18 mm, con distintas dimensiones y alturas según el área de instalación.",
     ],
     resultado:
-      "El alcance para 560 Place reúne un chute metálico de 22 pisos y azotea para evacuar escombros, y cuatro techos provisionales de protección durante la construcción.",
-    imagen: "/img/560-place.png",
-    alt: "Render de la fachada del edificio residencial 560 Place en Santa Catalina, La Victoria",
+      "En 560 Place, en Santa Catalina, La Victoria, LUDIER desarrolla la fabricación e instalación de un chute metálico para evacuar escombros en un edificio de 22 pisos y azotea. El registro de obra muestra el ducto instalado junto a la fachada. El alcance del sistema contempla tolvas de recepción, soportes, una curva de descarga y desmontaje al finalizar la obra. El proyecto también contempla cuatro techos provisionales de protección durante la construcción.",
+    imagen: "/img/proyectos/560-Place/chute-metalico-fachada-560-place.webp",
+    alt: "Chute metálico de escombros instalado junto a la fachada del edificio 560 Place en La Victoria, Lima",
   },
 ];

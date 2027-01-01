@@ -286,7 +286,7 @@ const ModalProyecto = ({
               style={{ fontFamily: FONT_DISPLAY }}
             >
               <Wrench className="w-5 h-5 text-[#FF5A1F]" />
-              {proyecto.estado === "cotizado" ? "Servicios cotizados" : "Servicios ejecutados"}
+              {proyecto.estado === "en-ejecucion" ? "Alcance de los trabajos" : proyecto.estado === "cotizado" ? "Servicios cotizados" : "Servicios ejecutados"}
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {proyecto.servicios.map((servicio, idx) => (
@@ -307,7 +307,7 @@ const ModalProyecto = ({
               style={{ fontFamily: FONT_DISPLAY }}
             >
               <Shield className="w-5 h-5 text-[#FF5A1F]" />
-              {proyecto.estado === "cotizado" ? "Sobre el proyecto" : "Resultado"}
+              {proyecto.estado === "en-ejecucion" ? "Avance de obra" : proyecto.estado === "cotizado" ? "Sobre el proyecto" : "Resultado"}
             </p>
             <p className="text-[#9AA0A6] leading-relaxed">
               {proyecto.resultado}

@@ -231,6 +231,7 @@ export default function GaleriaFotos({ slug }: { slug: string }) {
                 >
                   <video
                     src={video.src}
+                    aria-label={video.titulo}
                     poster={video.poster && getImageProps({ src: video.poster, alt: "", width: 480, height: 270 }).props.src}
                     controls
                     preload="none"

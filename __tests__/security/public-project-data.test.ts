@@ -3,7 +3,8 @@ import { GALERIAS } from "@/lib/proyectos-galeria";
 
 // SECURITY PUBLIC: el portafolio se entrega al navegador y a los buscadores.
 // Revisar la fuente completa, no solo el texto visible de un componente.
-const importeMonetario = /(?:S\/\.?|US\$|\$|USD\b|PEN\b|EUR\b|€)\s*\d|\d[\d.,]*\s*(?:soles|d[oó]lares|PEN|USD|EUR)\b/i;
+// La moneda debe ser independiente: "proyectos/560-Place" no contiene un importe "S/560".
+const importeMonetario = /(?<![a-z0-9_])(?:S\/\.?|US\$|\$|USD\b|PEN\b|EUR\b|€)\s*\d|\d[\d.,]*\s*(?:soles|d[oó]lares|PEN|USD|EUR)\b/i;
 const referenciaInterna = /\bCOT(?:IZ)?[-/ ]+\d{2,4}[-/ ]+\d+|\b(?:cotizaci[oó]n|factura|presupuesto|contrato)\s*(?:N[°ºo.]|n[uú]mero|#)\s*[:.-]?\s*\S*\d/i;
 const campoFinanciero = /^(?:monto|subtotal|igv|total|totalFactura|netoCobrar|precio_unitario|costoReal|valorization|cotizacionId|cotizacion_id|numero_cotizacion|factura_numero)$/i;
 
@@ -68,8 +69,13 @@ test("los proyectos públicos mantienen identificadores y slugs únicos", () => 
 // Datos ficticios para comprobar que la guardia falla ante futuras filtraciones.
 test.each([
   [{ resultado: "Importe: S/ 123.45" }, "importe monetario"],
+  [{ resultado: "Importe:S/123.45" }, "importe monetario"],
   [{ resultado: "Referencia COT-2099-999" }, "referencia interna"],
   [{ cotizacionId: "referencia-interna" }, "campo financiero"],
 ])("la guardia detecta datos comerciales internos (%#)", (value, tipo) => {
   expect(detectarDatosInternos(value)).toEqual([expect.stringContaining(tipo)]);
+});
+
+test("las rutas de medios con número de proyecto no se confunden con una moneda", () => {
+  expect(detectarDatosInternos({ src: "/img/proyectos/560-Place/chute-metalico.jpg" })).toEqual([]);
 });

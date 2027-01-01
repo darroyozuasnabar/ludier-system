@@ -45,6 +45,7 @@ export type VideoGaleria = {
   descripcion: string;
   poster?: string;
   duracion?: string;
+  duracionISO?: string;
 };
 
 // ─── Galería completa por proyecto ─────────────────────────────────────────
@@ -135,11 +136,82 @@ const fotosChuteEucaliptos248: FotoGaleria[] = [
   },
 ];
 
+// Fotografías originales de 560 Place, optimizadas sin alterar su contenido.
+const fotosChute560Place: FotoGaleria[] = [
+  {
+    src: "/img/proyectos/560-Place/instalacion-chute-metalico-560-place.webp",
+    titulo: "Chute metálico instalado junto a la fachada de 560 Place",
+    descripcion: "Vista desde la calle del ducto rojo de evacuación de escombros entre las losas y mallas de protección de la obra en Santa Catalina, La Victoria.",
+    categoria: "instalacion",
+    alt: "Chute metálico rojo junto a la fachada en construcción de 560 Place, Santa Catalina, La Victoria",
+  },
+  {
+    src: "/img/proyectos/560-Place/chute-metalico-fachada-560-place.webp",
+    titulo: "Recorrido del chute de escombros entre los niveles de obra",
+    descripcion: "Vista lateral del chute metálico instalado en 560 Place, con los tramos del ducto a lo largo de los niveles de construcción.",
+    categoria: "instalacion",
+    alt: "Recorrido vertical del chute metálico de escombros entre los pisos de 560 Place en La Victoria",
+  },
+  {
+    src: "/img/proyectos/560-Place/recorrido-vertical-chute-escombros-560-place.webp",
+    titulo: "Montaje del ducto metálico para evacuación de escombros",
+    descripcion: "Vista general del montaje del chute junto a la estructura del edificio 560 Place durante su construcción en Lima.",
+    categoria: "instalacion",
+    alt: "Ducto rojo del chute de escombros junto a las losas y mallas de seguridad de 560 Place",
+  },
+  {
+    src: "/img/proyectos/560-Place/tolva-recepcion-escombros-chute-560-place.webp",
+    titulo: "Tolva metálica de recepción de escombros",
+    descripcion: "Detalle de la tolva de alimentación y su unión al tramo vertical del chute en uno de los niveles de 560 Place.",
+    categoria: "estructuras",
+    alt: "Tolva metálica negra de recepción de escombros unida al chute rojo en 560 Place, La Victoria",
+  },
+  {
+    src: "/img/proyectos/560-Place/boca-carga-chute-metalico-560-place.webp",
+    titulo: "Boca de carga del chute metálico en obra",
+    descripcion: "Vista frontal del acceso de carga de escombros al ducto, junto a la malla de protección del nivel de trabajo en 560 Place.",
+    categoria: "estructuras",
+    alt: "Boca de carga con tolva metálica y ducto rojo del chute de escombros de 560 Place",
+  },
+  {
+    src: "/img/proyectos/560-Place/detalle-tolva-chute-escombros-560-place.webp",
+    titulo: "Detalle de la unión entre tolva y ducto del chute",
+    descripcion: "Acercamiento al interior de la tolva y a la entrada del ducto metálico para evacuación de escombros en el edificio 560 Place.",
+    categoria: "estructuras",
+    alt: "Detalle interior de la tolva y su unión al ducto metálico del chute de escombros de 560 Place",
+  },
+];
+
 // ═══════════════════════════════════════════════════════════════════════════
 // GALERÍA POR PROYECTO
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const GALERIAS: Record<string, GaleriaProyecto> = {
+  // 560 Place: registro real del chute; el segundo servicio conserva su alcance en la ficha.
+  "560-place": {
+    servicios: [
+      {
+        id: "chute-metalico-22-pisos-azotea",
+        titulo: "Chute metálico para 22 pisos y azotea",
+        descripcion:
+          "Fabricación e instalación de un chute metálico para evacuar escombros en 560 Place, Santa Catalina, La Victoria. El alcance incluye tolvas de recepción, soportes, curva de descarga y desmontaje al finalizar la obra. Las fotografías documentan el montaje del ducto junto a la fachada y las tolvas de alimentación en los niveles de trabajo.",
+        tipo: "proceso",
+        fotos: fotosChute560Place.map(({ src, alt }) => ({ src, alt, etapa: "proceso" })),
+      },
+    ],
+    fotos: fotosChute560Place,
+    videos: [
+      {
+        src: "/img/proyectos/560-Place/montaje-chute-metalico-560-place-la-victoria.mp4",
+        titulo: "Registro del chute metálico en obra — 560 Place",
+        descripcion:
+          "Recorrido desde la calle por el ducto metálico de evacuación de escombros instalado junto a la fachada de 560 Place, en Santa Catalina, La Victoria, Lima.",
+        poster: "/img/proyectos/560-Place/chute-metalico-560-place-la-victoria.jpg",
+        duracion: "0:16",
+        duracionISO: "PT15.929S",
+      },
+    ],
+  },
   zendai: {
     servicios: [
       {
