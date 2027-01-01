@@ -10,6 +10,7 @@ export type Proyecto = {
   cliente?: string;
   ubicacion: string;
   servicios: string[];
+  estado?: "cotizado";
   resultado: string;
   imagen: string;
   // FIX D34: texto alternativo opcional, sin cambiar el formato de los proyectos existentes.
@@ -262,5 +263,22 @@ export const proyectosData: Proyecto[] = [
     resultado:
       "Soluciones orientadas a la seguridad, operatividad y productividad en un entorno urbano de alta exigencia.",
     imagen: "/img/Edificacion_CentroLima.png",
+  },
+  {
+    id: 13,
+    slug: "560-place",
+    titulo: "560 Place",
+    cliente: "NOI Inmobiliaria",
+    ubicacion: "La Victoria, Lima (Av. Esteban Campodónico 560, Santa Catalina)",
+    categoria: "residencial",
+    estado: "cotizado",
+    servicios: [
+      "Chute metálico para 22 pisos y azotea: fabricación e instalación de un sistema con curva para evacuar escombros, con verificación de funcionamiento y desmontaje al finalizar la obra.",
+      "Techos provisionales de protección: cuatro cubiertas con estructura metálica y tablero fenólico de 18 mm, con distintas dimensiones y alturas según el área de instalación.",
+    ],
+    resultado:
+      "El alcance para 560 Place reúne un chute metálico de 22 pisos y azotea para evacuar escombros, y cuatro techos provisionales de protección durante la construcción.",
+    imagen: "/img/560-place.png",
+    alt: "Render de la fachada del edificio residencial 560 Place en Santa Catalina, La Victoria",
   },
 ];

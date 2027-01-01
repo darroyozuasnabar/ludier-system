@@ -228,7 +228,7 @@ const ModalProyecto = ({
           <div className="relative h-80 rounded-sm overflow-hidden border border-[#3A3F45]">
             <img
               src={proyecto.imagen}
-              alt={proyecto.titulo}
+              alt={proyecto.alt ?? proyecto.titulo}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
@@ -285,7 +285,8 @@ const ModalProyecto = ({
               className="text-sm font-semibold text-[#C7CBD1] mb-3 flex items-center gap-2"
               style={{ fontFamily: FONT_DISPLAY }}
             >
-              <Wrench className="w-5 h-5 text-[#FF5A1F]" /> Servicios ejecutados
+              <Wrench className="w-5 h-5 text-[#FF5A1F]" />
+              {proyecto.estado === "cotizado" ? "Servicios cotizados" : "Servicios ejecutados"}
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {proyecto.servicios.map((servicio, idx) => (
@@ -305,7 +306,8 @@ const ModalProyecto = ({
               className="text-sm font-semibold text-[#C7CBD1] mb-1 flex items-center gap-2"
               style={{ fontFamily: FONT_DISPLAY }}
             >
-              <Shield className="w-5 h-5 text-[#FF5A1F]" /> Resultado
+              <Shield className="w-5 h-5 text-[#FF5A1F]" />
+              {proyecto.estado === "cotizado" ? "Sobre el proyecto" : "Resultado"}
             </p>
             <p className="text-[#9AA0A6] leading-relaxed">
               {proyecto.resultado}
@@ -412,7 +414,7 @@ const ProyectoCard = ({
         {/* FIX MOBILE F3A: thumbnail optimizado; conservar contenedor, recorte y animación. */}
         <Image
           src={proyecto.imagen}
-          alt={proyecto.titulo}
+          alt={proyecto.alt ?? proyecto.titulo}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

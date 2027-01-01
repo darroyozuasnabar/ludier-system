@@ -27,6 +27,7 @@ export async function generateMetadata({
   }
 
   const url = `${SITE_URL}/proyectos/${proyecto.slug}`;
+  const cotizado = proyecto.estado === "cotizado";
   
   // Extraemos el distrito principal para el SEO
   const distrito = proyecto.ubicacion.split(",")[0]; 
@@ -34,16 +35,18 @@ export async function generateMetadata({
   return {
     // FIX SEO F2: preservar el título y evitar la marca duplicada del template global.
     title: { absolute: `${proyecto.titulo} en ${distrito} | LUDIER` },
-    description: `Conoce el proyecto ${proyecto.titulo} ejecutado por LUDIER en ${proyecto.ubicacion}. ${proyecto.resultado.substring(0, 120)}...`,
+    description: cotizado
+      ? proyecto.resultado
+      : `Conoce el proyecto ${proyecto.titulo} ejecutado por LUDIER en ${proyecto.ubicacion}. ${proyecto.resultado.substring(0, 120)}...`,
     alternates: { canonical: url },
     openGraph: {
       title: `${proyecto.titulo} en ${distrito} | LUDIER`,
-      description: proyecto.cliente
+      description: !cotizado && proyecto.cliente
         ? `Proyecto de carpintería metálica ejecutado para ${proyecto.cliente} en ${proyecto.ubicacion}.`
         : proyecto.resultado,
       url,
       type: "article",
-      images: [{ url: proyecto.imagen, width: 1200, height: 630, alt: proyecto.titulo }],
+      images: [{ url: proyecto.imagen, alt: proyecto.alt ?? proyecto.titulo }],
     },
   };
 }

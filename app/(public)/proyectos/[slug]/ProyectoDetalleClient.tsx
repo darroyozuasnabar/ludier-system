@@ -71,7 +71,7 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
         <div className="relative h-96 rounded-sm overflow-hidden border border-[#E3E1D8] mb-8">
           <Image
             src={proyecto.imagen}
-            alt={proyecto.titulo}
+            alt={proyecto.alt ?? proyecto.titulo}
             fill
             sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
             fetchPriority="high"
@@ -82,7 +82,7 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
 
         <div className="bg-white p-6 rounded-sm border border-[#E3E1D8]">
           <h2 className="text-xl font-semibold mb-3 text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>
-            Servicios ejecutados
+            {proyecto.estado === "cotizado" ? "Servicios cotizados" : "Servicios ejecutados"}
           </h2>
           <ul className="grid sm:grid-cols-2 gap-2">
             {proyecto.servicios.map((s, i) => (
@@ -101,7 +101,7 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
       <div className="max-w-4xl mx-auto px-4 pb-16">
         <div className="bg-[#FF5A1F]/5 p-6 rounded-sm border border-[#FF5A1F]/20">
           <h2 className="text-xl font-semibold mb-2 text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>
-            Resultado
+            {proyecto.estado === "cotizado" ? "Sobre el proyecto" : "Resultado"}
           </h2>
           <p className="text-[#1E2126]">{proyecto.resultado}</p>
         </div>
