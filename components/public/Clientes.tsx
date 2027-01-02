@@ -11,7 +11,7 @@ const clientes: { nombre: string; logo: string; anchoLogo?: string }[] = [
   { nombre: "Grupo LAR", logo: "/img/grupoLarLogo.png" },
   { nombre: "MDP Construcciones", logo: "/img/MDP_LOGO.png" },
   { nombre: "Flat Canevaro", logo: "/img/flatLogo.png" },
-  { nombre: "Grupo Percola", logo: "/img/grupo_pergola_logo.png" },
+  { nombre: "Grupo Pérgola", logo: "/img/grupo_pergola_logo.png" },
   { nombre: "Real Edificaciones", logo: "/img/RealEdificaciones.png" },
   { nombre: "CHL", logo: "/img/CHL_Logo.png" },
   { nombre: "Zonum Inmobiliaria", logo: "/img/zonumInmobiliariaLogo.png" },
@@ -20,6 +20,11 @@ const clientes: { nombre: string; logo: string; anchoLogo?: string }[] = [
     nombre: "XYZ Inmobiliaria",
     logo: "/img/xyz-inmobiliaria-logo.webp",
     anchoLogo: "max-w-[64px] md:max-w-[92px] lg:max-w-[116px]",
+  },
+  {
+    nombre: "NOI Inmobiliaria",
+    logo: "/img/clientes/noi-inmobiliaria-logo.png",
+    anchoLogo: "max-w-[80px] md:max-w-[108px] lg:max-w-[128px]",
   },
   {
     nombre: "Diseño Meta",

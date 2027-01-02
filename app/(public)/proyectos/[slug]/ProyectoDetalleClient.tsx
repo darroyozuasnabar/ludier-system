@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import ProyectoPortada from "@/components/public/ProyectoPortada";
 import { ArrowLeft, Building2, MapPin, Users, CheckCircle, ExternalLink } from "lucide-react";
 import GaleriaServicios from "@/components/public/GaleriaServicios";
 import GaleriaFotos from "@/components/public/GaleriaFotos";
@@ -68,17 +68,12 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
           </div>
         </div>
 
-        <div className="relative h-96 rounded-sm overflow-hidden border border-[#E3E1D8] mb-8">
-          <Image
-            src={proyecto.imagen}
-            alt={proyecto.alt ?? proyecto.titulo}
-            fill
-            sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
-            fetchPriority="high"
-            loading="eager"
-            className="object-cover"
-          />
-        </div>
+        <ProyectoPortada
+          proyecto={proyecto}
+          sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
+          eager
+          className="h-96 rounded-sm border border-[#E3E1D8] mb-8"
+        />
 
         <div className="bg-white p-6 rounded-sm border border-[#E3E1D8]">
           <h2 className="text-xl font-semibold mb-3 text-[#1E2126]" style={{ fontFamily: FONT_DISPLAY }}>

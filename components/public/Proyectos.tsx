@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import ProyectoPortada from "./ProyectoPortada";
 import { useRouter } from "next/navigation";
 import {
   Building2,
@@ -225,12 +225,11 @@ const ModalProyecto = ({
         </div>
 
         <div className="p-6 space-y-6">
-          <div className="relative h-80 rounded-sm overflow-hidden border border-[#3A3F45]">
-            <img
-              src={proyecto.imagen}
-              alt={proyecto.alt ?? proyecto.titulo}
-              className="w-full h-full object-cover"
-            />
+          <ProyectoPortada
+            proyecto={proyecto}
+            sizes="(min-width: 768px) 720px, calc(100vw - 48px)"
+            className="h-80 rounded-sm border border-[#3A3F45]"
+          >
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 flex items-center gap-2 bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-sm">
               <CatIcon className="w-4 h-4 text-white" />
@@ -238,7 +237,7 @@ const ModalProyecto = ({
                 {proyecto.categoria}
               </span>
             </div>
-          </div>
+          </ProyectoPortada>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#1D2024] p-4 rounded-sm border border-[#3A3F45]">
             {proyecto.cliente && (
@@ -410,15 +409,12 @@ const ProyectoCard = ({
         />
       )}
       <CornerMarks />
-      <div className="relative h-56 overflow-hidden bg-[#14161A]">
-        {/* FIX MOBILE F3A: thumbnail optimizado; conservar contenedor, recorte y animación. */}
-        <Image
-          src={proyecto.imagen}
-          alt={proyecto.alt ?? proyecto.titulo}
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+      <ProyectoPortada
+        proyecto={proyecto}
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        className="h-56"
+        imageClassName="w-full h-full transition-transform duration-500 group-hover:scale-105"
+      >
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <div className="absolute bottom-3 left-3 flex items-center gap-2 bg-black/70 backdrop-blur-sm px-3 py-1 rounded-sm">
           <CatIcon className="w-3 h-3 text-white" />
@@ -429,7 +425,7 @@ const ProyectoCard = ({
             {proyecto.categoria}
           </span>
         </div>
-      </div>
+      </ProyectoPortada>
       <div className="p-6">
         <h3
           className="text-lg font-semibold text-[#1E2126] line-clamp-1 group-hover:text-[#FF5A1F] transition-colors"
@@ -505,7 +501,7 @@ export default function Proyectos({
 
   // ---------- VERSIÓN HOME ----------
   if (isHome) {
-    const homeProjectSlugs = ["qantua", "zendai", "hilton"];
+    const homeProjectSlugs = ["qantua", "zendai", "560-place"];
     const homeProjects = homeProjectSlugs
       .map((slug) => proyectosData.find((p) => p.slug === slug))
       .filter((p): p is Proyecto => p !== undefined);
