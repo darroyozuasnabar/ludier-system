@@ -78,14 +78,14 @@ export const proyectosData: Proyecto[] = [
     seo: {
       titulo: "Chute metálico de 22 pisos en 560 Place | LUDIER",
       descripcion:
-        "Chute metálico para 22 pisos y azotea en 560 Place, La Victoria. Registro del montaje para evacuar escombros, con fotos y video de obra de LUDIER.",
+        "Chute metálico para 22 pisos y techos provisionales en 560 Place, La Victoria. Fotos y videos del montaje de estructuras de protección por LUDIER.",
     },
     servicios: [
       "Chute metálico para 22 pisos y azotea: fabricación e instalación de un sistema con curva para evacuar escombros, con verificación de funcionamiento y desmontaje al finalizar la obra.",
-      "Techos provisionales de protección: cuatro cubiertas con estructura metálica y tablero fenólico de 18 mm, con distintas dimensiones y alturas según el área de instalación.",
+      "Techos provisionales de protección: fabricación y montaje de cuatro estructuras de soporte con cobertura prevista de tablero fenólico de 18 mm, con distintas dimensiones y alturas según el área de instalación.",
     ],
     resultado:
-      "En 560 Place, en Santa Catalina, La Victoria, LUDIER desarrolla la fabricación e instalación de un chute metálico para evacuar escombros en un edificio de 22 pisos y azotea. El registro de obra muestra el ducto instalado junto a la fachada. El alcance del sistema contempla tolvas de recepción, soportes, una curva de descarga y desmontaje al finalizar la obra. El proyecto también contempla cuatro techos provisionales de protección durante la construcción.",
+      "En 560 Place, en Santa Catalina, La Victoria, LUDIER desarrolla la fabricación e instalación de un chute metálico para evacuar escombros en un edificio de 22 pisos y azotea. El registro de obra muestra el ducto instalado junto a la fachada. El alcance del sistema contempla tolvas de recepción, soportes, una curva de descarga y desmontaje al finalizar la obra. El registro incorpora además el montaje de estructuras metálicas para techos provisionales de protección y el izaje de materiales. Este servicio comprende cuatro cubiertas con tablero fenólico de 18 mm.",
     imagen: "/img/560Place.png",
     alt: "Render de la fachada del edificio residencial 560 Place en Santa Catalina, La Victoria, Lima",
   },

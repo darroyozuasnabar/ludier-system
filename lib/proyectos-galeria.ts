@@ -182,12 +182,31 @@ const fotosChute560Place: FotoGaleria[] = [
   },
 ];
 
+const fotosTechos560Place: FotoGaleria[] = [
+  {
+    src: "/img/proyectos/560-Place/estructura-metalica-techo-provisional-560-place.webp",
+    titulo: "Estructura metálica para techo provisional de protección",
+    descripcion:
+      "Vista de los perfiles horizontales y los parantes de soporte durante el montaje de un techo provisional de protección para el proyecto 560 Place, en La Victoria.",
+    categoria: "estructuras",
+    alt: "Perfiles y parantes de la estructura metálica de un techo provisional de protección de 560 Place",
+  },
+  {
+    src: "/img/proyectos/560-Place/montaje-vigas-techo-proteccion-560-place.webp",
+    titulo: "Montaje de vigas para techo provisional junto a la obra",
+    descripcion:
+      "Estructura de soporte del techo provisional junto a las losas y mallas de protección del edificio 560 Place. Registro del montaje previo a la cobertura con tablero fenólico.",
+    categoria: "instalacion",
+    alt: "Vigas metálicas del techo provisional junto a las losas y mallas de protección de la obra 560 Place",
+  },
+];
+
 // ═══════════════════════════════════════════════════════════════════════════
 // GALERÍA POR PROYECTO
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const GALERIAS: Record<string, GaleriaProyecto> = {
-  // 560 Place: registro real del chute; el segundo servicio conserva su alcance en la ficha.
+  // 560 Place: registros independientes del chute y de los techos provisionales.
   "560-place": {
     servicios: [
       {
@@ -198,8 +217,16 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
         tipo: "proceso",
         fotos: fotosChute560Place.map(({ src, alt }) => ({ src, alt, etapa: "proceso" })),
       },
+      {
+        id: "techos-provisionales-proteccion",
+        titulo: "Techos provisionales de protección",
+        descripcion:
+          "Fabricación y montaje de cuatro techos provisionales en 560 Place, con estructuras de soporte y cobertura prevista de tablero fenólico de 18 mm. Áreas: T-01 de 2,50 × 2,40 m; T-02 de 2,50 × 3,05 m; T-03 de 2,50 × 3,08 m con voladizo de 2,40 m; y T-04 de 5,05 × 8,30 m. Las fotografías documentan el montaje de las estructuras metálicas.",
+        tipo: "proceso",
+        fotos: fotosTechos560Place.map(({ src, alt }) => ({ src, alt, etapa: "proceso" })),
+      },
     ],
-    fotos: fotosChute560Place,
+    fotos: [...fotosChute560Place, ...fotosTechos560Place],
     videos: [
       {
         src: "/img/proyectos/560-Place/montaje-chute-metalico-560-place-la-victoria.mp4",
@@ -209,6 +236,15 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
         poster: "/img/proyectos/560-Place/chute-metalico-560-place-la-victoria.jpg",
         duracion: "0:16",
         duracionISO: "PT15.929S",
+      },
+      {
+        src: "/img/proyectos/560-Place/izaje-materiales-techos-provisionales-560-place.mp4",
+        titulo: "Izaje de materiales para techos provisionales — 560 Place",
+        descripcion:
+          "Registro del izaje con grúa y traslado de materiales junto a la fachada de 560 Place durante los trabajos de montaje de techos provisionales de protección, en Santa Catalina, La Victoria, Lima.",
+        poster: "/img/proyectos/560-Place/izaje-techos-provisionales-560-place.jpg",
+        duracion: "2:06",
+        duracionISO: "PT2M5.565S",
       },
     ],
   },

@@ -23,14 +23,20 @@ test("560 Place tiene una sola ficha en ejecución y mantiene el alcance adicion
   expect(sitemap().filter((entry) => entry.url === url)).toHaveLength(1);
 });
 
-test("la galería inicial usa archivos reales y no publica la cotización", () => {
+test("la galería de los dos servicios usa archivos reales y no publica la cotización", () => {
   const galeria = getGaleriaProyecto(slug)!;
-  expect(galeria.servicios).toHaveLength(1);
-  expect(galeria.fotos).toHaveLength(6);
+  expect(galeria.servicios.map((servicio) => servicio.id)).toEqual([
+    "chute-metalico-22-pisos-azotea",
+    "techos-provisionales-proteccion",
+  ]);
+  expect(galeria.fotos).toHaveLength(8);
   expect(galeria.servicios[0].fotos).toHaveLength(6);
-  expect(new Set(galeria.fotos.map((foto) => foto.src)).size).toBe(6);
-  expect(galeria.videos).toHaveLength(1);
-  expect(galeria.servicios[0].tipo).toBe("proceso");
+  expect(galeria.servicios[1].fotos).toHaveLength(2);
+  expect(new Set(galeria.fotos.map((foto) => foto.src)).size).toBe(8);
+  expect(galeria.videos).toHaveLength(2);
+  expect(new Set(galeria.videos.map((video) => video.src)).size).toBe(2);
+  expect(galeria.servicios.every((servicio) => servicio.tipo === "proceso")).toBe(true);
+  expect(galeria.servicios[1].fotos.every((foto) => foto.etapa === "proceso")).toBe(true);
   expect(galeria.fotos[0].alt).toMatch(/560 Place/);
   const archivos = new Set([
     ...galeria.fotos.map((foto) => foto.src),
@@ -44,8 +50,10 @@ test("la galería inicial usa archivos reales y no publica la cotización", () =
     // Verificar también el caso del nombre para el deploy en Linux.
     expect(fs.readdirSync(path.dirname(local))).toContain(path.basename(local));
   }
-  const mp4 = fs.readFileSync(path.join(process.cwd(), "public", galeria.videos[0].src));
-  expect(mp4.subarray(4, 8).toString()).toBe("ftyp");
+  for (const video of galeria.videos) {
+    const mp4 = fs.readFileSync(path.join(process.cwd(), "public", video.src));
+    expect(mp4.subarray(4, 8).toString()).toBe("ftyp");
+  }
 });
 
 test("la metadata de 560 Place identifica el servicio y conserva su canonical", async () => {
@@ -62,19 +70,25 @@ test("la metadata de 560 Place identifica el servicio y conserva su canonical", 
   expect(metadata.twitter).toMatchObject({ title: proyecto.seo!.titulo, card: "summary_large_image" });
 });
 
-test("el JSON-LD vincula la foto y el video reales a la ficha", async () => {
+test("el JSON-LD vincula todas las fotos y ambos videos reales a la ficha", async () => {
   const page = await ProyectoDetallePage({ params: Promise.resolve({ slug }) });
   const script = page.props.children[0];
   const schema = JSON.parse(script.props.dangerouslySetInnerHTML.__html);
   const galeria = getGaleriaProyecto(slug)!;
   expect(schema["@type"]).toBe("CreativeWork");
-  expect(schema.image[0]).toMatchObject({
-    "@type": "ImageObject",
-    contentUrl: `https://grupoludier.com${galeria.fotos[0].src}`,
-  });
-  expect(schema.hasPart[0]).toMatchObject({
-    "@type": "VideoObject",
-    contentUrl: `https://grupoludier.com${galeria.videos[0].src}`,
-    duration: galeria.videos[0].duracionISO,
-  });
+  expect(schema.image).toHaveLength(8);
+  expect(schema.hasPart).toHaveLength(2);
+  for (const [index, foto] of galeria.fotos.entries()) {
+    expect(schema.image[index]).toMatchObject({
+      "@type": "ImageObject",
+      contentUrl: `https://grupoludier.com${foto.src}`,
+    });
+  }
+  for (const [index, video] of galeria.videos.entries()) {
+    expect(schema.hasPart[index]).toMatchObject({
+      "@type": "VideoObject",
+      contentUrl: `https://grupoludier.com${video.src}`,
+      duration: video.duracionISO,
+    });
+  }
 });
