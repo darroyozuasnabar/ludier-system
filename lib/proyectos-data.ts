@@ -94,7 +94,7 @@ export const proyectosData: Proyecto[] = [
     id: 14,
     slug: "costa-sur",
     titulo: "Edificio Costa Sur",
-    ubicacion: "Miraflores, Lima",
+    ubicacion: "Mal. Cisneros 790, Miraflores, Provincia de Lima",
     categoria: "residencial",
     seo: {
       titulo: "Chute metálico en Costa Sur, Miraflores | LUDIER",
@@ -113,43 +113,6 @@ export const proyectosData: Proyecto[] = [
       "En el Edificio Costa Sur, en Miraflores, LUDIER instaló un chute metálico para conducir escombros desde los niveles de trabajo hasta la zona inferior de la obra. Las fotos muestran el recorrido vertical del ducto por la fachada. Los videos documentan el izaje de un tramo y el trabajo de montaje junto a los balcones.",
     imagen: "/img/proyectos/costa-sur/fachada-costa-sur-miraflores.webp",
     alt: "Render de la fachada del Edificio Costa Sur en Miraflores, Lima",
-  },
-  // 3. HILTON
-  {
-    id: 7,
-    slug: "hilton",
-    titulo: "Hotel Hilton",
-    cliente: "MDP CONSTRUCCIONES S.A.C.",
-    ubicacion: "Chacarilla, Surco",
-    categoria: "comercial",
-    servicios: [
-      "Fabricación e instalación de sistema integral de chute metálico para evacuación de escombros.",
-      "Estructura vertical con recorrido en 19 pisos y sótano, incluyendo suministro de materiales y montaje en obra.",
-      "Fabricación de curva de empalme en primer piso con plancha rolada de 2.5 mm de espesor y fijación estructural.",
-      "Diseño de anclajes, soportería y refuerzos para garantizar la seguridad y estabilidad del sistema en altura.",
-      "Acabados anticorrosivos y control de calidad en soldadura."
-    ],
-    resultado:
-      "Instalación exitosa del sistema de evacuación de residuos para el Hotel Hilton MDP. LUDIER demostró su capacidad de ingeniería al fabricar e instalar un chute metálico de 19 pisos con curvas de alta precisión. Quedamos posicionados como el socio técnico de cabecera para las futuras etapas operativas y de mantenimiento del hotel, asegurando soporte especializado a largo plazo.",
-    imagen: "/img/hilton-lima-miraflores.jpg",
-  },
-  // 4. EDIFICIO ECHENIQUE 355
-  {
-    id: 8,
-    slug: "edificio-echenique-355",
-    titulo: "Edificio Echenique 355",
-    cliente: "Zonum Inmobiliaria",
-    ubicacion: "Jirón Echenique 355, Magdalena del Mar", // 👈 ACTUALIZADO
-    categoria: "comercial",
-    servicios: [
-      "Retiro y desplazamiento de cerco metálico 70 cm hacia la vereda (10 ml)",
-      "Traslado e instalación de puerta pequeña",
-      "Cierre de espacio libre con plancha metálica",
-      "Cerramiento de laterales generados por el desplazamiento",
-    ],
-    resultado:
-      "Modificación integral del cerramiento metálico para optimizar el acceso y la seguridad del edificio. Esta intervención técnica demostró nuestra precisión y agilidad para resolver adecuaciones en obra. El trabajo culminó con éxito, dejando a LUDIER posicionado como un proveedor confiable y con disponibilidad total para colaborar en futuros requerimientos de herrería y soluciones metalmecánicas de Zonum Inmobiliaria.",
-    imagen: "/img/EDIFICIO ECHENIQUE 355_Proyecto.png",
   },
     // 5. PROYECTO ELANT FASE 3
   {
@@ -237,6 +200,44 @@ export const proyectosData: Proyecto[] = [
     imagen: "/img/eucaliptos248.png",
   },
 
+
+  // HOTEL HILTON
+  {
+    id: 7,
+    slug: "hilton",
+    titulo: "Hotel Hilton",
+    cliente: "MDP CONSTRUCCIONES S.A.C.",
+    ubicacion: "Chacarilla, Surco",
+    categoria: "comercial",
+    servicios: [
+      "Fabricación e instalación de sistema integral de chute metálico para evacuación de escombros.",
+      "Estructura vertical con recorrido en 19 pisos y sótano, incluyendo suministro de materiales y montaje en obra.",
+      "Fabricación de curva de empalme en primer piso con plancha rolada de 2.5 mm de espesor y fijación estructural.",
+      "Diseño de anclajes, soportería y refuerzos para garantizar la seguridad y estabilidad del sistema en altura.",
+      "Acabados anticorrosivos y control de calidad en soldadura."
+    ],
+    resultado:
+      "Instalación exitosa del sistema de evacuación de residuos para el Hotel Hilton MDP. LUDIER demostró su capacidad de ingeniería al fabricar e instalar un chute metálico de 19 pisos con curvas de alta precisión. Quedamos posicionados como el socio técnico de cabecera para las futuras etapas operativas y de mantenimiento del hotel, asegurando soporte especializado a largo plazo.",
+    imagen: "/img/hilton-lima-miraflores.jpg",
+  },
+  // EDIFICIO ECHENIQUE 355
+  {
+    id: 8,
+    slug: "edificio-echenique-355",
+    titulo: "Edificio Echenique 355",
+    cliente: "Zonum Inmobiliaria",
+    ubicacion: "Jirón Echenique 355, Magdalena del Mar", // 👈 ACTUALIZADO
+    categoria: "comercial",
+    servicios: [
+      "Retiro y desplazamiento de cerco metálico 70 cm hacia la vereda (10 ml)",
+      "Traslado e instalación de puerta pequeña",
+      "Cierre de espacio libre con plancha metálica",
+      "Cerramiento de laterales generados por el desplazamiento",
+    ],
+    resultado:
+      "Modificación integral del cerramiento metálico para optimizar el acceso y la seguridad del edificio. Esta intervención técnica demostró nuestra precisión y agilidad para resolver adecuaciones en obra. El trabajo culminó con éxito, dejando a LUDIER posicionado como un proveedor confiable y con disponibilidad total para colaborar en futuros requerimientos de herrería y soluciones metalmecánicas de Zonum Inmobiliaria.",
+    imagen: "/img/EDIFICIO ECHENIQUE 355_Proyecto.png",
+  },
 
   // 6. CERCO LINCE
   {
