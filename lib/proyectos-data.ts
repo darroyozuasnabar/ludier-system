@@ -94,7 +94,7 @@ export const proyectosData: Proyecto[] = [
     id: 14,
     slug: "costa-sur",
     titulo: "Edificio Costa Sur",
-    ubicacion: "Mal. Cisneros 790, Miraflores, Provincia de Lima",
+    ubicacion: "Mal. Cisneros 790, Miraflores, Lima",
     categoria: "residencial",
     seo: {
       titulo: "Chute metálico en Costa Sur, Miraflores | LUDIER",
