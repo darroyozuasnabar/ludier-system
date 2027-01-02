@@ -141,11 +141,11 @@ const PROJECTS = [
     text: "Servicio integral de instalación y desmontaje de chute metálico para evacuación de residuos en 10 pisos.",
   },
   {
-    href: "/proyectos/hilton",
-    img: "/img/hilton-lima-miraflores.jpg",
-    alt: "Chute metálico instalado en el Hotel Hilton por LUDIER",
-    title: "Hotel Hilton · Surco",
-    text: "Chute metálico de 19 pisos para MDP Construcciones, con 19 compuertas, anclajes estructurales y curva de empalme en el primer piso.",
+    href: "/proyectos/560-place",
+    img: "/img/560Place.png",
+    alt: "Render del edificio 560 Place de NOI Inmobiliaria en La Victoria",
+    title: "560 Place · La Victoria",
+    text: "Montaje de chute metálico para el edificio de 22 pisos y azotea de NOI Inmobiliaria, con tolvas de recepción, soportes y curva de descarga.",
   },
 ];
 
@@ -442,7 +442,7 @@ export default function ChutesMetalicosPage() {
                 Casos de éxito en chutes metálicos
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-[#565C63]">
-                Conoce el alcance de nuestros trabajos en Qantua, Catalina Tower y el Hotel Hilton.
+                Conoce el alcance de nuestros trabajos en Qantua, Catalina Tower y 560 Place de NOI Inmobiliaria.
               </p>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {PROJECTS.map((p) => (

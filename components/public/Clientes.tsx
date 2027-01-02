@@ -24,7 +24,7 @@ const clientes: { nombre: string; logo: string; anchoLogo?: string }[] = [
   {
     nombre: "NOI Inmobiliaria",
     logo: "/img/clientes/noi-inmobiliaria-logo.png",
-    anchoLogo: "max-w-[80px] md:max-w-[108px] lg:max-w-[128px]",
+    anchoLogo: "max-w-[64px] md:max-w-[86px] lg:max-w-[102px]",
   },
   {
     nombre: "Diseño Meta",

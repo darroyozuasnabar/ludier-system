@@ -6,8 +6,8 @@ import Link from "next/link";
 
 const projects = [
   { title: "Proyecto Qantua", img: "/img/Qantua.jpg", link: "/proyectos/qantua" },
-  { title: "Hotel Hilton", img: "/img/hilton-lima-miraflores.jpg", link: "/proyectos/hilton" },
-  { title: "Edificio Zendai", img: "/img/zendai.png", link: "/proyectos/zendai" },
+  { title: "Edificio Zendai", img: "/img/zendai.jpg", link: "/proyectos/zendai" },
+  { title: "560 Place", img: "/img/560Place.png", link: "/proyectos/560-place" },
 ];
 
 export default function ServiciosShowcase() {

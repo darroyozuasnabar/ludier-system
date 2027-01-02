@@ -114,11 +114,11 @@ const PROJECTS = [
     href: "/proyectos/zendai",
   },
   {
-    title: "Hotel Hilton",
-    cliente: "MDP Construcciones",
-    img: "/img/hilton-lima-miraflores.jpg",
-    text: "En el Hilton instalamos el chute metálico de 19 pisos. Capacidad para ejecutar sistemas de evacuación de gran altura.",
-    href: "/proyectos/hilton",
+    title: "560 Place",
+    cliente: "NOI Inmobiliaria",
+    img: "/img/560Place.png",
+    text: "En 560 Place realizamos el montaje de un chute metálico para evacuar escombros y de estructuras de soporte para techos provisionales de protección.",
+    href: "/proyectos/560-place",
   },
 ];
 
