@@ -329,14 +329,14 @@ export const GALERIAS: Record<string, GaleriaProyecto> = {
         tipo: "antes-despues",
         fotos: [
           {
-            src: "/img/proyectos/qantua/24-tapas-metalicas-cuarto-bombas-qantua.png",
-            etapa: "despues",
-            alt: "Tapas metálicas instaladas en cuarto de bombas de Qantua",
-          },
-          {
             src: "/img/proyectos/qantua/20-cuarto-bombas-antes-instalacion-tapas-metalicas.png",
             etapa: "antes",
             alt: "Cuarto de bombas antes de la instalación de tapas metálicas en Qantua",
+          },
+          {
+            src: "/img/proyectos/qantua/24-tapas-metalicas-cuarto-bombas-qantua.png",
+            etapa: "despues",
+            alt: "Tapas metálicas instaladas en cuarto de bombas de Qantua",
           },
         ],
       },
