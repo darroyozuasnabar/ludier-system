@@ -201,11 +201,108 @@ const fotosTechos560Place: FotoGaleria[] = [
   },
 ];
 
+const fotosChuteCostaSur: FotoGaleria[] = [
+  {
+    src: "/img/proyectos/costa-sur/vista-frontal-chute-costa-sur-miraflores.webp",
+    titulo: "Chute metálico instalado en Costa Sur",
+    descripcion: "Vista desde la calle del ducto de evacuación de escombros sobre la fachada del edificio en Miraflores.",
+    categoria: "instalacion",
+    alt: "Vista frontal del Edificio Costa Sur con el chute metálico rojo entre los balcones",
+  },
+  {
+    src: "/img/proyectos/costa-sur/tramo-central-chute-metalico-costa-sur.webp",
+    titulo: "Tramo central del chute",
+    descripcion: "Tramos cilíndricos del chute a la altura de los balcones de Costa Sur.",
+    categoria: "instalacion",
+    alt: "Tramo central del chute metálico rojo frente a los balcones de Costa Sur",
+  },
+  {
+    src: "/img/proyectos/costa-sur/recorrido-chute-fachada-costa-sur.webp",
+    titulo: "Recorrido vertical del chute por la fachada",
+    descripcion: "Vista en perspectiva del ducto desde los niveles de trabajo hacia el acceso del edificio.",
+    categoria: "instalacion",
+    alt: "Ducto metálico rojo en la fachada de Costa Sur visto desde el nivel de la calle",
+  },
+  {
+    src: "/img/proyectos/costa-sur/detalle-uniones-chute-costa-sur.webp",
+    titulo: "Detalle de uniones entre tramos",
+    descripcion: "Vista cercana de los empalmes del ducto metálico montado junto a los balcones.",
+    categoria: "instalacion",
+    alt: "Detalle de los empalmes entre tramos del chute rojo de Costa Sur",
+  },
+  {
+    src: "/img/proyectos/costa-sur/operario-en-montaje-chute-costa-sur.webp",
+    titulo: "Trabajo de montaje junto al balcón",
+    descripcion: "Un operario trabaja junto al ducto desde uno de los balcones del edificio.",
+    categoria: "instalacion",
+    alt: "Operario trabajando junto al chute metálico de Costa Sur desde un balcón",
+  },
+  {
+    src: "/img/proyectos/costa-sur/montaje-chute-entre-balcones-costa-sur.webp",
+    titulo: "Montaje del chute entre niveles",
+    descripcion: "Vista amplia del tramo superior y del personal distribuido entre dos niveles de la fachada.",
+    categoria: "instalacion",
+    alt: "Personal junto al tramo superior del chute en distintos niveles de Costa Sur",
+  },
+  {
+    src: "/img/proyectos/costa-sur/chute-fachada-costa-sur-vista-nocturna.webp",
+    titulo: "Vista nocturna de la fachada con el chute",
+    descripcion: "Fachada iluminada de Costa Sur con el ducto rojo instalado.",
+    categoria: "instalacion",
+    alt: "Fachada de Costa Sur de noche con el chute metálico visible entre los balcones",
+  },
+  {
+    src: "/img/proyectos/costa-sur/chute-costa-sur-desde-la-avenida.webp",
+    titulo: "Vista general de Costa Sur desde la avenida",
+    descripcion: "Registro nocturno que muestra el recorrido del chute y el acceso al edificio.",
+    categoria: "instalacion",
+    alt: "Edificio Costa Sur visto de noche desde la avenida con el chute en la fachada",
+  },
+  {
+    src: "/img/proyectos/costa-sur/chute-costa-sur-zona-inferior-nocturna.webp",
+    titulo: "Extremo inferior del chute de escombros",
+    descripcion: "Registro nocturno del extremo del ducto cerca del ingreso de Costa Sur.",
+    categoria: "instalacion",
+    alt: "Extremo inferior del chute de Costa Sur con cubierta verde cerca del ingreso",
+  },
+];
+
 // ═══════════════════════════════════════════════════════════════════════════
 // GALERÍA POR PROYECTO
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const GALERIAS: Record<string, GaleriaProyecto> = {
+  "costa-sur": {
+    servicios: [
+      {
+        id: "chute-metalico-costa-sur",
+        titulo: "Montaje de chute metálico para escombros",
+        descripcion:
+          "Registro de la instalación del chute metálico del Edificio Costa Sur en Miraflores. Se muestran el recorrido del ducto por la fachada, los empalmes y el trabajo de montaje junto a los balcones.",
+        tipo: "proceso",
+        fotos: fotosChuteCostaSur.slice(0, 6).map(({ src, alt }) => ({ src, alt, etapa: "proceso" })),
+      },
+    ],
+    fotos: fotosChuteCostaSur,
+    videos: [
+      {
+        src: "/img/proyectos/costa-sur/izaje-tramo-chute-metalico-costa-sur-miraflores.mp4",
+        titulo: "Izaje de un tramo del chute metálico en Costa Sur",
+        descripcion: "Maniobra para elevar y posicionar un tramo rojo frente a los balcones del Edificio Costa Sur, en Miraflores.",
+        poster: "/img/proyectos/costa-sur/montaje-chute-entre-balcones-costa-sur.webp",
+        duracion: "2:41",
+        duracionISO: "PT2M41.218S",
+      },
+      {
+        src: "/img/proyectos/costa-sur/montaje-chute-metalico-costa-sur-miraflores.mp4",
+        titulo: "Detalle del montaje del chute en la fachada de Costa Sur",
+        descripcion: "Vista cercana del operario que trabaja junto a un empalme del ducto metálico desde uno de los balcones del edificio.",
+        poster: "/img/proyectos/costa-sur/operario-en-montaje-chute-costa-sur.webp",
+        duracion: "0:28",
+        duracionISO: "PT27.828S",
+      },
+    ],
+  },
   // 560 Place: registros independientes del chute y de los techos provisionales.
   "560-place": {
     servicios: [

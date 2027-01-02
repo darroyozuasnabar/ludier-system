@@ -13,6 +13,7 @@ export type Proyecto = {
   servicios: string[];
   estado?: "cotizado" | "en-ejecucion";
   seo?: { titulo: string; descripcion: string };
+  servicioRelacionado?: { titulo: string; href: string };
   resultado: string;
   imagen: string;
   // FIX D34: texto alternativo opcional, sin cambiar el formato de los proyectos existentes.
@@ -88,6 +89,30 @@ export const proyectosData: Proyecto[] = [
       "En 560 Place, en Santa Catalina, La Victoria, LUDIER desarrolla la fabricación e instalación de un chute metálico para evacuar escombros en un edificio de 22 pisos y azotea. El registro de obra muestra el ducto instalado junto a la fachada. El alcance del sistema contempla tolvas de recepción, soportes, una curva de descarga y desmontaje al finalizar la obra. El registro incorpora además el montaje de estructuras metálicas para techos provisionales de protección y el izaje de materiales. Este servicio comprende cuatro cubiertas con tablero fenólico de 18 mm.",
     imagen: "/img/560Place.png",
     alt: "Render de la fachada del edificio residencial 560 Place en Santa Catalina, La Victoria, Lima",
+  },
+  {
+    id: 14,
+    slug: "costa-sur",
+    titulo: "Edificio Costa Sur",
+    ubicacion: "Miraflores, Lima",
+    categoria: "residencial",
+    seo: {
+      titulo: "Chute metálico en Costa Sur, Miraflores | LUDIER",
+      descripcion:
+        "Instalación de chute metálico para evacuar escombros en el Edificio Costa Sur, Miraflores. Fotos del recorrido por la fachada y videos del izaje y montaje.",
+    },
+    servicioRelacionado: {
+      titulo: "Chutes metálicos para construcción",
+      href: "/servicios/chutes-metalicos-para-construccion",
+    },
+    servicios: [
+      "Montaje de un chute metálico por tramos para evacuar escombros en el Edificio Costa Sur, en Miraflores.",
+      "Izaje y posicionamiento de tramos del ducto junto a los balcones del edificio.",
+    ],
+    resultado:
+      "En el Edificio Costa Sur, en Miraflores, LUDIER instaló un chute metálico para conducir escombros desde los niveles de trabajo hasta la zona inferior de la obra. Las fotos muestran el recorrido vertical del ducto por la fachada. Los videos documentan el izaje de un tramo y el trabajo de montaje junto a los balcones.",
+    imagen: "/img/proyectos/costa-sur/fachada-costa-sur-miraflores.webp",
+    alt: "Render de la fachada del Edificio Costa Sur en Miraflores, Lima",
   },
   // 3. HILTON
   {

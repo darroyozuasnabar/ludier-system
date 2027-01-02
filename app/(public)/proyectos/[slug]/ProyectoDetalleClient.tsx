@@ -87,6 +87,11 @@ export default function ProyectoDetalleClient({ proyecto }: { proyecto: Proyecto
               </li>
             ))}
           </ul>
+          {proyecto.servicioRelacionado && (
+            <Link href={proyecto.servicioRelacionado.href} className="mt-4 inline-block font-semibold text-[#9A330D] underline underline-offset-4">
+              {proyecto.servicioRelacionado.titulo}
+            </Link>
+          )}
         </div>
       </div>
 

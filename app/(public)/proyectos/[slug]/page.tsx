@@ -75,8 +75,7 @@ export default async function ProyectoDetallePage({
     notFound();
   }
 
-  // Medios reales de 560 Place; no se publican documentos ni datos de la cotización.
-  const galeria = proyecto.slug === "560-place" ? getGaleriaProyecto(proyecto.slug) : null;
+  const galeria = proyecto.seo ? getGaleriaProyecto(proyecto.slug) : null;
 
   // Inyección de JSON-LD (Datos estructurados para Google)
   const jsonLd = {
@@ -101,7 +100,7 @@ export default async function ProyectoDetallePage({
         name: foto.titulo,
         caption: foto.descripcion,
       })),
-      hasPart: galeria.videos.map((video) => ({
+      hasPart: galeria.videos.filter((video) => video.poster).map((video) => ({
         "@type": "VideoObject",
         name: video.titulo,
         description: video.descripcion,

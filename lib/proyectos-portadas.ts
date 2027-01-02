@@ -1,11 +1,11 @@
 // Identidad visual existente del cliente; los logos nunca se generan con IA.
 export type MarcaPortada = {
   nombre: string;
-  logo: string;
-  fondo: "claro" | "oscuro";
-  integrada?: boolean;
   encuadre?: string;
-};
+} & (
+  | { integrada: true; logo?: string; fondo?: "claro" | "oscuro" }
+  | { integrada?: false; logo: string; fondo: "claro" | "oscuro" }
+);
 
 const grupoLar: MarcaPortada = {
   nombre: "Grupo LAR",
@@ -25,6 +25,7 @@ export const MARCAS_PORTADAS: Record<string, MarcaPortada> = {
   "elant-fase-3": { ...grupoLar, integrada: true, encuadre: "right top" },
   "distrito-34": { ...grupoLar, integrada: true, encuadre: "left top" },
   zendai: { ...grupoLar, integrada: true, encuadre: "right top" },
+  "costa-sur": { nombre: "Costa Sur", integrada: true, encuadre: "center top" },
   hilton: mdp,
   "san-miguel": mdp,
   "centro-lima": mdp,

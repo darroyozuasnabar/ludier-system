@@ -225,22 +225,28 @@ export default function GaleriaFotos({ slug }: { slug: string }) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {galeria.videos.map((video) => (
-                <div
+                <figure
                   key={video.src}
-                  className="relative aspect-video overflow-hidden rounded-sm border border-[#E3E1D8] bg-black"
+                  className="overflow-hidden rounded-sm border border-[#E3E1D8] bg-white"
                 >
-                  <video
-                    src={video.src}
-                    aria-label={video.titulo}
-                    poster={video.poster && getImageProps({ src: video.poster, alt: "", width: 480, height: 270 }).props.src}
-                    controls
-                    preload="none"
-                    playsInline
-                    className="w-full h-full object-contain"
-                  >
-                    Tu navegador no soporta video HTML5.
-                  </video>
-                </div>
+                  <div className="aspect-video bg-black">
+                    <video
+                      src={video.src}
+                      aria-label={video.titulo}
+                      poster={video.poster && getImageProps({ src: video.poster, alt: "", width: 480, height: 270 }).props.src}
+                      controls
+                      preload="none"
+                      playsInline
+                      className="w-full h-full object-contain"
+                    >
+                      Tu navegador no soporta video HTML5.
+                    </video>
+                  </div>
+                  <figcaption className="p-4">
+                    <p className="font-semibold text-[#1E2126]">{video.titulo}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#565C63]">{video.descripcion}</p>
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>

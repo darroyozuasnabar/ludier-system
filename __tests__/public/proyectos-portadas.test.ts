@@ -7,23 +7,27 @@ import Proyectos from "@/components/public/Proyectos";
 import { proyectosData } from "@/lib/proyectos-data";
 import { MARCAS_PORTADAS } from "@/lib/proyectos-portadas";
 
-test("cada proyecto tiene una identidad de cliente con archivo local y nombre correcto de ruta", () => {
+test("cada proyecto tiene identidad integrada o un archivo local de marca", () => {
   for (const proyecto of proyectosData) {
     const marca = MARCAS_PORTADAS[proyecto.slug];
     expect(marca).toBeDefined();
+    if (!marca.logo) {
+      expect(marca.integrada).toBe(true);
+      continue;
+    }
     const file = path.join(process.cwd(), "public", marca.logo);
     expect(fs.statSync(file).size).toBeGreaterThan(0);
     expect(fs.readdirSync(path.dirname(file))).toContain(path.basename(file));
   }
 });
 
-test.each(["qantua", "zendai", "elant-fase-3", "distrito-34"])(
+test.each(proyectosData.filter((p) => MARCAS_PORTADAS[p.slug].integrada).map((p) => p.slug))(
   "%s mantiene su fotografía y no duplica el logo integrado",
   (slug) => {
     const proyecto = proyectosData.find((p) => p.slug === slug)!;
     const html = renderToStaticMarkup(createElement(ProyectoPortada, { proyecto, sizes: "100vw" }));
     expect(html).toContain(encodeURIComponent(proyecto.imagen));
-    expect(html).not.toContain("Logo de Grupo LAR");
+    expect(html).not.toContain("Logo de");
     expect(html).toContain(`object-position:${MARCAS_PORTADAS[slug].encuadre}`);
   },
 );
@@ -33,6 +37,7 @@ test.each(proyectosData.filter((p) => !MARCAS_PORTADAS[p.slug].integrada).map((p
   (slug) => {
     const proyecto = proyectosData.find((p) => p.slug === slug)!;
     const marca = MARCAS_PORTADAS[slug];
+    if (marca.integrada) throw new Error(`La marca de ${slug} ya está integrada en la portada`);
     const html = renderToStaticMarkup(createElement(ProyectoPortada, { proyecto, sizes: "100vw" }));
     expect(html).toContain(encodeURIComponent(proyecto.imagen));
     expect(html).toContain(encodeURIComponent(marca.logo));

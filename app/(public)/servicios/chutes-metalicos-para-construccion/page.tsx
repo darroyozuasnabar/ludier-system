@@ -147,6 +147,13 @@ const PROJECTS = [
     title: "560 Place · La Victoria",
     text: "Montaje de chute metálico para el edificio de 22 pisos y azotea de NOI Inmobiliaria, con tolvas de recepción, soportes y curva de descarga.",
   },
+  {
+    href: "/proyectos/costa-sur",
+    img: "/img/proyectos/costa-sur/vista-frontal-chute-costa-sur-miraflores.webp",
+    alt: "Chute metálico rojo instalado en la fachada del Edificio Costa Sur en Miraflores",
+    title: "Edificio Costa Sur · Miraflores",
+    text: "Montaje de un chute de escombros por tramos. La galería muestra el recorrido por la fachada, el izaje y el trabajo junto a los balcones.",
+  },
 ];
 
 // Servicios complementarios con enlace al alcance específico.
@@ -442,9 +449,9 @@ export default function ChutesMetalicosPage() {
                 Casos de éxito en chutes metálicos
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-[#565C63]">
-                Conoce el alcance de nuestros trabajos en Qantua, Catalina Tower y 560 Place de NOI Inmobiliaria.
+                Conoce el alcance de nuestros trabajos en Qantua, Catalina Tower, 560 Place y Costa Sur.
               </p>
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 {PROJECTS.map((p) => (
                   <Link
                     key={p.href}
